@@ -14,6 +14,8 @@ export const ScrollView = createMockComponent('ScrollView');
 export const KeyboardAvoidingView = createMockComponent('KeyboardAvoidingView');
 export const Pressable = createMockComponent('Pressable');
 export const StatusBar = createMockComponent('StatusBar');
+export const TextInput = createMockComponent('TextInput');
+export const ActivityIndicator = createMockComponent('ActivityIndicator');
 
 export const Platform = {
   OS: 'ios' as const,

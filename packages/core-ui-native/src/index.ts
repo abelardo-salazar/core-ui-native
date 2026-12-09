@@ -71,3 +71,9 @@ export {
   type ToggleVariant,
 } from './components/Toggle';
 export { QuantityStepper, type QuantityStepperProps } from './components/QuantityStepper';
+
+// Capa 1: Text Inputs
+export { Input, type InputProps, type InputStatus } from './components/Input';
+export { Textarea, type TextareaProps } from './components/Textarea';
+export { SearchBar, type SearchBarProps } from './components/SearchBar';
+export { OTPInput, type OTPInputProps } from './components/OTPInput';
