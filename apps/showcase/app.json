@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Core UI Native Showcase",
+    "slug": "core-ui-native-showcase",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": ["expo-font"]
+  }
+}
