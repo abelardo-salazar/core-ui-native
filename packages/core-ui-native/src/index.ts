@@ -77,3 +77,19 @@ export { Input, type InputProps, type InputStatus } from './components/Input';
 export { Textarea, type TextareaProps } from './components/Textarea';
 export { SearchBar, type SearchBarProps } from './components/SearchBar';
 export { OTPInput, type OTPInputProps } from './components/OTPInput';
+
+// Capa 1: Selection & Form Controls
+export {
+  Checkbox,
+  CheckboxField,
+  type CheckboxFieldProps,
+  type CheckboxProps,
+} from './components/Checkbox';
+export {
+  RadioGroup,
+  RadioItem,
+  type RadioGroupProps,
+  type RadioItemProps,
+} from './components/RadioGroup';
+export { Switch, SwitchField, type SwitchFieldProps, type SwitchProps } from './components/Switch';
+export { SelectionField, type SelectionFieldProps } from './components/SelectionField';
