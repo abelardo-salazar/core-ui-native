@@ -94,7 +94,12 @@ export function CheckboxField({
               style={[styles.indeterminateLine, { backgroundColor: theme.colors.primaryContent }]}
             />
           ) : isChecked ? (
-            <Typography variant="caption" weight="bold" color="primaryContent" style={styles.checkGlyph}>
+            <Typography
+              variant="caption"
+              weight="bold"
+              color="primaryContent"
+              style={styles.checkGlyph}
+            >
               ✓
             </Typography>
           ) : null}

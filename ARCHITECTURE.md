@@ -10,7 +10,8 @@ flowchart TD
     B --> C["CoreUIProvider (light / dark / themeOverride)"]
     C --> D["useTheme() & useThemedStyles()"]
     D --> E["Capa 0: Screen, Typography, Layout, VisuallyHidden"]
-    E --> F["apps/showcase (Expo)"]
+    E --> F["Capa 1: Controles y Formularios (Button, Input, Checkbox, Radio, Switch, OTP...)"]
+    F --> G["apps/showcase (Expo)"]
 ```
 
 ## 2. Paridad de tokens

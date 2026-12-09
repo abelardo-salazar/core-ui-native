@@ -15,7 +15,11 @@ describe('Capa 1: Text Inputs', () => {
   describe('Input', () => {
     it('renders label, helperText, and overrides helperText with errorText', () => {
       const { getByText, queryByText, rerender } = renderWithTheme(
-        <Input label="Correo" helperText="Usa tu correo corporativo" placeholder="nombre@empresa.com" />,
+        <Input
+          label="Correo"
+          helperText="Usa tu correo corporativo"
+          placeholder="nombre@empresa.com"
+        />,
       );
 
       expect(getByText('Correo')).toBeTruthy();

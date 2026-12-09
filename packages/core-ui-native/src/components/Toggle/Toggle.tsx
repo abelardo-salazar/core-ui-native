@@ -65,7 +65,8 @@ export function Toggle({
   const isPressed = isControlled ? pressed : internalPressed;
   const sizeSpec = SIZE_CONFIG[size];
   const minTouchHitSlop =
-    hitSlop ?? getMinTouchHitSlop(sizeSpec.minHeight, sizeSpec.minHeight, theme.metrics.minTouchTarget);
+    hitSlop ??
+    getMinTouchHitSlop(sizeSpec.minHeight, sizeSpec.minHeight, theme.metrics.minTouchTarget);
 
   const handlePress: NonNullable<PressableProps['onPress']> = (event) => {
     if (disabled) {

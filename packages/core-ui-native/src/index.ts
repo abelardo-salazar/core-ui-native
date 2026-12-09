@@ -51,12 +51,7 @@ export {
 export { VisuallyHidden, type VisuallyHiddenProps } from './components/VisuallyHidden';
 
 // Capa 1: Actions & Basic Selection
-export {
-  Button,
-  type ButtonProps,
-  type ButtonSize,
-  type ButtonVariant,
-} from './components/Button';
+export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './components/Button';
 export { Chip, type ChipProps, type ChipVariant } from './components/Chip';
 export {
   Toggle,

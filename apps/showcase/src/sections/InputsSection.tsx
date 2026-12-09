@@ -69,9 +69,7 @@ export function InputsSection() {
           }
         }}
         onComplete={(code) => setOtpCompleted(code)}
-        helperText={
-          otpCompleted ? `Código completado: ${otpCompleted}` : 'Ingresa los 6 dígitos.'
-        }
+        helperText={otpCompleted ? `Código completado: ${otpCompleted}` : 'Ingresa los 6 dígitos.'}
       />
     </Stack>
   );

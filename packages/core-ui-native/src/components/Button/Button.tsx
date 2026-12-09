@@ -15,12 +15,7 @@ import { Typography } from '../Typography';
 import { getMinTouchHitSlop } from '../_internal/touchTarget';
 
 export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'outline'
-  | 'ghost'
-  | 'destructive';
+  'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'destructive';
 
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
@@ -74,7 +69,8 @@ export function Button({
   const isDisabled = disabled || loading;
   const sizeSpec = SIZE_CONFIG[size];
   const minTouchHitSlop =
-    hitSlop ?? getMinTouchHitSlop(sizeSpec.minHeight, sizeSpec.minHeight, theme.metrics.minTouchTarget);
+    hitSlop ??
+    getMinTouchHitSlop(sizeSpec.minHeight, sizeSpec.minHeight, theme.metrics.minTouchTarget);
 
   const variantPalette: Record<
     ButtonVariant,

@@ -77,9 +77,7 @@ export function SelectionField({
         onPress={isDisabled ? undefined : onPress}
         disabled={isDisabled}
         accessibilityRole="button"
-        accessibilityLabel={
-          label ? `${label}: ${value ?? placeholder}` : (value ?? placeholder)
-        }
+        accessibilityLabel={label ? `${label}: ${value ?? placeholder}` : (value ?? placeholder)}
         accessibilityHint={accessibilityHint}
         accessibilityState={{ disabled: isDisabled, busy: loading }}
         style={({ pressed }) => [

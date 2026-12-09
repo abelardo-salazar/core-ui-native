@@ -29,7 +29,8 @@ export function FormsSection() {
   const [submitting, setSubmitting] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
 
-  const nameError = showErrors && name.trim().length === 0 ? 'El nombre es obligatorio.' : undefined;
+  const nameError =
+    showErrors && name.trim().length === 0 ? 'El nombre es obligatorio.' : undefined;
   const termsError =
     showErrors && !acceptedTerms ? 'Debes aceptar los términos para continuar.' : undefined;
 
@@ -74,9 +75,7 @@ export function FormsSection() {
         value={countryIndex !== null ? COUNTRY_OPTIONS[countryIndex] : undefined}
         helperText="Pulsa para alternar entre países de ejemplo."
         onPress={() =>
-          setCountryIndex((prev) =>
-            prev === null ? 0 : (prev + 1) % COUNTRY_OPTIONS.length,
-          )
+          setCountryIndex((prev) => (prev === null ? 0 : (prev + 1) % COUNTRY_OPTIONS.length))
         }
       />
 

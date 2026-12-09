@@ -101,7 +101,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
     }
 
     const isControlled = props.value !== undefined;
-    const current = isControlled ? props.value ?? [] : internalMultiple;
+    const current = isControlled ? (props.value ?? []) : internalMultiple;
     const next = current.includes(itemValue)
       ? current.filter((v) => v !== itemValue)
       : [...current, itemValue];
@@ -128,19 +128,15 @@ export function ToggleGroup(props: ToggleGroupProps) {
   );
 }
 
-export interface ToggleGroupItemProps
-  extends Omit<ToggleProps, 'pressed' | 'defaultPressed' | 'onPressedChange'> {
+export interface ToggleGroupItemProps extends Omit<
+  ToggleProps,
+  'pressed' | 'defaultPressed' | 'onPressedChange'
+> {
   /** Unique value identifying this item within the ToggleGroup. */
   value: string;
 }
 
-export function ToggleGroupItem({
-  value,
-  variant,
-  size,
-  disabled,
-  ...rest
-}: ToggleGroupItemProps) {
+export function ToggleGroupItem({ value, variant, size, disabled, ...rest }: ToggleGroupItemProps) {
   const ctx = useContext(ToggleGroupContext);
 
   if (!ctx) {
