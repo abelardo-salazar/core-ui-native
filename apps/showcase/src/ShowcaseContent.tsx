@@ -14,6 +14,10 @@ import {
   type CoreUITheme,
 } from '@abelardo-salazar/core-ui-native';
 
+import { ActionsSection } from './sections/ActionsSection';
+import { FormsSection } from './sections/FormsSection';
+import { InputsSection } from './sections/InputsSection';
+
 interface ShowcaseContentProps {
   fontsLoaded: boolean;
   useClientOverride: boolean;
@@ -55,7 +59,7 @@ export function ShowcaseContent({
             Core UI Native
           </Typography>
           <Typography variant="bodySm" color="baseContent">
-            Catálogo Capa 0 · Esquema activo: {resolvedScheme} · Fuente Ubuntu:{' '}
+            Catálogo Capa 0 + Capa 1 · Esquema activo: {resolvedScheme} · Fuente Ubuntu:{' '}
             {fontsLoaded ? 'cargada' : 'respaldo del sistema'}
           </Typography>
         </Stack>
@@ -160,6 +164,10 @@ export function ShowcaseContent({
             </Typography>
           </VisuallyHidden>
         </Stack>
+
+        <ActionsSection />
+        <InputsSection />
+        <FormsSection />
       </Stack>
     </Screen>
   );
