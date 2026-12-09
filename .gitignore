@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies
+node_modules
+dist
+.pnpm-store
+
+# Expo / React Native
+.expo/
+.expo-shared/
+dist-expo/
+web-build/
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+.metro-health-check*
+
+# Testing & TypeScript
+coverage/
+*.tsbuildinfo
+
+# Environment & Local
+.env*.local
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.sw?
+
+# Local agent links (shared standards)
+/.agent/
+/.agents/skills/
+/.agents/skills.json
+/.agents/rules/base-conventions.md
