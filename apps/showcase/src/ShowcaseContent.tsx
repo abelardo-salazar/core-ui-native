@@ -15,10 +15,14 @@ import {
 } from '@abelardo-salazar/core-ui-native';
 
 import { ActionsSection } from './sections/ActionsSection';
+import { AdvancedModulesSection } from './sections/AdvancedModulesSection';
+import { AdvancedSelectionSection } from './sections/AdvancedSelectionSection';
 import { FormsSection } from './sections/FormsSection';
 import { IdentityStatusSection } from './sections/IdentityStatusSection';
 import { InputsSection } from './sections/InputsSection';
 import { LoadingFeedbackSection } from './sections/LoadingFeedbackSection';
+import { NavigationSection } from './sections/NavigationSection';
+import { OverlaysSection } from './sections/OverlaysSection';
 import { SurfacesSection } from './sections/SurfacesSection';
 
 interface ShowcaseContentProps {
@@ -62,8 +66,8 @@ export function ShowcaseContent({
             Core UI Native
           </Typography>
           <Typography variant="bodySm" color="baseContent">
-            Catálogo Capa 0 + Capa 1 + Capa 2 · Esquema activo: {resolvedScheme} · Fuente Ubuntu:{' '}
-            {fontsLoaded ? 'cargada' : 'respaldo del sistema'}
+            Catálogo Capa 0 + Capa 1 + Capa 2 + Capa 3 · Esquema activo: {resolvedScheme} · Fuente
+            Ubuntu: {fontsLoaded ? 'cargada' : 'respaldo del sistema'}
           </Typography>
         </Stack>
 
@@ -174,6 +178,10 @@ export function ShowcaseContent({
         <SurfacesSection />
         <IdentityStatusSection />
         <LoadingFeedbackSection />
+        <OverlaysSection />
+        <AdvancedSelectionSection />
+        <NavigationSection />
+        <AdvancedModulesSection />
       </Stack>
     </Screen>
   );
