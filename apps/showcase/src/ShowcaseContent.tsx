@@ -16,7 +16,10 @@ import {
 
 import { ActionsSection } from './sections/ActionsSection';
 import { FormsSection } from './sections/FormsSection';
+import { IdentityStatusSection } from './sections/IdentityStatusSection';
 import { InputsSection } from './sections/InputsSection';
+import { LoadingFeedbackSection } from './sections/LoadingFeedbackSection';
+import { SurfacesSection } from './sections/SurfacesSection';
 
 interface ShowcaseContentProps {
   fontsLoaded: boolean;
@@ -59,7 +62,7 @@ export function ShowcaseContent({
             Core UI Native
           </Typography>
           <Typography variant="bodySm" color="baseContent">
-            Catálogo Capa 0 + Capa 1 · Esquema activo: {resolvedScheme} · Fuente Ubuntu:{' '}
+            Catálogo Capa 0 + Capa 1 + Capa 2 · Esquema activo: {resolvedScheme} · Fuente Ubuntu:{' '}
             {fontsLoaded ? 'cargada' : 'respaldo del sistema'}
           </Typography>
         </Stack>
@@ -168,6 +171,9 @@ export function ShowcaseContent({
         <ActionsSection />
         <InputsSection />
         <FormsSection />
+        <SurfacesSection />
+        <IdentityStatusSection />
+        <LoadingFeedbackSection />
       </Stack>
     </Screen>
   );

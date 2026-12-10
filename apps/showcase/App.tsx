@@ -6,7 +6,11 @@ import {
   Ubuntu_500Medium,
   Ubuntu_700Bold,
 } from '@expo-google-fonts/ubuntu';
-import { CoreUIProvider, type CoreUIThemeOverride } from '@abelardo-salazar/core-ui-native';
+import {
+  CoreUIProvider,
+  ToastProvider,
+  type CoreUIThemeOverride,
+} from '@abelardo-salazar/core-ui-native';
 
 import { ShowcaseContent } from './src/ShowcaseContent';
 
@@ -42,11 +46,13 @@ export default function App() {
         initialMode="system"
         themeOverride={useClientOverride ? CLIENT_DEMO_OVERRIDE : undefined}
       >
-        <ShowcaseContent
-          fontsLoaded={fontsLoaded}
-          useClientOverride={useClientOverride}
-          onToggleClientOverride={() => setUseClientOverride((prev) => !prev)}
-        />
+        <ToastProvider placement="bottom" maxVisible={3}>
+          <ShowcaseContent
+            fontsLoaded={fontsLoaded}
+            useClientOverride={useClientOverride}
+            onToggleClientOverride={() => setUseClientOverride((prev) => !prev)}
+          />
+        </ToastProvider>
       </CoreUIProvider>
     </SafeAreaProvider>
   );
