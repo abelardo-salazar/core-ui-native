@@ -179,3 +179,26 @@ export {
   type ComboboxOption,
   type ComboboxProps,
 } from './components/Combobox';
+
+// Capa 3: Navigation & Floating Actions
+export {
+  TabPanel,
+  Tabs,
+  type TabItem,
+  type TabPanelProps,
+  type TabsProps,
+  type TabsVariant,
+} from './components/Tabs';
+export { TopAppBar, type TopAppBarProps } from './components/TopAppBar';
+export {
+  BottomTabBar,
+  type BottomTabBarItem,
+  type BottomTabBarProps,
+} from './components/BottomTabBar';
+export {
+  FAB,
+  type FABPosition,
+  type FABProps,
+  type FABSize,
+  type FABTone,
+} from './components/FAB';
