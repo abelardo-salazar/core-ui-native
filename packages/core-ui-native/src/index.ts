@@ -96,3 +96,32 @@ export { SectionHeader, type SectionHeaderProps } from './components/SectionHead
 export { ScrollRow, type ScrollRowProps } from './components/ScrollRow';
 export { AspectRatio, type AspectRatioProps } from './components/AspectRatio';
 export { Image, type ImageContentFit, type ImageProps } from './components/Image';
+
+// Capa 2: Identity & Status
+export {
+  Avatar,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarStatus,
+  type AvatarTone,
+} from './components/Avatar';
+export {
+  Badge,
+  type BadgeProps,
+  type BadgeSize,
+  type BadgeTone,
+  type BadgeVariant,
+} from './components/Badge';
+export { Alert, type AlertProps, type AlertTone, type AlertVariant } from './components/Alert';
+export { EmptyState, type EmptyStateProps } from './components/EmptyState';
+export {
+  OfflineBanner,
+  type OfflineBannerProps,
+  type OfflineBannerTone,
+} from './components/OfflineBanner';
+export {
+  Timeline,
+  type TimelineItemData,
+  type TimelineItemStatus,
+  type TimelineProps,
+} from './components/Timeline';
