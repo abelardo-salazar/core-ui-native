@@ -16,6 +16,43 @@ export const Pressable = createMockComponent('Pressable');
 export const StatusBar = createMockComponent('StatusBar');
 export const TextInput = createMockComponent('TextInput');
 export const ActivityIndicator = createMockComponent('ActivityIndicator');
+export const Image = createMockComponent('Image');
+
+class MockAnimatedValue {
+  private value: number;
+  constructor(initialValue: number) {
+    this.value = initialValue;
+  }
+  setValue(next: number) {
+    this.value = next;
+  }
+  interpolate() {
+    return this.value;
+  }
+}
+
+const mockAnimation = {
+  start: (cb?: (result: { finished: boolean }) => void) => {
+    cb?.({ finished: true });
+  },
+  stop: () => {},
+  reset: () => {},
+};
+
+export const Animated = {
+  View: createMockComponent('Animated.View'),
+  Value: MockAnimatedValue,
+  timing: () => mockAnimation,
+  sequence: () => mockAnimation,
+  loop: () => mockAnimation,
+  parallel: () => mockAnimation,
+};
+
+export const AccessibilityInfo = {
+  isReduceMotionEnabled: () => Promise.resolve(false),
+  announceForAccessibility: () => {},
+  addEventListener: () => ({ remove: () => {} }),
+};
 
 export const Platform = {
   OS: 'ios' as const,

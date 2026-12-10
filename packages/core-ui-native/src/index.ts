@@ -88,3 +88,11 @@ export {
 } from './components/RadioGroup';
 export { Switch, SwitchField, type SwitchFieldProps, type SwitchProps } from './components/Switch';
 export { SelectionField, type SelectionFieldProps } from './components/SelectionField';
+
+// Capa 2: Surfaces & Lists
+export { Card, type CardProps, type CardVariant } from './components/Card';
+export { ListItem, type ListItemProps } from './components/ListItem';
+export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader';
+export { ScrollRow, type ScrollRowProps } from './components/ScrollRow';
+export { AspectRatio, type AspectRatioProps } from './components/AspectRatio';
+export { Image, type ImageContentFit, type ImageProps } from './components/Image';
