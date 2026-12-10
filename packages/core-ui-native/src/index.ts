@@ -165,3 +165,17 @@ export {
   type DialogProps,
   type DialogTone,
 } from './components/Dialog';
+
+// Capa 3: Advanced Selection
+export {
+  PickerField,
+  Select,
+  type PickerFieldProps,
+  type SelectOption,
+  type SelectProps,
+} from './components/Select';
+export {
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+} from './components/Combobox';
