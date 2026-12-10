@@ -125,3 +125,25 @@ export {
   type TimelineItemStatus,
   type TimelineProps,
 } from './components/Timeline';
+
+// Capa 2: Loading & Feedback
+export { Skeleton, type SkeletonProps, type SkeletonVariant } from './components/Skeleton';
+export {
+  Progress,
+  type ProgressProps,
+  type ProgressSize,
+  type ProgressTone,
+} from './components/Progress';
+export { ProgressRing, type ProgressRingProps, type ProgressRingTone } from './components/ProgressRing';
+export {
+  Toast,
+  ToastProvider,
+  useToast,
+  type ToastContextValue,
+  type ToastOptions,
+  type ToastPlacement,
+  type ToastProps,
+  type ToastProviderProps,
+  type ToastRecord,
+  type ToastTone,
+} from './components/Toast';
