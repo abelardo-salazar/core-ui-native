@@ -97,11 +97,7 @@ export function Alert({
             accessibilityLabel={actionLabel}
             style={styles.actionButton}
           >
-            <Typography
-              variant="label"
-              weight="bold"
-              color={isSolid ? contentKey : 'primary'}
-            >
+            <Typography variant="label" weight="bold" color={isSolid ? contentKey : 'primary'}>
               {actionLabel}
             </Typography>
           </Pressable>

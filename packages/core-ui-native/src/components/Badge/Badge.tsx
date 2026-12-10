@@ -6,14 +6,7 @@ import type { CoreUIColors } from '../../tokens/theme';
 import { Typography } from '../Typography';
 
 export type BadgeTone =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'neutral'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error';
+  'primary' | 'secondary' | 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
 export type BadgeVariant = 'solid' | 'outline';
 export type BadgeSize = 'sm' | 'md';
@@ -78,8 +71,7 @@ export function Badge({
     );
   }
 
-  const displayCount =
-    count !== undefined ? (count > max ? `${max}+` : String(count)) : undefined;
+  const displayCount = count !== undefined ? (count > max ? `${max}+` : String(count)) : undefined;
   const resolvedText = label ?? displayCount;
   const isSolid = variant === 'solid';
 

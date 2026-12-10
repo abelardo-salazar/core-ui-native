@@ -100,7 +100,9 @@ export function SurfacesSection() {
   );
 }
 
-const createStyles = (theme: CoreUITheme): { card: ViewStyle; miniCard: ViewStyle; mediaCard: ViewStyle } => ({
+const createStyles = (
+  theme: CoreUITheme,
+): { card: ViewStyle; miniCard: ViewStyle; mediaCard: ViewStyle } => ({
   card: {
     backgroundColor: theme.colors.base200,
     borderRadius: theme.radii.box,

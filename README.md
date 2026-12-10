@@ -48,9 +48,9 @@ export default function App() {
 ## Catálogo por capas
 
 - **Capa 0 (implementada):** Tokens + `CoreUIProvider` (light/dark/override), `Screen`, `Typography`, `Layout` (`Stack`, `Row`, `Spacer`, `Divider`), `VisuallyHidden` y `apps/showcase`.
-- **Capa 1 (actual):** Controles y formularios (`Button`, `Chip`, `Toggle`, `ToggleGroup`, `QuantityStepper`, `Input`, `Textarea`, `SearchBar`, `OTPInput`, `Checkbox`, `CheckboxField`, `RadioGroup`, `RadioItem`, `Switch`, `SwitchField`, `SelectionField`).
-- **Capa 2 (siguiente):** Feedback, listas y contenido (`Card`, `ListItem`, `SectionHeader`, `Avatar`, `Badge`, `Alert`, `EmptyState`, `Skeleton`, `Progress`, `ProgressRing`, `Toast`, `Image`, `AspectRatio`, `ScrollRow`, `Timeline`, `OfflineBanner`).
-- **Capa 3:** Overlays, navegación y módulos avanzados (`BottomSheet`, `ActionSheet`, `Dialog`, `Select/PickerField`, `Combobox`, `Tabs`, `TopAppBar`, `BottomTabBar`, `FAB`, `DatePicker/Calendar`, `ImageUploader`, `./charts`).
+- **Capa 1 (implementada):** Controles y formularios (`Button`, `Chip`, `Toggle`, `ToggleGroup`, `QuantityStepper`, `Input`, `Textarea`, `SearchBar`, `OTPInput`, `Checkbox`, `CheckboxField`, `RadioGroup`, `RadioItem`, `Switch`, `SwitchField`, `SelectionField`).
+- **Capa 2 (actual):** Feedback, superficies y contenido (`Card`, `ListItem`, `SectionHeader`, `ScrollRow`, `AspectRatio`, `Image`, `Avatar`, `Badge`, `Alert`, `EmptyState`, `OfflineBanner`, `Timeline`, `Skeleton`, `Progress`, `ProgressRing`, `Toast`, `ToastProvider`, `useToast`).
+- **Capa 3 (siguiente):** Overlays, navegación y módulos avanzados (`BottomSheet`, `ActionSheet`, `Dialog`, `Select/PickerField`, `Combobox`, `Tabs`, `TopAppBar`, `BottomTabBar`, `FAB`, `DatePicker/Calendar`, `ImageUploader`, `./charts`).
 
 ## Comandos de desarrollo
 

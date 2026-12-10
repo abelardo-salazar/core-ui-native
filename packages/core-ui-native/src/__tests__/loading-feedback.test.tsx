@@ -19,7 +19,12 @@ function ToastHarness() {
       <Button
         testID="show-toast"
         onPress={() =>
-          show({ title: 'Guardado', description: 'Cambios aplicados', tone: 'success', duration: 2000 })
+          show({
+            title: 'Guardado',
+            description: 'Cambios aplicados',
+            tone: 'success',
+            duration: 2000,
+          })
         }
       >
         Mostrar

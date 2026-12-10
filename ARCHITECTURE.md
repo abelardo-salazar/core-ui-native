@@ -11,7 +11,8 @@ flowchart TD
     C --> D["useTheme() & useThemedStyles()"]
     D --> E["Capa 0: Screen, Typography, Layout, VisuallyHidden"]
     E --> F["Capa 1: Controles y Formularios (Button, Input, Checkbox, Radio, Switch, OTP...)"]
-    F --> G["apps/showcase (Expo)"]
+    F --> G["Capa 2: Feedback, Superficies y Contenido (Card, ListItem, Avatar, Alert, Progress, Toast...)"]
+    G --> H["apps/showcase (Expo)"]
 ```
 
 ## 2. Paridad de tokens

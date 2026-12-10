@@ -120,8 +120,7 @@ export function Skeleton({
   const circleSize = typeof width === 'number' ? width : typeof height === 'number' ? height : 40;
   const resolvedWidth: DimensionValue = variant === 'circle' ? circleSize : (width ?? '100%');
   const resolvedHeight: DimensionValue = variant === 'circle' ? circleSize : (height ?? 48);
-  const resolvedRadius =
-    radius ?? (variant === 'circle' ? circleSize / 2 : theme.radii.btn);
+  const resolvedRadius = radius ?? (variant === 'circle' ? circleSize / 2 : theme.radii.btn);
 
   return (
     <Animated.View

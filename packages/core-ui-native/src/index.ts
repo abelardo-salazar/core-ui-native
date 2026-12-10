@@ -134,7 +134,11 @@ export {
   type ProgressSize,
   type ProgressTone,
 } from './components/Progress';
-export { ProgressRing, type ProgressRingProps, type ProgressRingTone } from './components/ProgressRing';
+export {
+  ProgressRing,
+  type ProgressRingProps,
+  type ProgressRingTone,
+} from './components/ProgressRing';
 export {
   Toast,
   ToastProvider,

@@ -4,7 +4,8 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
 import { Typography } from '../Typography';
 
-export type ProgressTone = 'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning' | 'error';
+export type ProgressTone =
+  'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning' | 'error';
 export type ProgressSize = 'sm' | 'md' | 'lg';
 
 export interface ProgressProps {

@@ -5,13 +5,7 @@ import { useTheme } from '../../theme/useTheme';
 import { Typography } from '../Typography';
 
 export type ProgressRingTone =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error';
+  'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning' | 'error';
 
 export interface ProgressRingProps {
   /** Current progress value in `[0, max]`. Defaults to `0`. */
