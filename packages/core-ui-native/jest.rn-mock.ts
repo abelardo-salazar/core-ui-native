@@ -18,6 +18,24 @@ export const TextInput = createMockComponent('TextInput');
 export const ActivityIndicator = createMockComponent('ActivityIndicator');
 export const Image = createMockComponent('Image');
 
+export const Modal = ({
+  visible = true,
+  children,
+  ...props
+}: Props & { visible?: boolean }) => {
+  if (!visible) {
+    return null;
+  }
+  return React.createElement('Modal', { visible, ...props }, children);
+};
+
+export const useWindowDimensions = () => ({
+  width: 390,
+  height: 844,
+  scale: 2,
+  fontScale: 1,
+});
+
 class MockAnimatedValue {
   private value: number;
   constructor(initialValue: number) {

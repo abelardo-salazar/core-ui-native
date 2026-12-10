@@ -151,3 +151,17 @@ export {
   type ToastRecord,
   type ToastTone,
 } from './components/Toast';
+
+// Capa 3: Overlays & Modals
+export { BottomSheet, type BottomSheetProps } from './components/BottomSheet';
+export {
+  ActionSheet,
+  type ActionSheetOption,
+  type ActionSheetProps,
+} from './components/ActionSheet';
+export {
+  Dialog,
+  type DialogAction,
+  type DialogProps,
+  type DialogTone,
+} from './components/Dialog';
