@@ -202,3 +202,17 @@ export {
   type FABSize,
   type FABTone,
 } from './components/FAB';
+
+// Capa 3: Advanced Modules
+export {
+  Calendar,
+  DatePicker,
+  type CalendarProps,
+  type DatePickerProps,
+} from './components/DatePicker';
+export {
+  ImageUploader,
+  type ImageUploaderItem,
+  type ImageUploaderItemStatus,
+  type ImageUploaderProps,
+} from './components/ImageUploader';

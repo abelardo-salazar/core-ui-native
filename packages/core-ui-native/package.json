@@ -16,6 +16,16 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       }
+    },
+    "./charts": {
+      "import": {
+        "types": "./dist/charts/index.d.mts",
+        "default": "./dist/charts/index.mjs"
+      },
+      "require": {
+        "types": "./dist/charts/index.d.ts",
+        "default": "./dist/charts/index.js"
+      }
     }
   },
   "files": [
