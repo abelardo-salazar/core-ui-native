@@ -69,16 +69,16 @@ export function TopAppBar({
             align === 'center' ? styles.titleCenter : styles.titleLeft,
           ]}
         >
-          <Typography
-            variant="h4"
-            color="baseContent"
-            accessibilityRole="header"
-            numberOfLines={1}
-          >
+          <Typography variant="h4" color="baseContent" accessibilityRole="header" numberOfLines={1}>
             {title}
           </Typography>
           {subtitle ? (
-            <Typography variant="caption" color="baseContent" numberOfLines={1} style={styles.subtitle}>
+            <Typography
+              variant="caption"
+              color="baseContent"
+              numberOfLines={1}
+              style={styles.subtitle}
+            >
               {subtitle}
             </Typography>
           ) : null}

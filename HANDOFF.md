@@ -1,18 +1,17 @@
-# Handoff — Siguiente Hito (Capa 3: Overlays, Navegación y Módulos Avanzados)
+# Handoff — Siguiente Hito (Hito 4: Publicación npm, Verificación Visual y Pulido)
 
 ## Alcance del siguiente hito
 
-Implementar los componentes de **Capa 3** en `packages/core-ui-native` y sus demos en `apps/showcase`:
-
-- Overlays y modales: `BottomSheet`, `ActionSheet`, `Dialog`
-- Selección avanzada: `Select` / `PickerField`, `Combobox`
-- Navegación y acciones flotantes: `Tabs`, `TopAppBar`, `BottomTabBar`, `FAB`
-- Módulos avanzados: `DatePicker` / `Calendar`, `ImageUploader`, `./charts`
+1. **Verificación visual en dispositivo/Expo (`apps/showcase`):**
+   - Probar el catálogo completo (Capas 0, 1, 2 y 3) en iOS, Android y Web.
+   - Validar comportamiento de teclado, áreas seguras (`SafeAreaProvider`), contraste en modo claro/oscuro y override de marca de cliente.
+2. **Publicación de `@abelardo-salazar/core-ui-native` en npm:**
+   - Revisar `package.json` (`files`, `exports`, `peerDependencies`, `publishConfig`).
+   - Configurar `changeset` o flujo de release semántico y publicar `0.1.0`.
+3. **Mejoras opcionales de interacción:**
+   - Gestos de arrastre en `BottomSheet` con `react-native-gesture-handler` + `react-native-reanimated` (manteniendo fallback sin dependencias nativas obligatorias).
 
 ## Skills sugeridas por fase
 
-- Diseño de API y calidad: `code-review-solid-clean`
-- Accesibilidad táctil (≥ 44×44 pt), contraste y foco en overlays: `a11y-wcag-audit`
-- Estados 4+1 en selectores y formularios avanzados: `ux-forms-and-states`
-- Pruebas de comportamiento: `testing-user-centric`
-- Documentación y cierre: `adr-and-living-docs`, `milestone-ship-and-pr`
+- Auditoría visual y accesibilidad táctil: `a11y-wcag-audit`
+- Cierre y release: `milestone-ship-and-pr`

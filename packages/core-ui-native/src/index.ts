@@ -159,12 +159,7 @@ export {
   type ActionSheetOption,
   type ActionSheetProps,
 } from './components/ActionSheet';
-export {
-  Dialog,
-  type DialogAction,
-  type DialogProps,
-  type DialogTone,
-} from './components/Dialog';
+export { Dialog, type DialogAction, type DialogProps, type DialogTone } from './components/Dialog';
 
 // Capa 3: Advanced Selection
 export {
@@ -174,11 +169,7 @@ export {
   type SelectOption,
   type SelectProps,
 } from './components/Select';
-export {
-  Combobox,
-  type ComboboxOption,
-  type ComboboxProps,
-} from './components/Combobox';
+export { Combobox, type ComboboxOption, type ComboboxProps } from './components/Combobox';
 
 // Capa 3: Navigation & Floating Actions
 export {
@@ -195,13 +186,7 @@ export {
   type BottomTabBarItem,
   type BottomTabBarProps,
 } from './components/BottomTabBar';
-export {
-  FAB,
-  type FABPosition,
-  type FABProps,
-  type FABSize,
-  type FABTone,
-} from './components/FAB';
+export { FAB, type FABPosition, type FABProps, type FABSize, type FABTone } from './components/FAB';
 
 // Capa 3: Advanced Modules
 export {

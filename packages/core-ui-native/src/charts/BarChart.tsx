@@ -6,13 +6,7 @@ import { Typography } from '../components/Typography';
 import { useTheme } from '../theme/useTheme';
 
 export type ChartTone =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error';
+  'primary' | 'secondary' | 'accent' | 'info' | 'success' | 'warning' | 'error';
 
 export interface BarChartDatum {
   /** Unique datum key. */
@@ -99,9 +93,7 @@ export function BarChart({
   }
 
   const computedMax =
-    maxValue && maxValue > 0
-      ? maxValue
-      : Math.max(...data.map((d) => Math.max(0, d.value)), 1);
+    maxValue && maxValue > 0 ? maxValue : Math.max(...data.map((d) => Math.max(0, d.value)), 1);
 
   return (
     <View

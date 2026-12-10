@@ -18,11 +18,7 @@ export const TextInput = createMockComponent('TextInput');
 export const ActivityIndicator = createMockComponent('ActivityIndicator');
 export const Image = createMockComponent('Image');
 
-export const Modal = ({
-  visible = true,
-  children,
-  ...props
-}: Props & { visible?: boolean }) => {
+export const Modal = ({ visible = true, children, ...props }: Props & { visible?: boolean }) => {
   if (!visible) {
     return null;
   }

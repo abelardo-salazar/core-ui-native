@@ -1,5 +1,1 @@
-export {
-  BottomTabBar,
-  type BottomTabBarItem,
-  type BottomTabBarProps,
-} from './BottomTabBar';
+export { BottomTabBar, type BottomTabBarItem, type BottomTabBarProps } from './BottomTabBar';

@@ -115,9 +115,7 @@ export function LineChart({
 
   const points = data.map((datum, index) => {
     const x =
-      data.length === 1
-        ? plotWidth / 2
-        : padding + (index / (data.length - 1)) * usableWidth;
+      data.length === 1 ? plotWidth / 2 : padding + (index / (data.length - 1)) * usableWidth;
     const y = padding + (1 - (datum.value - minVal) / range) * usableHeight;
     return { datum, x, y };
   });

@@ -12,7 +12,8 @@ flowchart TD
     D --> E["Capa 0: Screen, Typography, Layout, VisuallyHidden"]
     E --> F["Capa 1: Controles y Formularios (Button, Input, Checkbox, Radio, Switch, OTP...)"]
     F --> G["Capa 2: Feedback, Superficies y Contenido (Card, ListItem, Avatar, Alert, Progress, Toast...)"]
-    G --> H["apps/showcase (Expo)"]
+    G --> H["Capa 3: Overlays, Navegación y Módulos Avanzados (BottomSheet, Select, Tabs, DatePicker, ./charts...)"]
+    H --> I["apps/showcase (Expo)"]
 ```
 
 ## 2. Paridad de tokens
