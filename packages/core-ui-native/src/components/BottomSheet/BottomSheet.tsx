@@ -158,64 +158,64 @@ export function BottomSheet({
         >
           <View {...(canDrag ? panResponder.panHandlers : undefined)}>
             {showHandle ? (
-            <View
-              style={[styles.handleContainer, { paddingTop: theme.spacing.sm }]}
-              accessibilityElementsHidden
-              importantForAccessibility="no"
-            >
-              <View style={[styles.handle, { backgroundColor: theme.colors.base300 }]} />
-            </View>
-          ) : null}
+              <View
+                style={[styles.handleContainer, { paddingTop: theme.spacing.sm }]}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              >
+                <View style={[styles.handle, { backgroundColor: theme.colors.base300 }]} />
+              </View>
+            ) : null}
 
-          {hasHeader ? (
-            <View
-              style={[
-                styles.header,
-                {
-                  paddingHorizontal: theme.spacing.lg,
-                  paddingTop: showHandle ? theme.spacing.sm : theme.spacing.lg,
-                  paddingBottom: theme.spacing.md,
-                  borderBottomColor: theme.colors.base300,
-                  gap: theme.spacing.sm,
-                },
-              ]}
-            >
-              <View style={styles.headerText}>
-                {title ? (
-                  <Typography variant="h3" color="baseContent" accessibilityRole="header">
-                    {title}
-                  </Typography>
-                ) : null}
-                {subtitle ? (
-                  <Typography variant="bodySm" color="baseContent" style={styles.subtitle}>
-                    {subtitle}
-                  </Typography>
+            {hasHeader ? (
+              <View
+                style={[
+                  styles.header,
+                  {
+                    paddingHorizontal: theme.spacing.lg,
+                    paddingTop: showHandle ? theme.spacing.sm : theme.spacing.lg,
+                    paddingBottom: theme.spacing.md,
+                    borderBottomColor: theme.colors.base300,
+                    gap: theme.spacing.sm,
+                  },
+                ]}
+              >
+                <View style={styles.headerText}>
+                  {title ? (
+                    <Typography variant="h3" color="baseContent" accessibilityRole="header">
+                      {title}
+                    </Typography>
+                  ) : null}
+                  {subtitle ? (
+                    <Typography variant="bodySm" color="baseContent" style={styles.subtitle}>
+                      {subtitle}
+                    </Typography>
+                  ) : null}
+                </View>
+
+                {showCloseButton ? (
+                  <Pressable
+                    testID={testID ? `${testID}-close` : undefined}
+                    onPress={onClose}
+                    accessibilityRole="button"
+                    accessibilityLabel={closeLabel}
+                    style={({ pressed }) => [
+                      styles.closeButton,
+                      {
+                        minWidth: theme.metrics.minTouchTarget,
+                        minHeight: theme.metrics.minTouchTarget,
+                        borderRadius: theme.radii.btn,
+                        backgroundColor: pressed ? theme.colors.base200 : 'transparent',
+                      },
+                    ]}
+                  >
+                    <Typography variant="label" color="primary">
+                      {closeLabel}
+                    </Typography>
+                  </Pressable>
                 ) : null}
               </View>
-
-              {showCloseButton ? (
-                <Pressable
-                  testID={testID ? `${testID}-close` : undefined}
-                  onPress={onClose}
-                  accessibilityRole="button"
-                  accessibilityLabel={closeLabel}
-                  style={({ pressed }) => [
-                    styles.closeButton,
-                    {
-                      minWidth: theme.metrics.minTouchTarget,
-                      minHeight: theme.metrics.minTouchTarget,
-                      borderRadius: theme.radii.btn,
-                      backgroundColor: pressed ? theme.colors.base200 : 'transparent',
-                    },
-                  ]}
-                >
-                  <Typography variant="label" color="primary">
-                    {closeLabel}
-                  </Typography>
-                </Pressable>
-              ) : null}
-            </View>
-          ) : null}
+            ) : null}
           </View>
 
           <ScrollView

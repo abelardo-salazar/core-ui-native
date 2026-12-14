@@ -1,17 +1,13 @@
-# Handoff — Siguiente Hito (Hito 4: Publicación npm, Verificación Visual y Pulido)
+# Handoff — Cierre de Hito 4 y Publicación `0.1.0`
 
-## Alcance del siguiente hito
+## Estado al cierre del Hito 4
 
-1. **Verificación visual en dispositivo/Expo (`apps/showcase`):**
-   - Probar el catálogo completo (Capas 0, 1, 2 y 3) en iOS, Android y Web.
-   - Validar comportamiento de teclado, áreas seguras (`SafeAreaProvider`), contraste en modo claro/oscuro y override de marca de cliente.
-2. **Publicación de `@abelardo-salazar/core-ui-native` en npm:**
-   - Revisar `package.json` (`files`, `exports`, `peerDependencies`, `publishConfig`).
-   - Configurar `changeset` o flujo de release semántico y publicar `0.1.0`.
-3. **Mejoras opcionales de interacción:**
-   - Gestos de arrastre en `BottomSheet` con `react-native-gesture-handler` + `react-native-reanimated` (manteniendo fallback sin dependencias nativas obligatorias).
+- **Verificación visual en Expo Web (`apps/showcase`):** Completada sobre Capas 0–3 en modo claro, oscuro y override de marca; corregido el anidamiento de `<button>` en `Chip`.
+- **Pulido de `BottomSheet`:** Agregado gesto nativo drag-to-dismiss con `PanResponder` + `Animated` (`enableDragToDismiss`, `dragDismissThreshold`), manteniendo `react-native-gesture-handler` y `react-native-reanimated` como opcionales.
+- **Empaquetado npm (`0.1.0`):** Validado con `pnpm release:check` (`npm pack --dry-run`, 17 archivos, `221.4 kB`), `LICENSE`, `README.md`, `CHANGELOG.md`, Changesets y `.github/workflows/release.yml`.
 
-## Skills sugeridas por fase
+## Próximos pasos (requieren confirmación del usuario)
 
-- Auditoría visual y accesibilidad táctil: `a11y-wcag-audit`
-- Cierre y release: `milestone-ship-and-pr`
+1. `git push` de la rama de trabajo y apertura de PR hacia `main`.
+2. Configurar `NPM_TOKEN` en GitHub Secrets si se desea publicar vía `.github/workflows/release.yml`, o ejecutar `pnpm --filter @abelardo-salazar/core-ui-native publish` localmente tras el merge a `main`.
+3. Verificación en dispositivo físico iOS/Android con Expo Go o Development Build.

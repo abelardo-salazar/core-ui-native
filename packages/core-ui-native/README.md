@@ -18,7 +18,13 @@ pnpm add lucide-react-native react-native-svg react-native-reanimated react-nati
 
 ```tsx
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { CoreUIProvider, Screen, Stack, Typography, Button } from '@abelardo-salazar/core-ui-native';
+import {
+  CoreUIProvider,
+  Screen,
+  Stack,
+  Typography,
+  Button,
+} from '@abelardo-salazar/core-ui-native';
 
 export default function App() {
   return (

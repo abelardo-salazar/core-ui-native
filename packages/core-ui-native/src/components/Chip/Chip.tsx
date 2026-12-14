@@ -135,10 +135,7 @@ export function Chip({
       accessibilityRole="button"
       accessibilityLabel={`${dismissLabel} ${label}`}
       accessibilityState={{ disabled }}
-      style={({ pressed }) => [
-        styles.dismissButton,
-        pressed && !disabled && styles.dismissPressed,
-      ]}
+      style={({ pressed }) => [styles.dismissButton, pressed && !disabled && styles.dismissPressed]}
     >
       <Typography variant="caption" weight="bold" color={colors.textColor}>
         ×
