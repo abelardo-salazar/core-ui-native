@@ -3,6 +3,28 @@
   "version": "0.1.0",
   "description": "Sistema de diseño en React Native (Expo) accesible y tipado, hermano móvil de @abelardo-salazar/core-ui-design-system",
   "license": "MIT",
+  "author": "Abelardo Salazar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abelardo-salazar/core-ui-native.git",
+    "directory": "packages/core-ui-native"
+  },
+  "homepage": "https://github.com/abelardo-salazar/core-ui-native#readme",
+  "bugs": {
+    "url": "https://github.com/abelardo-salazar/core-ui-native/issues"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "design-system",
+    "ui",
+    "components",
+    "accessible",
+    "wcag",
+    "typescript",
+    "theme"
+  ],
+  "sideEffects": false,
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -33,6 +55,7 @@
   ],
   "scripts": {
     "build": "tsup",
+    "prepack": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "jest --passWithNoTests"
   },
