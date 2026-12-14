@@ -1,6 +1,9 @@
-import React, { type ReactNode } from 'react';
+import React, { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import {
+  Animated,
   Modal,
+  PanResponder,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -33,6 +36,10 @@ export interface BottomSheetProps {
   closeLabel?: string;
   /** Maximum height ratio relative to window height. Defaults to `0.85`. */
   maxHeightRatio?: number;
+  /** Enables dragging down the handle/header to dismiss when `dismissible` is `true`. Defaults to `true`. */
+  enableDragToDismiss?: boolean;
+  /** Vertical drag distance (in pt) required to trigger dismissal. Defaults to `80`. */
+  dragDismissThreshold?: number;
   /** Optional sticky footer content. */
   footer?: ReactNode;
   /** Sheet body content. */
@@ -55,6 +62,8 @@ export function BottomSheet({
   showCloseButton = false,
   closeLabel = 'Cerrar',
   maxHeightRatio = 0.85,
+  enableDragToDismiss = true,
+  dragDismissThreshold = 80,
   footer,
   children,
   accessibilityLabel,
@@ -68,6 +77,47 @@ export function BottomSheet({
   const safeRatio = Math.min(Math.max(maxHeightRatio, 0.25), 0.95);
   const maxHeight = Math.round(height * safeRatio);
   const hasHeader = Boolean(title || subtitle || showCloseButton);
+  const canDrag = dismissible && enableDragToDismiss;
+  const translateY = useRef(new Animated.Value(0)).current;
+  const useNativeDriver = Platform.OS !== 'web';
+
+  useEffect(() => {
+    if (visible) {
+      translateY.setValue(0);
+    }
+  }, [translateY, visible]);
+
+  const panResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => canDrag,
+        onMoveShouldSetPanResponder: (_, gestureState) =>
+          canDrag && gestureState.dy > 4 && Math.abs(gestureState.dy) > Math.abs(gestureState.dx),
+        onPanResponderMove: (_, gestureState) => {
+          if (gestureState.dy > 0) {
+            translateY.setValue(gestureState.dy);
+          }
+        },
+        onPanResponderRelease: (_, gestureState) => {
+          if (gestureState.dy >= dragDismissThreshold || gestureState.vy >= 1.1) {
+            translateY.setValue(0);
+            onClose();
+            return;
+          }
+          Animated.spring(translateY, {
+            toValue: 0,
+            useNativeDriver,
+          }).start();
+        },
+        onPanResponderTerminate: () => {
+          Animated.spring(translateY, {
+            toValue: 0,
+            useNativeDriver,
+          }).start();
+        },
+      }),
+    [canDrag, dragDismissThreshold, onClose, translateY, useNativeDriver],
+  );
 
   return (
     <Modal
@@ -88,7 +138,7 @@ export function BottomSheet({
           style={styles.backdrop}
         />
 
-        <View
+        <Animated.View
           testID={testID}
           accessibilityViewIsModal
           accessibilityLabel={accessibilityLabel ?? title}
@@ -101,11 +151,13 @@ export function BottomSheet({
               borderColor: theme.colors.base300,
               maxHeight,
               paddingBottom: Math.max(insets.bottom, theme.spacing.lg),
+              transform: [{ translateY }],
             },
             contentStyle,
           ]}
         >
-          {showHandle ? (
+          <View {...(canDrag ? panResponder.panHandlers : undefined)}>
+            {showHandle ? (
             <View
               style={[styles.handleContainer, { paddingTop: theme.spacing.sm }]}
               accessibilityElementsHidden
@@ -164,6 +216,7 @@ export function BottomSheet({
               ) : null}
             </View>
           ) : null}
+          </View>
 
           <ScrollView
             keyboardShouldPersistTaps="handled"
@@ -190,7 +243,7 @@ export function BottomSheet({
               {footer}
             </View>
           ) : null}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

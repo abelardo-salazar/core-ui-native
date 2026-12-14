@@ -49,6 +49,24 @@ describe('Capa 3: Overlays & Modals', () => {
       fireEvent.press(getByTestId('sheet-backdrop', { includeHiddenElements: true }));
       expect(onClose).not.toHaveBeenCalled();
     });
+
+    it('renders cleanly with enableDragToDismiss disabled and custom threshold', () => {
+      const onClose = jest.fn();
+      const { getByText } = renderWithTheme(
+        <BottomSheet
+          visible
+          onClose={onClose}
+          title="Sin arrastre"
+          enableDragToDismiss={false}
+          dragDismissThreshold={120}
+          testID="sheet-no-drag"
+        >
+          <Typography>Contenido fijo</Typography>
+        </BottomSheet>,
+      );
+
+      expect(getByText('Contenido fijo')).toBeTruthy();
+    });
   });
 
   describe('ActionSheet', () => {

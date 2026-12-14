@@ -57,9 +57,16 @@ export const Animated = {
   View: createMockComponent('Animated.View'),
   Value: MockAnimatedValue,
   timing: () => mockAnimation,
+  spring: () => mockAnimation,
   sequence: () => mockAnimation,
   loop: () => mockAnimation,
   parallel: () => mockAnimation,
+};
+
+export const PanResponder = {
+  create: () => ({
+    panHandlers: {},
+  }),
 };
 
 export const AccessibilityInfo = {
