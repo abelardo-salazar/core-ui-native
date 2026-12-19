@@ -2,6 +2,7 @@ import React, { type ReactNode } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
+  RefreshControl,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -26,6 +27,12 @@ export interface ScreenProps {
   padding?: SpacingToken;
   /** Semantic background color token. Defaults to `'base100'`. */
   backgroundColor?: keyof CoreUIColors;
+  /** Enables pull-to-refresh when `scroll` is `true`. */
+  refreshing?: boolean;
+  /** Callback invoked on pull-to-refresh when `scroll` is `true`. */
+  onRefresh?: () => void;
+  /** Optional footer anchored at the bottom of the screen. */
+  footer?: ReactNode;
   /** Additional style for the outer container. */
   style?: StyleProp<ViewStyle>;
   /** Additional style for the inner content container. */
@@ -42,6 +49,9 @@ export function Screen({
   keyboardAvoiding = true,
   padding = 'none',
   backgroundColor = 'base100',
+  refreshing = false,
+  onRefresh,
+  footer,
   style,
   contentContainerStyle,
   testID,
@@ -56,6 +66,16 @@ export function Screen({
       contentContainerStyle={[{ padding: padValue }, styles.scrollContent, contentContainerStyle]}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={theme.colors.primary}
+            colors={[theme.colors.primary]}
+          />
+        ) : undefined
+      }
     >
       {children}
     </ScrollView>
@@ -76,6 +96,7 @@ export function Screen({
         enabled={keyboardAvoiding}
       >
         {innerContent}
+        {footer}
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

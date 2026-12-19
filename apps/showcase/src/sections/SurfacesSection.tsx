@@ -1,6 +1,10 @@
 import React, { useState } from 'react';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   AspectRatio,
   Avatar,
   Badge,
@@ -11,6 +15,7 @@ import {
   ScrollRow,
   SectionHeader,
   Stack,
+  StatCard,
   Typography,
   useThemedStyles,
   type CoreUITheme,
@@ -96,6 +101,50 @@ export function SurfacesSection() {
           </AspectRatio>
         </Card>
       </ScrollRow>
+
+      <SectionHeader title="KPIs y Acordeón" subtitle="StatCard y Accordion (v0.2.0)" />
+
+      <Row gap="sm">
+        <StatCard
+          label="Aforo en vivo"
+          value="84%"
+          delta="+6%"
+          deltaTone="success"
+          tone="primary"
+          size="sm"
+          style={{ flex: 1 }}
+        />
+        <StatCard
+          label="Sesiones hoy"
+          value={128}
+          delta="-2%"
+          deltaTone="warning"
+          tone="secondary"
+          size="sm"
+          style={{ flex: 1 }}
+        />
+      </Row>
+
+      <Accordion type="single" collapsible defaultValue="faq-1">
+        <AccordionItem value="faq-1">
+          <AccordionTrigger subtitle="Accesibilidad y contraste">
+            ¿Cumple WCAG 2.2 AA?
+          </AccordionTrigger>
+          <AccordionContent>
+            <Typography variant="bodySm">
+              Sí. Todos los pares semánticos alcanzan contraste ≥ 4.5:1 y área táctil ≥ 44 pt.
+            </Typography>
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="faq-2">
+          <AccordionTrigger>¿Requiere NativeWind?</AccordionTrigger>
+          <AccordionContent>
+            <Typography variant="bodySm">
+              No. Utiliza StyleSheet nativo y CoreUIProvider con tokens tipados.
+            </Typography>
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     </Stack>
   );
 }

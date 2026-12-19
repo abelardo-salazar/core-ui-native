@@ -48,9 +48,15 @@ export default function App() {
 ## Catálogo por capas
 
 - **Capa 0 (implementada):** Tokens + `CoreUIProvider` (light/dark/override), `Screen`, `Typography`, `Layout` (`Stack`, `Row`, `Spacer`, `Divider`), `VisuallyHidden` y `apps/showcase`.
-- **Capa 1 (implementada):** Controles y formularios (`Button`, `Chip`, `Toggle`, `ToggleGroup`, `QuantityStepper`, `Input`, `Textarea`, `SearchBar`, `OTPInput`, `Checkbox`, `CheckboxField`, `RadioGroup`, `RadioItem`, `Switch`, `SwitchField`, `SelectionField`).
-- **Capa 2 (actual):** Feedback, superficies y contenido (`Card`, `ListItem`, `SectionHeader`, `ScrollRow`, `AspectRatio`, `Image`, `Avatar`, `Badge`, `Alert`, `EmptyState`, `OfflineBanner`, `Timeline`, `Skeleton`, `Progress`, `ProgressRing`, `Toast`, `ToastProvider`, `useToast`).
-- **Capa 3 (siguiente):** Overlays, navegación y módulos avanzados (`BottomSheet`, `ActionSheet`, `Dialog`, `Select/PickerField`, `Combobox`, `Tabs`, `TopAppBar`, `BottomTabBar`, `FAB`, `DatePicker/Calendar`, `ImageUploader`, `./charts`).
+- **Capa 1 (implementada):** Controles y formularios (`Button`, `Chip`, `Toggle`, `ToggleGroup`, `SegmentedControl`, `QuantityStepper`, `Input`, `Textarea`, `SearchBar`, `OTPInput`, `Checkbox`, `CheckboxField`, `RadioGroup`, `RadioItem`, `Switch`, `SwitchField`, `SelectionField`).
+- **Capa 2 (implementada):** Feedback, superficies y contenido (`Card`, `StatCard`, `Accordion`, `ListItem`, `SectionHeader`, `ScrollRow`, `AspectRatio`, `Image`, `Avatar`, `Badge`, `Alert`, `EmptyState`, `OfflineBanner`, `NotificationBanner`, `Timeline`, `Skeleton`, `Progress`, `ProgressRing`, `Toast`, `ToastProvider`, `useToast`).
+- **Capa 3 (actual):** Overlays, navegación y módulos avanzados (`BottomSheet`, `ActionSheet`, `Dialog`, `Select` / `PickerField`, `Combobox`, `Tabs`, `TabPanel`, `TopAppBar`, `BottomTabBar`, `StickyBottomBar`, `FAB`, `Calendar`, `DatePicker`, `ImageUploader`, y subpath `@abelardo-salazar/core-ui-native/charts` con `BarChart`, `LineChart`, `DonutChart`).
+
+### Gráficas (`@abelardo-salazar/core-ui-native/charts`)
+
+```tsx
+import { BarChart, DonutChart, LineChart } from '@abelardo-salazar/core-ui-native/charts';
+```
 
 ## Comandos de desarrollo
 

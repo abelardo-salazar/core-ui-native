@@ -52,8 +52,8 @@ export function ProgressRing({
   const percentage = Math.round(ratio * 100);
 
   const half = size / 2;
-  const rightRotation = Math.min(ratio, 0.5) * 360 - 180;
-  const leftRotation = Math.max(ratio - 0.5, 0) * 360 - 180;
+  const rightRotation = -135 + Math.min(ratio, 0.5) * 360;
+  const leftRotation = -135 + Math.max(ratio - 0.5, 0) * 360;
   const ringColor = theme.colors[tone];
 
   return (
@@ -69,31 +69,26 @@ export function ProgressRing({
             width: size,
             height: size,
             borderRadius: half,
-            borderWidth: strokeWidth,
-            borderColor: theme.colors.base300,
           },
         ]}
       >
-        <View style={[styles.halfClip, { width: half, height: size, right: 0 }]}>
-          <View
-            style={[
-              styles.halfCircle,
-              {
-                width: size,
-                height: size,
-                borderRadius: half,
-                borderWidth: strokeWidth,
-                borderColor: ringColor,
-                right: 0,
-                transform: [{ rotate: `${rightRotation}deg` }],
-              },
-            ]}
-          />
-        </View>
+        <View
+          style={[
+            styles.track,
+            {
+              width: size,
+              height: size,
+              borderRadius: half,
+              borderWidth: strokeWidth,
+              borderColor: theme.colors.base300,
+            },
+          ]}
+        />
 
-        {ratio > 0.5 ? (
-          <View style={[styles.halfClip, { width: half, height: size, left: 0 }]}>
+        {ratio > 0 ? (
+          <View style={[styles.halfClip, { width: half, height: size, right: 0 }]}>
             <View
+              testID={testID ? `${testID}-arc-right` : undefined}
               style={[
                 styles.halfCircle,
                 {
@@ -101,7 +96,33 @@ export function ProgressRing({
                   height: size,
                   borderRadius: half,
                   borderWidth: strokeWidth,
-                  borderColor: ringColor,
+                  borderTopColor: ringColor,
+                  borderRightColor: ringColor,
+                  borderBottomColor: 'transparent',
+                  borderLeftColor: 'transparent',
+                  right: 0,
+                  transform: [{ rotate: `${rightRotation}deg` }],
+                },
+              ]}
+            />
+          </View>
+        ) : null}
+
+        {ratio > 0.5 ? (
+          <View style={[styles.halfClip, { width: half, height: size, left: 0 }]}>
+            <View
+              testID={testID ? `${testID}-arc-left` : undefined}
+              style={[
+                styles.halfCircle,
+                {
+                  width: size,
+                  height: size,
+                  borderRadius: half,
+                  borderWidth: strokeWidth,
+                  borderBottomColor: ringColor,
+                  borderLeftColor: ringColor,
+                  borderTopColor: 'transparent',
+                  borderRightColor: 'transparent',
                   left: 0,
                   transform: [{ rotate: `${leftRotation}deg` }],
                 },
@@ -113,7 +134,7 @@ export function ProgressRing({
         <View style={styles.center}>
           {children ??
             (showValue ? (
-              <Typography variant="caption" weight="bold" color="baseContent">
+              <Typography variant="caption" weight="bold" color="baseContent" tabularNums>
                 {percentage}%
               </Typography>
             ) : null)}
@@ -137,6 +158,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'relative',
+  },
+  track: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
   },
   halfClip: {
     position: 'absolute',

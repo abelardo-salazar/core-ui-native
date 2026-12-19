@@ -9,9 +9,13 @@
     "format:check": "prettier --check .",
     "test": "pnpm -r test",
     "build": "pnpm --filter @abelardo-salazar/core-ui-native build",
-    "showcase": "pnpm --filter showcase start"
+    "showcase": "pnpm --filter showcase start",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release:check": "pnpm --filter @abelardo-salazar/core-ui-native exec npm pack --dry-run"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^9.22.0",
     "eslint": "^9.22.0",
     "eslint-config-prettier": "^10.1.1",

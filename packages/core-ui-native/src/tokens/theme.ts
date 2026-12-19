@@ -24,6 +24,7 @@ export interface CoreUIColors {
   base200: string;
   base300: string;
   baseContent: string;
+  baseContentMuted: string;
 
   info: string;
   infoContent: string;
@@ -64,6 +65,7 @@ export interface TypographyStyleToken {
   lineHeight: number;
   fontWeight: '400' | '500' | '700';
   letterSpacing: number;
+  textTransform?: 'none' | 'capitalize' | 'uppercase' | 'lowercase';
 }
 
 export interface CoreUITypography {
@@ -82,6 +84,8 @@ export interface CoreUITypography {
     bodySm: TypographyStyleToken;
     caption: TypographyStyleToken;
     label: TypographyStyleToken;
+    overline: TypographyStyleToken;
+    kicker: TypographyStyleToken;
   };
 }
 
@@ -128,8 +132,10 @@ export const lightColors: CoreUIColors = {
   base200: palette.offWhite,
   base300: palette.lightBase300,
   baseContent: palette.gray800,
+  baseContentMuted: palette.gray600,
 
   info: palette.blue,
+  // Intentional WCAG 2.2 AA divergence from web (#ffffff on #3b82f6 is 3.68:1; black is 5.71:1).
   infoContent: palette.black,
   success: palette.green,
   successContent: palette.black,
@@ -162,6 +168,7 @@ export const darkColors: CoreUIColors = {
   base200: palette.darkBase200,
   base300: palette.darkBase300,
   baseContent: palette.white,
+  baseContentMuted: palette.gray400,
 
   info: palette.blue,
   infoContent: palette.black,
@@ -211,6 +218,20 @@ export const typography: CoreUITypography = {
     bodySm: { fontSize: 14, lineHeight: 20, fontWeight: '400', letterSpacing: 0 },
     caption: { fontSize: 12, lineHeight: 16, fontWeight: '400', letterSpacing: 0.2 },
     label: { fontSize: 14, lineHeight: 20, fontWeight: '500', letterSpacing: 0.1 },
+    overline: {
+      fontSize: 11,
+      lineHeight: 16,
+      fontWeight: '700',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+    },
+    kicker: {
+      fontSize: 11,
+      lineHeight: 16,
+      fontWeight: '700',
+      letterSpacing: 1.2,
+      textTransform: 'uppercase',
+    },
   },
 };
 

@@ -11,12 +11,27 @@ const createMockComponent = (name: string) => {
 export const View = createMockComponent('View');
 export const Text = createMockComponent('Text');
 export const ScrollView = createMockComponent('ScrollView');
+export const RefreshControl = createMockComponent('RefreshControl');
 export const KeyboardAvoidingView = createMockComponent('KeyboardAvoidingView');
 export const Pressable = createMockComponent('Pressable');
 export const StatusBar = createMockComponent('StatusBar');
 export const TextInput = createMockComponent('TextInput');
 export const ActivityIndicator = createMockComponent('ActivityIndicator');
 export const Image = createMockComponent('Image');
+
+export const Modal = ({ visible = true, children, ...props }: Props & { visible?: boolean }) => {
+  if (!visible) {
+    return null;
+  }
+  return React.createElement('Modal', { visible, ...props }, children);
+};
+
+export const useWindowDimensions = () => ({
+  width: 390,
+  height: 844,
+  scale: 2,
+  fontScale: 1,
+});
 
 class MockAnimatedValue {
   private value: number;
@@ -43,9 +58,16 @@ export const Animated = {
   View: createMockComponent('Animated.View'),
   Value: MockAnimatedValue,
   timing: () => mockAnimation,
+  spring: () => mockAnimation,
   sequence: () => mockAnimation,
   loop: () => mockAnimation,
   parallel: () => mockAnimation,
+};
+
+export const PanResponder = {
+  create: () => ({
+    panHandlers: {},
+  }),
 };
 
 export const AccessibilityInfo = {

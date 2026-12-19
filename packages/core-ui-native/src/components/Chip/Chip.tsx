@@ -118,32 +118,30 @@ export function Chip({
 
   const colors = resolveColors();
 
-  const content = (
+  const mainContent = (
     <>
       {leftIcon ? <View style={styles.iconSlot}>{leftIcon}</View> : null}
       <Typography variant="bodySm" weight="medium" color={colors.textColor} numberOfLines={1}>
         {label}
       </Typography>
-      {onDismiss ? (
-        <Pressable
-          onPress={onDismiss}
-          disabled={disabled}
-          hitSlop={dismissHitSlop}
-          accessibilityRole="button"
-          accessibilityLabel={`${dismissLabel} ${label}`}
-          accessibilityState={{ disabled }}
-          style={({ pressed }) => [
-            styles.dismissButton,
-            pressed && !disabled && styles.dismissPressed,
-          ]}
-        >
-          <Typography variant="caption" weight="bold" color={colors.textColor}>
-            ×
-          </Typography>
-        </Pressable>
-      ) : null}
     </>
   );
+
+  const dismissElement = onDismiss ? (
+    <Pressable
+      onPress={onDismiss}
+      disabled={disabled}
+      hitSlop={dismissHitSlop}
+      accessibilityRole="button"
+      accessibilityLabel={`${dismissLabel} ${label}`}
+      accessibilityState={{ disabled }}
+      style={({ pressed }) => [styles.dismissButton, pressed && !disabled && styles.dismissPressed]}
+    >
+      <Typography variant="caption" weight="bold" color={colors.textColor}>
+        ×
+      </Typography>
+    </Pressable>
+  ) : null;
 
   const containerStyle = [
     styles.base,
@@ -159,6 +157,29 @@ export function Chip({
     style,
   ];
 
+  if (onPress && onDismiss) {
+    // Render sibling Pressables inside a View to avoid nested <button> elements on Web.
+    return (
+      <View testID={testID} style={containerStyle}>
+        <Pressable
+          onPress={onPress}
+          disabled={disabled}
+          hitSlop={chipHitSlop}
+          accessibilityRole="button"
+          accessibilityState={{ selected, disabled }}
+          style={({ pressed }) => [
+            styles.mainTrigger,
+            { gap: theme.spacing.xs },
+            pressed && !disabled && styles.pressed,
+          ]}
+        >
+          {mainContent}
+        </Pressable>
+        {dismissElement}
+      </View>
+    );
+  }
+
   if (onPress) {
     return (
       <Pressable
@@ -170,14 +191,15 @@ export function Chip({
         accessibilityState={{ selected, disabled }}
         style={({ pressed }) => [containerStyle, pressed && !disabled && styles.pressed]}
       >
-        {content}
+        {mainContent}
       </Pressable>
     );
   }
 
   return (
     <View testID={testID} style={containerStyle}>
-      {content}
+      {mainContent}
+      {dismissElement}
     </View>
   );
 }
@@ -188,6 +210,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     borderWidth: 1,
+  },
+  mainTrigger: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   pressed: {
     opacity: 0.85,

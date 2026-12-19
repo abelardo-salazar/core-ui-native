@@ -31,6 +31,11 @@ export function mergeTheme(base: CoreUITheme, override?: CoreUIThemeOverride): C
                 bodySm: { ...base.typography.scale.bodySm, ...override.typography.scale.bodySm },
                 caption: { ...base.typography.scale.caption, ...override.typography.scale.caption },
                 label: { ...base.typography.scale.label, ...override.typography.scale.label },
+                overline: {
+                  ...base.typography.scale.overline,
+                  ...override.typography.scale.overline,
+                },
+                kicker: { ...base.typography.scale.kicker, ...override.typography.scale.kicker },
               }
             : base.typography.scale,
         }

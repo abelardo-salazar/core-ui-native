@@ -3,6 +3,7 @@ import { StyleSheet, type ViewStyle } from 'react-native';
 import {
   Input,
   OTPInput,
+  Row,
   SearchBar,
   Stack,
   Textarea,
@@ -15,6 +16,8 @@ export function InputsSection() {
   const styles = useThemedStyles(createStyles);
   const [search, setSearch] = useState('');
   const [email, setEmail] = useState('');
+  const [reps, setReps] = useState('12');
+  const [weight, setWeight] = useState('65.5');
   const [notes, setNotes] = useState('');
   const [otp, setOtp] = useState('');
   const [otpCompleted, setOtpCompleted] = useState<string | null>(null);
@@ -71,6 +74,29 @@ export function InputsSection() {
         onComplete={(code) => setOtpCompleted(code)}
         helperText={otpCompleted ? `Código completado: ${otpCompleted}` : 'Ingresa los 6 dígitos.'}
       />
+
+      <Row gap="sm">
+        <Input
+          label="Repeticiones"
+          size="sm"
+          tabularNums
+          keyboardType="numeric"
+          value={reps}
+          onChangeText={setReps}
+          placeholder="0"
+          containerStyle={{ flex: 1 }}
+        />
+        <Input
+          label="Carga (kg)"
+          size="sm"
+          tabularNums
+          keyboardType="decimal-pad"
+          value={weight}
+          onChangeText={setWeight}
+          placeholder="0.0"
+          containerStyle={{ flex: 1 }}
+        />
+      </Row>
     </Stack>
   );
 }

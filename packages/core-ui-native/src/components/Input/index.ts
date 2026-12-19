@@ -1,1 +1,1 @@
-export { Input, type InputProps, type InputStatus } from './Input';
+export { Input, type InputProps, type InputSize, type InputStatus } from './Input';

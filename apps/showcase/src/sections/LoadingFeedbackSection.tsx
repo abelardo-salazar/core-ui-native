@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import {
   Button,
+  NotificationBanner,
   Progress,
   ProgressRing,
   Row,
@@ -18,6 +19,7 @@ export function LoadingFeedbackSection() {
   const { show, dismissAll } = useToast();
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(65);
+  const [showBanner, setShowBanner] = useState(true);
 
   return (
     <Stack gap="md" style={styles.card}>
@@ -100,6 +102,15 @@ export function LoadingFeedbackSection() {
           Limpiar toasts
         </Button>
       </Row>
+
+      <NotificationBanner
+        visible={showBanner}
+        title="Recordatorio en primer plano"
+        description="Tu sesión programada comienza en 5 minutos."
+        tone="info"
+        action={{ label: 'Abrir', onPress: () => setShowBanner(false) }}
+        onDismiss={() => setShowBanner(false)}
+      />
     </Stack>
   );
 }
