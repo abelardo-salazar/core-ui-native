@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: 'src/index.ts',
     'charts/index': 'src/charts/index.ts',
+    'tour/index': 'src/tour/index.ts',
   },
   format: ['esm', 'cjs'],
   dts: true,

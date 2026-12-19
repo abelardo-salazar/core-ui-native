@@ -48,6 +48,16 @@
         "types": "./dist/charts/index.d.ts",
         "default": "./dist/charts/index.js"
       }
+    },
+    "./tour": {
+      "import": {
+        "types": "./dist/tour/index.d.mts",
+        "default": "./dist/tour/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tour/index.d.ts",
+        "default": "./dist/tour/index.js"
+      }
     }
   },
   "files": [
