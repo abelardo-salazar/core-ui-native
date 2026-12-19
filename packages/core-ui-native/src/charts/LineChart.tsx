@@ -38,6 +38,8 @@ export interface LineChartProps {
   selectedKey?: string;
   /** Called when a point is pressed. */
   onSelect?: (datum: LineChartDatum) => void;
+  /** Formats numeric values for readout and accessibility labels. */
+  valueFormatter?: (value: number) => string;
   /** Message shown when `data` is empty. Defaults to `'Sin datos para mostrar'`. */
   emptyText?: string;
   /** Shows loading skeleton state. Defaults to `false`. */
@@ -58,6 +60,7 @@ export function LineChart({
   showLabels = true,
   selectedKey,
   onSelect,
+  valueFormatter,
   emptyText = 'Sin datos para mostrar',
   loading = false,
   accessibilityLabel = 'Gráfica de líneas',
@@ -121,6 +124,8 @@ export function LineChart({
   });
 
   const pointHitSlop = getMinTouchHitSlop(12, 12, theme.metrics.minTouchTarget);
+  const formatVal = (v: number) => (valueFormatter ? valueFormatter(v) : String(v));
+  const selectedDatum = selectedKey ? data.find((d) => d.key === selectedKey) : undefined;
 
   return (
     <View
@@ -128,6 +133,28 @@ export function LineChart({
       accessibilityLabel={accessibilityLabel}
       style={[styles.container, { gap: theme.spacing.xs }, style]}
     >
+      {selectedDatum ? (
+        <View
+          testID={testID ? `${testID}-selected` : undefined}
+          style={[
+            styles.selectedReadout,
+            {
+              backgroundColor: theme.colors.base200,
+              borderRadius: theme.radii.btn,
+              paddingHorizontal: theme.spacing.sm,
+              paddingVertical: theme.spacing.xs,
+            },
+          ]}
+        >
+          <Typography variant="caption" weight="medium" color="baseContentMuted">
+            {selectedDatum.label}
+          </Typography>
+          <Typography variant="caption" weight="bold" color="primary" tabularNums>
+            {formatVal(selectedDatum.value)}
+          </Typography>
+        </View>
+      ) : null}
+
       <View
         onLayout={handleLayout}
         style={[
@@ -180,7 +207,7 @@ export function LineChart({
                   hitSlop={interactive ? pointHitSlop : undefined}
                   onPress={interactive ? () => onSelect?.(datum) : undefined}
                   accessibilityRole={interactive ? 'button' : 'text'}
-                  accessibilityLabel={`${datum.label}: ${datum.value}`}
+                  accessibilityLabel={`${datum.label}: ${formatVal(datum.value)}`}
                   accessibilityState={interactive ? { selected } : undefined}
                   style={[
                     styles.point,
@@ -253,5 +280,11 @@ const styles = StyleSheet.create({
   labelItem: {
     flex: 1,
     textAlign: 'center',
+  },
+  selectedReadout: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    alignSelf: 'stretch',
   },
 });

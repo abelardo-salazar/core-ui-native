@@ -11,6 +11,7 @@ const createMockComponent = (name: string) => {
 export const View = createMockComponent('View');
 export const Text = createMockComponent('Text');
 export const ScrollView = createMockComponent('ScrollView');
+export const RefreshControl = createMockComponent('RefreshControl');
 export const KeyboardAvoidingView = createMockComponent('KeyboardAvoidingView');
 export const Pressable = createMockComponent('Pressable');
 export const StatusBar = createMockComponent('StatusBar');

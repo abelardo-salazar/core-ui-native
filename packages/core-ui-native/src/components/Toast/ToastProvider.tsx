@@ -9,6 +9,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../theme/useTheme';
 import { Toast, type ToastTone } from './Toast';
@@ -55,14 +56,21 @@ export interface ToastProviderProps {
   placement?: ToastPlacement;
   /** Maximum number of visible toasts at once. Defaults to `3`. */
   maxVisible?: number;
+  /** Extra top offset in points added to safe-area top inset. Defaults to `0`. */
+  offsetTop?: number;
+  /** Extra bottom offset in points added to safe-area bottom inset. Defaults to `0`. */
+  offsetBottom?: number;
 }
 
 export function ToastProvider({
   children,
   placement = 'bottom',
   maxVisible = 3,
+  offsetTop = 0,
+  offsetBottom = 0,
 }: ToastProviderProps) {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
   const [toasts, setToasts] = useState<ToastRecord[]>([]);
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   const counterRef = useRef(0);
@@ -136,10 +144,13 @@ export function ToastProvider({
         {children}
         {visibleToasts.length > 0 ? (
           <View
+            testID="toast-viewport"
             pointerEvents="box-none"
             style={[
               styles.viewport,
-              placement === 'top' ? styles.top : styles.bottom,
+              placement === 'top'
+                ? { top: insets.top + theme.spacing.sm + offsetTop }
+                : { bottom: insets.bottom + theme.spacing.sm + offsetBottom },
               { padding: theme.spacing.md, gap: theme.spacing.sm },
             ]}
           >
@@ -179,11 +190,5 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 1000,
-  },
-  top: {
-    top: 24,
-  },
-  bottom: {
-    bottom: 24,
   },
 });

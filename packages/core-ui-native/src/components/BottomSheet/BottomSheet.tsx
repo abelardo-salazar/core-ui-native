@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, type ReactNode } from 'react';
 import {
   Animated,
+  KeyboardAvoidingView,
   Modal,
   PanResponder,
   Platform,
@@ -40,6 +41,10 @@ export interface BottomSheetProps {
   enableDragToDismiss?: boolean;
   /** Vertical drag distance (in pt) required to trigger dismissal. Defaults to `80`. */
   dragDismissThreshold?: number;
+  /** Enables `KeyboardAvoidingView` inside the sheet. Defaults to `true`. */
+  keyboardAvoiding?: boolean;
+  /** Additional vertical offset passed to `KeyboardAvoidingView`. Defaults to `0`. */
+  keyboardVerticalOffset?: number;
   /** Optional sticky footer content. */
   footer?: ReactNode;
   /** Sheet body content. */
@@ -64,6 +69,8 @@ export function BottomSheet({
   maxHeightRatio = 0.85,
   enableDragToDismiss = true,
   dragDismissThreshold = 80,
+  keyboardAvoiding = true,
+  keyboardVerticalOffset = 0,
   footer,
   children,
   accessibilityLabel,
@@ -127,7 +134,12 @@ export function BottomSheet({
       statusBarTranslucent
       onRequestClose={dismissible ? onClose : undefined}
     >
-      <View style={styles.overlay}>
+      <KeyboardAvoidingView
+        style={styles.overlay}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled={keyboardAvoiding}
+        keyboardVerticalOffset={keyboardVerticalOffset}
+      >
         <Pressable
           testID={testID ? `${testID}-backdrop` : undefined}
           onPress={dismissible ? onClose : undefined}
@@ -244,7 +256,7 @@ export function BottomSheet({
             </View>
           ) : null}
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

@@ -30,6 +30,7 @@ export function AdvancedModulesSection() {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date(2026, 11, 9));
   const [images, setImages] = useState<ImageUploaderItem[]>(INITIAL_IMAGES);
   const [selectedBar, setSelectedBar] = useState<string>('mar');
+  const [selectedLine, setSelectedLine] = useState<string>('v');
 
   const handleAddImage = () => {
     const nextId = `img-${images.length + 1}`;
@@ -90,6 +91,7 @@ export function AdvancedModulesSection() {
           <BarChart
             selectedKey={selectedBar}
             onSelect={(datum) => setSelectedBar(datum.key)}
+            valueFormatter={(v) => `${v}%`}
             data={[
               { key: 'ene', label: 'Ene', value: 42 },
               { key: 'feb', label: 'Feb', value: 68 },
@@ -103,6 +105,9 @@ export function AdvancedModulesSection() {
           <Typography variant="label">Tendencia semanal (LineChart)</Typography>
           <LineChart
             tone="accent"
+            selectedKey={selectedLine}
+            onSelect={(datum) => setSelectedLine(datum.key)}
+            valueFormatter={(v) => `${v} pts`}
             data={[
               { key: 'l', label: 'Lun', value: 18 },
               { key: 'm', label: 'Mar', value: 26 },

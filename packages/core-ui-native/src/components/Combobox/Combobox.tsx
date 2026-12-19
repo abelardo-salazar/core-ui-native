@@ -21,15 +21,9 @@ export interface ComboboxOption<T extends string = string> {
   disabled?: boolean;
 }
 
-export interface ComboboxProps<T extends string = string> {
+export interface ComboboxBaseProps<T extends string = string> {
   /** Available options to search and select. */
   options: readonly ComboboxOption<T>[];
-  /** Controlled selected value. */
-  value?: T;
-  /** Initial selected value for uncontrolled mode. */
-  defaultValue?: T;
-  /** Called when the user selects or clears an option. */
-  onValueChange?: (value: T | undefined) => void;
   /** Field label rendered above the trigger. */
   label?: string;
   /** Placeholder shown when no value is selected. Defaults to `'Buscar y seleccionar...'`. */
@@ -62,35 +56,89 @@ export interface ComboboxProps<T extends string = string> {
   testID?: string;
 }
 
-export function Combobox<T extends string = string>({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  label,
-  placeholder = 'Buscar y seleccionar...',
-  searchPlaceholder = 'Filtrar opciones...',
-  helperText,
-  errorText,
-  required = false,
-  loading = false,
-  disabled = false,
-  clearable = false,
-  clearLabel = 'Limpiar selección',
-  emptyText = 'No se encontraron resultados',
-  sheetTitle,
-  filterOption,
-  containerStyle,
-  testID,
-}: ComboboxProps<T>) {
+export interface ComboboxSingleProps<T extends string = string> extends ComboboxBaseProps<T> {
+  /** Single-selection mode. */
+  multiple?: false;
+  /** Controlled selected value. */
+  value?: T;
+  /** Initial selected value for uncontrolled mode. */
+  defaultValue?: T;
+  /** Called when the user selects or clears an option. */
+  onValueChange?: (value: T | undefined) => void;
+}
+
+export interface ComboboxMultipleProps<T extends string = string> extends ComboboxBaseProps<T> {
+  /** Multiple-selection mode. */
+  multiple: true;
+  /** Controlled selected values. */
+  value?: readonly T[];
+  /** Initial selected values for uncontrolled mode. */
+  defaultValue?: readonly T[];
+  /** Called when the selection changes or is cleared. */
+  onValueChange?: (value: T[]) => void;
+  /** Done button label in multiple mode. Defaults to `'Listo'`. */
+  doneLabel?: string;
+  /** Maximum selected labels joined in the trigger before summarizing. Defaults to `2`. */
+  maxDisplayedLabels?: number;
+}
+
+export type ComboboxProps<T extends string = string> =
+  ComboboxSingleProps<T> | ComboboxMultipleProps<T>;
+
+export function Combobox<T extends string = string>(props: ComboboxProps<T>) {
+  const {
+    options,
+    label,
+    placeholder = 'Buscar y seleccionar...',
+    searchPlaceholder = 'Filtrar opciones...',
+    helperText,
+    errorText,
+    required = false,
+    loading = false,
+    disabled = false,
+    clearable = false,
+    clearLabel = 'Limpiar selección',
+    emptyText = 'No se encontraron resultados',
+    sheetTitle,
+    filterOption,
+    containerStyle,
+    testID,
+  } = props;
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [internalValue, setInternalValue] = useState<T | undefined>(defaultValue);
+  const [internalSingle, setInternalSingle] = useState<T | undefined>(
+    props.multiple ? undefined : props.defaultValue,
+  );
+  const [internalMultiple, setInternalMultiple] = useState<T[]>(
+    props.multiple ? [...(props.defaultValue ?? [])] : [],
+  );
 
-  const isControlled = value !== undefined;
-  const activeValue = isControlled ? value : internalValue;
-  const selectedOption = options.find((item) => item.value === activeValue);
+  const isMultiple = Boolean(props.multiple);
+  const isControlled = props.value !== undefined;
+  const activeSingle = !props.multiple ? (isControlled ? props.value : internalSingle) : undefined;
+  const activeMultiple: readonly T[] = props.multiple
+    ? isControlled
+      ? (props.value ?? [])
+      : internalMultiple
+    : [];
+
+  const displayValue = (() => {
+    if (!props.multiple) {
+      return options.find((item) => item.value === activeSingle)?.label;
+    }
+    if (activeMultiple.length === 0) {
+      return undefined;
+    }
+    const maxLabels = props.maxDisplayedLabels ?? 2;
+    const selectedLabels = options
+      .filter((item) => activeMultiple.includes(item.value))
+      .map((item) => item.label);
+    if (selectedLabels.length <= maxLabels) {
+      return selectedLabels.join(', ');
+    }
+    return `${selectedLabels.length} seleccionados`;
+  })();
 
   const filteredOptions = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -118,27 +166,47 @@ export function Combobox<T extends string = string>({
     if (option.disabled) {
       return;
     }
-    if (!isControlled) {
-      setInternalValue(option.value);
+    if (props.multiple) {
+      const next = activeMultiple.includes(option.value)
+        ? activeMultiple.filter((v) => v !== option.value)
+        : [...activeMultiple, option.value];
+      if (!isControlled) {
+        setInternalMultiple(next);
+      }
+      props.onValueChange?.(next);
+      return;
     }
-    onValueChange?.(option.value);
+    if (!isControlled) {
+      setInternalSingle(option.value);
+    }
+    props.onValueChange?.(option.value);
     closeSheet();
   };
 
   const handleClear = () => {
-    if (!isControlled) {
-      setInternalValue(undefined);
+    if (props.multiple) {
+      if (!isControlled) {
+        setInternalMultiple([]);
+      }
+      props.onValueChange?.([]);
+      return;
     }
-    onValueChange?.(undefined);
+    if (!isControlled) {
+      setInternalSingle(undefined);
+    }
+    props.onValueChange?.(undefined);
     closeSheet();
   };
+
+  const hasSelection = isMultiple ? activeMultiple.length > 0 : activeSingle !== undefined;
+  const showFooter = (clearable && hasSelection) || isMultiple;
 
   return (
     <>
       <SelectionField
         testID={testID}
         label={label}
-        value={selectedOption?.label}
+        value={displayValue}
         placeholder={placeholder}
         helperText={helperText}
         errorText={errorText}
@@ -156,15 +224,28 @@ export function Combobox<T extends string = string>({
         showCloseButton
         testID={testID ? `${testID}-sheet` : undefined}
         footer={
-          clearable && activeValue !== undefined ? (
-            <Button
-              testID={testID ? `${testID}-clear` : undefined}
-              variant="ghost"
-              fullWidth
-              onPress={handleClear}
-            >
-              {clearLabel}
-            </Button>
+          showFooter ? (
+            <View style={[styles.footerActions, { gap: theme.spacing.sm }]}>
+              {clearable && hasSelection ? (
+                <Button
+                  testID={testID ? `${testID}-clear` : undefined}
+                  variant="ghost"
+                  fullWidth={!isMultiple}
+                  onPress={handleClear}
+                >
+                  {clearLabel}
+                </Button>
+              ) : null}
+              {props.multiple ? (
+                <Button
+                  testID={testID ? `${testID}-done` : undefined}
+                  fullWidth={!(clearable && hasSelection)}
+                  onPress={closeSheet}
+                >
+                  {props.doneLabel ?? 'Listo'}
+                </Button>
+              ) : null}
+            </View>
           ) : undefined
         }
       >
@@ -184,9 +265,14 @@ export function Combobox<T extends string = string>({
               </Typography>
             </View>
           ) : (
-            <View style={[styles.list, { gap: theme.spacing.xs }]} accessibilityRole="radiogroup">
+            <View
+              style={[styles.list, { gap: theme.spacing.xs }]}
+              accessibilityRole={isMultiple ? undefined : 'radiogroup'}
+            >
               {filteredOptions.map((option) => {
-                const selected = option.value === activeValue;
+                const selected = isMultiple
+                  ? activeMultiple.includes(option.value)
+                  : option.value === activeSingle;
                 const optionDisabled = Boolean(option.disabled);
 
                 return (
@@ -195,9 +281,13 @@ export function Combobox<T extends string = string>({
                     testID={testID ? `${testID}-option-${option.value}` : undefined}
                     disabled={optionDisabled}
                     onPress={optionDisabled ? undefined : () => handleSelect(option)}
-                    accessibilityRole="radio"
+                    accessibilityRole={isMultiple ? 'checkbox' : 'radio'}
                     accessibilityLabel={option.label}
-                    accessibilityState={{ selected, disabled: optionDisabled }}
+                    accessibilityState={
+                      isMultiple
+                        ? { checked: selected, disabled: optionDisabled }
+                        : { selected, disabled: optionDisabled }
+                    }
                     style={({ pressed }) => [
                       styles.option,
                       {
@@ -278,5 +368,10 @@ const styles = StyleSheet.create({
   },
   disabled: {
     opacity: 0.45,
+  },
+  footerActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
   },
 });

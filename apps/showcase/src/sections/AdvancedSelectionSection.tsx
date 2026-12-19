@@ -24,6 +24,7 @@ const CITY_OPTIONS = [
 
 export function AdvancedSelectionSection() {
   const [plan, setPlan] = useState<string>('pro');
+  const [multiPlans, setMultiPlans] = useState<string[]>(['starter', 'pro']);
   const [city, setCity] = useState<string | undefined>('cdmx');
 
   return (
@@ -57,6 +58,15 @@ export function AdvancedSelectionSection() {
           onValueChange={setCity}
           clearable
           helperText={`Ciudad activa: ${city ?? 'ninguna'}`}
+        />
+
+        <Select
+          multiple
+          label="Planes múltiples (Select multiple)"
+          options={PLAN_OPTIONS}
+          value={multiPlans}
+          onValueChange={setMultiPlans}
+          helperText={`Seleccionados: ${multiPlans.length}`}
         />
       </Stack>
     </Card>

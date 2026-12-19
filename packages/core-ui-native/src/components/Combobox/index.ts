@@ -1,1 +1,7 @@
-export { Combobox, type ComboboxOption, type ComboboxProps } from './Combobox';
+export {
+  Combobox,
+  type ComboboxMultipleProps,
+  type ComboboxOption,
+  type ComboboxProps,
+  type ComboboxSingleProps,
+} from './Combobox';

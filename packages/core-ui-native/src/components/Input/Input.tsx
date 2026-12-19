@@ -12,6 +12,7 @@ import { useTheme } from '../../theme/useTheme';
 import { FieldContainer } from '../_internal/FieldContainer';
 
 export type InputStatus = 'default' | 'error' | 'success';
+export type InputSize = 'sm' | 'md';
 
 export interface InputProps extends TextInputProps {
   /** Field label rendered above the input. */
@@ -24,6 +25,10 @@ export interface InputProps extends TextInputProps {
   required?: boolean;
   /** Visual status override. */
   status?: InputStatus;
+  /** Compact or standard visual density while keeping >= 44pt touch target. Defaults to `'md'`. */
+  size?: InputSize;
+  /** Uses tabular-nums font variant for aligned numeric values. */
+  tabularNums?: boolean;
   /** Disables editing and dims the input. */
   disabled?: boolean;
   /** Optional leading element inside the input box. */
@@ -41,12 +46,15 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
     errorText,
     required = false,
     status = 'default',
+    size = 'md',
+    tabularNums = false,
     disabled = false,
     leftAddon,
     rightAddon,
     containerStyle,
     style,
     editable,
+    placeholderTextColor,
     allowFontScaling = true,
     accessibilityLabel,
     accessibilityState,
@@ -89,7 +97,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             borderColor,
             borderWidth: focused || resolvedStatus === 'error' ? 1.5 : 1,
             backgroundColor: isDisabled ? theme.colors.base200 : theme.colors.base100,
-            paddingHorizontal: theme.spacing.md,
+            paddingHorizontal: size === 'sm' ? theme.spacing.sm : theme.spacing.md,
             gap: theme.spacing.xs,
           },
           isDisabled && styles.disabled,
@@ -101,7 +109,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
           ref={ref}
           editable={!isDisabled}
           allowFontScaling={allowFontScaling}
-          placeholderTextColor={theme.colors.baseContent}
+          placeholderTextColor={placeholderTextColor ?? theme.colors.baseContentMuted}
           accessibilityLabel={accessibilityLabel ?? label}
           accessibilityState={{
             ...accessibilityState,
@@ -117,10 +125,15 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
           }}
           style={[
             styles.input,
+            size === 'sm' && styles.inputSm,
             {
               fontFamily: theme.typography.fontFamily.regular,
-              fontSize: theme.typography.scale.body.fontSize,
+              fontSize:
+                size === 'sm'
+                  ? theme.typography.scale.bodySm.fontSize
+                  : theme.typography.scale.body.fontSize,
               color: theme.colors.baseContent,
+              fontVariant: tabularNums ? ['tabular-nums'] : undefined,
             },
             style,
           ]}
@@ -142,6 +155,9 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     paddingVertical: 8,
+  },
+  inputSm: {
+    paddingVertical: 6,
   },
   addon: {
     justifyContent: 'center',

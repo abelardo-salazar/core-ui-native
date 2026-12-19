@@ -65,10 +65,19 @@ export {
   type ToggleSize,
   type ToggleVariant,
 } from './components/Toggle';
+export {
+  SegmentedControl,
+  type SegmentedControlOption,
+  type SegmentedControlProps,
+  type SegmentedControlSize,
+} from './components/SegmentedControl';
 export { QuantityStepper, type QuantityStepperProps } from './components/QuantityStepper';
+export { Slider, type SliderProps, type SliderTone } from './components/Slider';
 
 // Capa 1: Text Inputs
-export { Input, type InputProps, type InputStatus } from './components/Input';
+export { Input, type InputProps, type InputSize, type InputStatus } from './components/Input';
+export { NumberInput, type NumberInputProps } from './components/NumberInput';
+export { CurrencyInput, type CurrencyInputProps } from './components/CurrencyInput';
 export { Textarea, type TextareaProps } from './components/Textarea';
 export { SearchBar, type SearchBarProps } from './components/SearchBar';
 export { OTPInput, type OTPInputProps } from './components/OTPInput';
@@ -96,6 +105,25 @@ export { SectionHeader, type SectionHeaderProps } from './components/SectionHead
 export { ScrollRow, type ScrollRowProps } from './components/ScrollRow';
 export { AspectRatio, type AspectRatioProps } from './components/AspectRatio';
 export { Image, type ImageContentFit, type ImageProps } from './components/Image';
+export {
+  StatCard,
+  type StatCardDeltaTone,
+  type StatCardProps,
+  type StatCardSize,
+  type StatCardTone,
+} from './components/StatCard';
+export {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+  type AccordionContentProps,
+  type AccordionItemProps,
+  type AccordionMultipleProps,
+  type AccordionProps,
+  type AccordionSingleProps,
+  type AccordionTriggerProps,
+} from './components/Accordion';
 
 // Capa 2: Identity & Status
 export {
@@ -112,8 +140,22 @@ export {
   type BadgeTone,
   type BadgeVariant,
 } from './components/Badge';
+export {
+  IconBadge,
+  type IconBadgeProps,
+  type IconBadgeShape,
+  type IconBadgeSize,
+  type IconBadgeTone,
+  type IconBadgeVariant,
+} from './components/IconBadge';
 export { Alert, type AlertProps, type AlertTone, type AlertVariant } from './components/Alert';
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
+export {
+  NotificationBanner,
+  type NotificationBannerAction,
+  type NotificationBannerProps,
+  type NotificationBannerTone,
+} from './components/NotificationBanner';
 export {
   OfflineBanner,
   type OfflineBannerProps,
@@ -166,10 +208,18 @@ export {
   PickerField,
   Select,
   type PickerFieldProps,
+  type SelectMultipleProps,
   type SelectOption,
   type SelectProps,
+  type SelectSingleProps,
 } from './components/Select';
-export { Combobox, type ComboboxOption, type ComboboxProps } from './components/Combobox';
+export {
+  Combobox,
+  type ComboboxMultipleProps,
+  type ComboboxOption,
+  type ComboboxProps,
+  type ComboboxSingleProps,
+} from './components/Combobox';
 
 // Capa 3: Navigation & Floating Actions
 export {
@@ -186,6 +236,7 @@ export {
   type BottomTabBarItem,
   type BottomTabBarProps,
 } from './components/BottomTabBar';
+export { StickyBottomBar, type StickyBottomBarProps } from './components/StickyBottomBar';
 export { FAB, type FABPosition, type FABProps, type FABSize, type FABTone } from './components/FAB';
 
 // Capa 3: Advanced Modules

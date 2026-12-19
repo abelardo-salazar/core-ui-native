@@ -55,6 +55,7 @@ export const SearchBar = forwardRef<TextInput, SearchBarProps>(function SearchBa
     onCancel,
     containerStyle,
     style,
+    placeholderTextColor,
     returnKeyType = 'search',
     allowFontScaling = true,
     accessibilityLabel = 'Buscar',
@@ -116,7 +117,7 @@ export const SearchBar = forwardRef<TextInput, SearchBarProps>(function SearchBa
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
-          placeholderTextColor={theme.colors.baseContent}
+          placeholderTextColor={placeholderTextColor ?? theme.colors.baseContentMuted}
           editable={!disabled}
           returnKeyType={returnKeyType}
           allowFontScaling={allowFontScaling}

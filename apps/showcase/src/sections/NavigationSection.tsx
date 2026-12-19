@@ -5,7 +5,9 @@ import {
   Card,
   FAB,
   Row,
+  SegmentedControl,
   Stack,
+  StickyBottomBar,
   TabPanel,
   Tabs,
   TopAppBar,
@@ -16,6 +18,7 @@ import { Bell, Home, Plus, Settings, User } from 'lucide-react-native';
 export function NavigationSection() {
   const [activeTab, setActiveTab] = useState('resumen');
   const [activeBottomKey, setActiveBottomKey] = useState('home');
+  const [segment, setSegment] = useState('semana');
   const [fabCount, setFabCount] = useState(0);
 
   return (
@@ -96,6 +99,27 @@ export function NavigationSection() {
             onPress={() => setFabCount((c) => c + 1)}
           />
         </Row>
+
+        <SegmentedControl
+          value={segment}
+          onValueChange={setSegment}
+          options={[
+            { value: 'dia', label: 'Día' },
+            { value: 'semana', label: 'Semana' },
+            { value: 'mes', label: 'Mes' },
+          ]}
+        />
+
+        <StickyBottomBar safeAreaBottom={false} elevated>
+          <Row justify="space-between" align="center">
+            <Typography variant="bodySm" weight="medium">
+              Barra fija con safe-area
+            </Typography>
+            <Button size="sm" onPress={() => setFabCount((c) => c + 1)}>
+              Confirmar
+            </Button>
+          </Row>
+        </StickyBottomBar>
       </Stack>
     </Card>
   );

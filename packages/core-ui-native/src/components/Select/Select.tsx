@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 
 import { useTheme } from '../../theme/useTheme';
 import { BottomSheet } from '../BottomSheet';
+import { Button } from '../Button';
 import { SelectionField } from '../SelectionField';
 import { Typography } from '../Typography';
 
@@ -19,15 +20,9 @@ export interface SelectOption<T extends string = string> {
   leftSlot?: ReactNode;
 }
 
-export interface SelectProps<T extends string = string> {
+export interface SelectBaseProps<T extends string = string> {
   /** Available options to choose from. */
   options: readonly SelectOption<T>[];
-  /** Controlled selected value. */
-  value?: T;
-  /** Initial selected value for uncontrolled mode. */
-  defaultValue?: T;
-  /** Called when the user selects an option. */
-  onValueChange?: (value: T) => void;
   /** Field label rendered above the trigger. */
   label?: string;
   /** Placeholder shown when no value is selected. Defaults to `'Seleccionar...'`. */
@@ -54,40 +49,103 @@ export interface SelectProps<T extends string = string> {
   testID?: string;
 }
 
-export function Select<T extends string = string>({
-  options,
-  value,
-  defaultValue,
-  onValueChange,
-  label,
-  placeholder = 'Seleccionar...',
-  helperText,
-  errorText,
-  required = false,
-  loading = false,
-  disabled = false,
-  emptyText = 'Sin opciones disponibles',
-  sheetTitle,
-  leftIcon,
-  containerStyle,
-  testID,
-}: SelectProps<T>) {
+export interface SelectSingleProps<T extends string = string> extends SelectBaseProps<T> {
+  /** Single-selection mode. */
+  multiple?: false;
+  /** Controlled selected value. */
+  value?: T;
+  /** Initial selected value for uncontrolled mode. */
+  defaultValue?: T;
+  /** Called when the user selects an option. */
+  onValueChange?: (value: T) => void;
+}
+
+export interface SelectMultipleProps<T extends string = string> extends SelectBaseProps<T> {
+  /** Multiple-selection mode. */
+  multiple: true;
+  /** Controlled selected values. */
+  value?: readonly T[];
+  /** Initial selected values for uncontrolled mode. */
+  defaultValue?: readonly T[];
+  /** Called when the selection changes. */
+  onValueChange?: (value: T[]) => void;
+  /** Done button label in multiple mode. Defaults to `'Listo'`. */
+  doneLabel?: string;
+  /** Maximum selected labels joined in the trigger before summarizing. Defaults to `2`. */
+  maxDisplayedLabels?: number;
+}
+
+export type SelectProps<T extends string = string> = SelectSingleProps<T> | SelectMultipleProps<T>;
+
+export function Select<T extends string = string>(props: SelectProps<T>) {
+  const {
+    options,
+    label,
+    placeholder = 'Seleccionar...',
+    helperText,
+    errorText,
+    required = false,
+    loading = false,
+    disabled = false,
+    emptyText = 'Sin opciones disponibles',
+    sheetTitle,
+    leftIcon,
+    containerStyle,
+    testID,
+  } = props;
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
-  const [internalValue, setInternalValue] = useState<T | undefined>(defaultValue);
+  const [internalSingle, setInternalSingle] = useState<T | undefined>(
+    props.multiple ? undefined : props.defaultValue,
+  );
+  const [internalMultiple, setInternalMultiple] = useState<T[]>(
+    props.multiple ? [...(props.defaultValue ?? [])] : [],
+  );
 
-  const isControlled = value !== undefined;
-  const activeValue = isControlled ? value : internalValue;
-  const selectedOption = options.find((item) => item.value === activeValue);
+  const isMultiple = Boolean(props.multiple);
+  const isControlled = props.value !== undefined;
+  const activeSingle = !props.multiple ? (isControlled ? props.value : internalSingle) : undefined;
+  const activeMultiple: readonly T[] = props.multiple
+    ? isControlled
+      ? (props.value ?? [])
+      : internalMultiple
+    : [];
+
+  const displayValue = (() => {
+    if (!props.multiple) {
+      return options.find((item) => item.value === activeSingle)?.label;
+    }
+    if (activeMultiple.length === 0) {
+      return undefined;
+    }
+    const maxLabels = props.maxDisplayedLabels ?? 2;
+    const selectedLabels = options
+      .filter((item) => activeMultiple.includes(item.value))
+      .map((item) => item.label);
+    if (selectedLabels.length <= maxLabels) {
+      return selectedLabels.join(', ');
+    }
+    return `${selectedLabels.length} seleccionados`;
+  })();
 
   const handleSelect = (option: SelectOption<T>) => {
     if (option.disabled) {
       return;
     }
-    if (!isControlled) {
-      setInternalValue(option.value);
+    if (props.multiple) {
+      const next = activeMultiple.includes(option.value)
+        ? activeMultiple.filter((v) => v !== option.value)
+        : [...activeMultiple, option.value];
+      if (!isControlled) {
+        setInternalMultiple(next);
+      }
+      props.onValueChange?.(next);
+      return;
     }
-    onValueChange?.(option.value);
+    if (!isControlled) {
+      setInternalSingle(option.value);
+    }
+    props.onValueChange?.(option.value);
     setOpen(false);
   };
 
@@ -96,7 +154,7 @@ export function Select<T extends string = string>({
       <SelectionField
         testID={testID}
         label={label}
-        value={selectedOption?.label}
+        value={displayValue}
         placeholder={placeholder}
         helperText={helperText}
         errorText={errorText}
@@ -114,6 +172,17 @@ export function Select<T extends string = string>({
         title={sheetTitle ?? label ?? 'Seleccionar opción'}
         showCloseButton
         testID={testID ? `${testID}-sheet` : undefined}
+        footer={
+          props.multiple ? (
+            <Button
+              testID={testID ? `${testID}-done` : undefined}
+              fullWidth
+              onPress={() => setOpen(false)}
+            >
+              {props.doneLabel ?? 'Listo'}
+            </Button>
+          ) : undefined
+        }
       >
         {options.length === 0 ? (
           <View style={[styles.emptyBox, { paddingVertical: theme.spacing.xl }]}>
@@ -122,9 +191,14 @@ export function Select<T extends string = string>({
             </Typography>
           </View>
         ) : (
-          <View style={[styles.list, { gap: theme.spacing.xs }]} accessibilityRole="radiogroup">
+          <View
+            style={[styles.list, { gap: theme.spacing.xs }]}
+            accessibilityRole={isMultiple ? undefined : 'radiogroup'}
+          >
             {options.map((option) => {
-              const selected = option.value === activeValue;
+              const selected = isMultiple
+                ? activeMultiple.includes(option.value)
+                : option.value === activeSingle;
               const optionDisabled = Boolean(option.disabled);
 
               return (
@@ -133,9 +207,13 @@ export function Select<T extends string = string>({
                   testID={testID ? `${testID}-option-${option.value}` : undefined}
                   disabled={optionDisabled}
                   onPress={optionDisabled ? undefined : () => handleSelect(option)}
-                  accessibilityRole="radio"
+                  accessibilityRole={isMultiple ? 'checkbox' : 'radio'}
                   accessibilityLabel={option.label}
-                  accessibilityState={{ selected, disabled: optionDisabled }}
+                  accessibilityState={
+                    isMultiple
+                      ? { checked: selected, disabled: optionDisabled }
+                      : { selected, disabled: optionDisabled }
+                  }
                   style={({ pressed }) => [
                     styles.option,
                     {

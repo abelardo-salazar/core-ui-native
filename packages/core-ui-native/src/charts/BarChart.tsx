@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Skeleton } from '../components/Skeleton';
@@ -34,6 +34,10 @@ export interface BarChartProps {
   selectedKey?: string;
   /** Called when a bar is pressed. */
   onSelect?: (datum: BarChartDatum) => void;
+  /** Enables interactive touch tooltip/readout even without `onSelect`. Defaults to `true`. */
+  interactive?: boolean;
+  /** Formats numeric values for display and accessibility labels. */
+  valueFormatter?: (value: number) => string;
   /** Message shown when `data` is empty. Defaults to `'Sin datos para mostrar'`. */
   emptyText?: string;
   /** Shows loading skeleton state. Defaults to `false`. */
@@ -54,6 +58,8 @@ export function BarChart({
   showLabels = true,
   selectedKey,
   onSelect,
+  interactive = true,
+  valueFormatter,
   emptyText = 'Sin datos para mostrar',
   loading = false,
   accessibilityLabel = 'Gráfica de barras',
@@ -61,6 +67,7 @@ export function BarChart({
   testID,
 }: BarChartProps) {
   const { theme } = useTheme();
+  const [internalSelectedKey, setInternalSelectedKey] = useState<string | undefined>(undefined);
 
   if (loading) {
     return (
@@ -94,6 +101,17 @@ export function BarChart({
 
   const computedMax =
     maxValue && maxValue > 0 ? maxValue : Math.max(...data.map((d) => Math.max(0, d.value)), 1);
+  const formatVal = (v: number) => (valueFormatter ? valueFormatter(v) : String(v));
+  const activeKey = selectedKey ?? internalSelectedKey;
+  const selectedDatum = activeKey ? data.find((d) => d.key === activeKey) : undefined;
+  const isInteractive = interactive || Boolean(onSelect);
+
+  const handleBarPress = (datum: BarChartDatum) => {
+    if (selectedKey === undefined) {
+      setInternalSelectedKey((prev) => (prev === datum.key ? undefined : datum.key));
+    }
+    onSelect?.(datum);
+  };
 
   return (
     <View
@@ -101,29 +119,56 @@ export function BarChart({
       accessibilityLabel={accessibilityLabel}
       style={[styles.container, { gap: theme.spacing.xs }, style]}
     >
+      {selectedDatum ? (
+        <View
+          testID={testID ? `${testID}-selected` : undefined}
+          accessible
+          accessibilityLabel={`${selectedDatum.label}: ${formatVal(selectedDatum.value)}`}
+          accessibilityLiveRegion="polite"
+          style={[
+            styles.selectedReadout,
+            {
+              backgroundColor: theme.colors.base200,
+              borderColor: theme.colors.base300,
+              borderWidth: 1,
+              borderRadius: theme.radii.btn,
+              paddingHorizontal: theme.spacing.sm,
+              paddingVertical: theme.spacing.xs,
+            },
+          ]}
+        >
+          <Typography variant="caption" weight="medium" color="baseContentMuted">
+            {selectedDatum.label}
+          </Typography>
+          <Typography variant="caption" weight="bold" color="primary" tabularNums>
+            {formatVal(selectedDatum.value)}
+          </Typography>
+        </View>
+      ) : null}
+
       <View style={[styles.plotArea, { height, gap: theme.spacing.sm }]}>
         {data.map((datum) => {
           const safeValue = Math.max(0, datum.value);
           const ratio = Math.min(safeValue / computedMax, 1);
           const barHeight = Math.max(4, Math.round(ratio * (height - 28)));
           const toneColor = theme.colors[datum.tone ?? 'primary'];
-          const selected = selectedKey === datum.key;
-          const interactive = Boolean(onSelect);
+          const selected = activeKey === datum.key;
+          const formattedValue = formatVal(datum.value);
 
           return (
             <Pressable
               key={datum.key}
               testID={testID ? `${testID}-bar-${datum.key}` : undefined}
-              disabled={!interactive}
-              onPress={interactive ? () => onSelect?.(datum) : undefined}
-              accessibilityRole={interactive ? 'button' : 'text'}
-              accessibilityLabel={`${datum.label}: ${datum.value}`}
-              accessibilityState={interactive ? { selected } : undefined}
+              disabled={!isInteractive}
+              onPress={isInteractive ? () => handleBarPress(datum) : undefined}
+              accessibilityRole={isInteractive ? 'button' : 'text'}
+              accessibilityLabel={`${datum.label}: ${formattedValue}`}
+              accessibilityState={isInteractive ? { selected } : undefined}
               style={styles.column}
             >
               {showValues ? (
-                <Typography variant="caption" weight={selected ? 'bold' : 'regular'}>
-                  {datum.value}
+                <Typography variant="caption" weight={selected ? 'bold' : 'regular'} tabularNums>
+                  {formattedValue}
                 </Typography>
               ) : null}
 
@@ -143,7 +188,7 @@ export function BarChart({
                       height: barHeight,
                       backgroundColor: toneColor,
                       borderRadius: theme.radii.sm,
-                      opacity: selectedKey && !selected ? 0.55 : 1,
+                      opacity: activeKey && !selected ? 0.55 : 1,
                     },
                   ]}
                 />
@@ -199,5 +244,11 @@ const styles = StyleSheet.create({
   },
   barFill: {
     width: '100%',
+  },
+  selectedReadout: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    alignSelf: 'stretch',
   },
 });

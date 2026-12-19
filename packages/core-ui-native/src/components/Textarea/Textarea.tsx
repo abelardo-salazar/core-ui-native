@@ -50,6 +50,7 @@ export const Textarea = forwardRef<TextInput, TextareaProps>(function Textarea(
     containerStyle,
     style,
     editable,
+    placeholderTextColor,
     numberOfLines = 4,
     allowFontScaling = true,
     accessibilityLabel,
@@ -109,7 +110,7 @@ export const Textarea = forwardRef<TextInput, TextareaProps>(function Textarea(
           defaultValue={defaultValue}
           editable={!isDisabled}
           allowFontScaling={allowFontScaling}
-          placeholderTextColor={theme.colors.baseContent}
+          placeholderTextColor={placeholderTextColor ?? theme.colors.baseContentMuted}
           accessibilityLabel={accessibilityLabel ?? label}
           accessibilityState={{
             ...accessibilityState,

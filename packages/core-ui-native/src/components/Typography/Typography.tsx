@@ -15,6 +15,8 @@ export interface TypographyProps extends TextProps {
   align?: TextStyle['textAlign'];
   /** Optional font weight override mapped to Ubuntu font family. */
   weight?: TypographyWeight;
+  /** Uses tabular-nums font variant for aligned numeric values. */
+  tabularNums?: boolean;
 }
 
 const HEADING_VARIANTS = new Set<TypographyVariant>(['display', 'h1', 'h2', 'h3', 'h4']);
@@ -30,6 +32,7 @@ export function Typography({
   color = 'baseContent',
   align,
   weight,
+  tabularNums = false,
   allowFontScaling = true,
   accessibilityRole,
   style,
@@ -52,8 +55,10 @@ export function Typography({
           fontSize: token.fontSize,
           lineHeight: token.lineHeight,
           letterSpacing: token.letterSpacing,
+          textTransform: token.textTransform,
           color: theme.colors[color],
           textAlign: align,
+          fontVariant: tabularNums ? ['tabular-nums'] : undefined,
         },
         style,
       ]}

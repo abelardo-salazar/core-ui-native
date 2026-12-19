@@ -19,6 +19,8 @@ export const palette = {
   limeLight: '#aad875',
 
   gray800: '#282524',
+  gray600: '#57534e',
+  gray400: '#a8a29e',
   pitchBlack: '#0d0c0c',
   white: '#ffffff',
   offWhite: '#fcfcfc',
