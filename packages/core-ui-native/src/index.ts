@@ -243,8 +243,12 @@ export { FAB, type FABPosition, type FABProps, type FABSize, type FABTone } from
 export {
   Calendar,
   DatePicker,
+  DateRangePicker,
   type CalendarProps,
   type DatePickerProps,
+  type DateRangePickerProps,
+  type DateRangePreset,
+  type DateRangeValue,
 } from './components/DatePicker';
 export {
   ImageUploader,
@@ -252,3 +256,48 @@ export {
   type ImageUploaderItemStatus,
   type ImageUploaderProps,
 } from './components/ImageUploader';
+export {
+  DocumentPicker,
+  FileInput,
+  formatFileSize,
+  type DocumentItem,
+  type DocumentItemStatus,
+  type DocumentPickerProps,
+  type FileInputProps,
+} from './components/DocumentPicker';
+export {
+  Popover,
+  Tooltip,
+  type PopoverPlacement,
+  type PopoverProps,
+  type TooltipProps,
+} from './components/Popover';
+export {
+  Stepper,
+  Wizard,
+  type StepItem,
+  type StepStatus,
+  type StepperOrientation,
+  type StepperProps,
+  type WizardProps,
+  type WizardStep,
+} from './components/Stepper';
+export {
+  ColorIconPicker,
+  ColorPicker,
+  IconPicker,
+  type ColorIconPickerProps,
+  type ColorIconValue,
+  type ColorPickerProps,
+  type ColorSwatchOption,
+  type IconOption,
+  type IconPickerProps,
+} from './components/ColorIconPicker';
+export {
+  DataTable,
+  Table,
+  type DataTableProps,
+  type TableColumn,
+  type TableColumnAlign,
+  type TableProps,
+} from './components/Table';

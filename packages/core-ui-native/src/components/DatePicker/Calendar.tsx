@@ -9,6 +9,8 @@ export interface CalendarProps {
   value?: Date;
   /** Initial selected date for uncontrolled mode. */
   defaultValue?: Date;
+  /** Optional selected date range for visual highlighting. */
+  range?: { start: Date | null; end: Date | null };
   /** Called when a date is selected. */
   onChange?: (date: Date) => void;
   /** Minimum selectable date (inclusive, compared by calendar day). */
@@ -67,6 +69,7 @@ function getMonthStart(date: Date): Date {
 export function Calendar({
   value,
   defaultValue,
+  range,
   onChange,
   minDate,
   maxDate,
@@ -213,7 +216,21 @@ export function Calendar({
             return <View key={`empty-${index}`} style={styles.dayCell} />;
           }
 
-          const selected = selectedDate ? isSameDay(cellDate, selectedDate) : false;
+          const cellTime = toDayStart(cellDate).getTime();
+          const rangeStartTime = range?.start ? toDayStart(range.start).getTime() : null;
+          const rangeEndTime = range?.end ? toDayStart(range.end).getTime() : null;
+          const isRangeStart = rangeStartTime !== null && cellTime === rangeStartTime;
+          const isRangeEnd = rangeEndTime !== null && cellTime === rangeEndTime;
+          const isInRange =
+            rangeStartTime !== null &&
+            rangeEndTime !== null &&
+            cellTime > Math.min(rangeStartTime, rangeEndTime) &&
+            cellTime < Math.max(rangeStartTime, rangeEndTime);
+          const selected = range
+            ? isRangeStart || isRangeEnd
+            : selectedDate
+              ? isSameDay(cellDate, selectedDate)
+              : false;
           const isToday = isSameDay(cellDate, today);
           const disabled = isDateDisabled(cellDate);
           const dayNumber = cellDate.getDate();
@@ -231,12 +248,14 @@ export function Calendar({
                 styles.dayCell,
                 {
                   minHeight: theme.metrics.minTouchTarget,
-                  borderRadius: theme.radii.btn,
+                  borderRadius: isInRange ? 0 : theme.radii.btn,
                   backgroundColor: selected
                     ? theme.colors.primary
-                    : pressed && !disabled
+                    : isInRange
                       ? theme.colors.base200
-                      : 'transparent',
+                      : pressed && !disabled
+                        ? theme.colors.base200
+                        : 'transparent',
                   borderWidth: isToday && !selected ? 1 : 0,
                   borderColor: theme.colors.primary,
                 },
