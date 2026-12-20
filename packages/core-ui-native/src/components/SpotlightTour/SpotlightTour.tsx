@@ -1,11 +1,5 @@
 import React, { useEffect, useState, type RefObject } from 'react';
-import {
-  Modal,
-  Pressable,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useTheme } from '../../theme/useTheme';
 import { Button } from '../Button';
@@ -150,7 +144,8 @@ export function SpotlightTour({
 
   const prevLabel = currentStep.prevLabel ?? labels?.previous ?? 'Anterior';
   const nextLabel =
-    currentStep.nextLabel ?? (isLast ? (labels?.finish ?? 'Finalizar') : (labels?.next ?? 'Siguiente'));
+    currentStep.nextLabel ??
+    (isLast ? (labels?.finish ?? 'Finalizar') : (labels?.next ?? 'Siguiente'));
   const skipLabel = currentStep.skipLabel ?? labels?.skip ?? 'Omitir';
   const counterText = labels?.stepCounter
     ? labels.stepCounter(safeIndex + 1, steps.length)
@@ -224,7 +219,10 @@ export function SpotlightTour({
           position: 'absolute' as const,
           left: cardLeft,
           width: cardWidth,
-          top: Math.min(Math.max(16, cutout.top + cutout.height + 12), Math.max(16, windowHeight - 220)),
+          top: Math.min(
+            Math.max(16, cutout.top + cutout.height + 12),
+            Math.max(16, windowHeight - 220),
+          ),
         }
     : {
         width: cardWidth,
@@ -327,10 +325,7 @@ export function SpotlightTour({
           />
         )}
 
-        <View
-          pointerEvents="box-none"
-          style={[styles.cardLayer, !cutout && styles.centeredLayer]}
-        >
+        <View pointerEvents="box-none" style={[styles.cardLayer, !cutout && styles.centeredLayer]}>
           <Card
             testID={testID ? `${testID}-card` : undefined}
             variant="elevated"

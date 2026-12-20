@@ -71,9 +71,7 @@ describe('Financial & Productivity Patterns (P0 / P1)', () => {
           value={null}
           onValueChange={onValueChange}
           enableCalculator
-          calculatorReferences={[
-            { id: 'iva', label: 'IVA', value: 16, hint: '16%' },
-          ]}
+          calculatorReferences={[{ id: 'iva', label: 'IVA', value: 16, hint: '16%' }]}
           calculatorLabels={{
             openCalculator: 'Calcular monto',
             divisionByZero: 'División inválida',
@@ -143,12 +141,7 @@ describe('Financial & Productivity Patterns (P0 / P1)', () => {
       expect(empty.getByText('Sin movimientos')).toBeTruthy();
 
       const error = renderWithMode(
-        <StateBoundary
-          status="error"
-          testID="sb"
-          errorTitle="Falló la carga"
-          onRetry={onRetry}
-        />,
+        <StateBoundary status="error" testID="sb" errorTitle="Falló la carga" onRetry={onRetry} />,
       );
       expect(error.getByText('Falló la carga')).toBeTruthy();
       fireEvent.press(error.getByText('Reintentar'));

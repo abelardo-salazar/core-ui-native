@@ -79,7 +79,10 @@ describe('Lote 1 (P0)', () => {
 
     it('passes resolved AA icon color and size to render function', () => {
       const renderIcon = jest.fn(() => null);
-      renderWithMode(<IconBadge size="md" variant="solid" tone="info" icon={renderIcon} />, 'light');
+      renderWithMode(
+        <IconBadge size="md" variant="solid" tone="info" icon={renderIcon} />,
+        'light',
+      );
       expect(renderIcon).toHaveBeenCalledWith({
         color: lightColors.infoContent,
         size: 20,
@@ -91,12 +94,7 @@ describe('Lote 1 (P0)', () => {
     it('normalizes comma decimal separator, enforces decimal-pad and tabular-nums', () => {
       const onValueChange = jest.fn();
       const { getByTestId } = renderWithMode(
-        <NumberInput
-          testID="num"
-          label="Cantidad"
-          precision={2}
-          onValueChange={onValueChange}
-        />,
+        <NumberInput testID="num" label="Cantidad" precision={2} onValueChange={onValueChange} />,
       );
 
       const input = getByTestId('num');

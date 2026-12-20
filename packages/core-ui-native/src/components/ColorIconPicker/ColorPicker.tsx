@@ -48,14 +48,54 @@ export function ColorPicker({
       return options;
     }
     return [
-      { value: 'primary', label: 'Primario', color: theme.colors.primary, contentColor: theme.colors.primaryContent },
-      { value: 'secondary', label: 'Secundario', color: theme.colors.secondary, contentColor: theme.colors.secondaryContent },
-      { value: 'accent', label: 'Acento', color: theme.colors.accent, contentColor: theme.colors.accentContent },
-      { value: 'neutral', label: 'Neutro', color: theme.colors.neutral, contentColor: theme.colors.neutralContent },
-      { value: 'info', label: 'Info', color: theme.colors.info, contentColor: theme.colors.infoContent },
-      { value: 'success', label: 'Éxito', color: theme.colors.success, contentColor: theme.colors.successContent },
-      { value: 'warning', label: 'Advertencia', color: theme.colors.warning, contentColor: theme.colors.warningContent },
-      { value: 'error', label: 'Error', color: theme.colors.error, contentColor: theme.colors.errorContent },
+      {
+        value: 'primary',
+        label: 'Primario',
+        color: theme.colors.primary,
+        contentColor: theme.colors.primaryContent,
+      },
+      {
+        value: 'secondary',
+        label: 'Secundario',
+        color: theme.colors.secondary,
+        contentColor: theme.colors.secondaryContent,
+      },
+      {
+        value: 'accent',
+        label: 'Acento',
+        color: theme.colors.accent,
+        contentColor: theme.colors.accentContent,
+      },
+      {
+        value: 'neutral',
+        label: 'Neutro',
+        color: theme.colors.neutral,
+        contentColor: theme.colors.neutralContent,
+      },
+      {
+        value: 'info',
+        label: 'Info',
+        color: theme.colors.info,
+        contentColor: theme.colors.infoContent,
+      },
+      {
+        value: 'success',
+        label: 'Éxito',
+        color: theme.colors.success,
+        contentColor: theme.colors.successContent,
+      },
+      {
+        value: 'warning',
+        label: 'Advertencia',
+        color: theme.colors.warning,
+        contentColor: theme.colors.warningContent,
+      },
+      {
+        value: 'error',
+        label: 'Error',
+        color: theme.colors.error,
+        contentColor: theme.colors.errorContent,
+      },
     ];
   }, [options, theme.colors]);
 
@@ -67,10 +107,7 @@ export function ColorPicker({
         </Typography>
       ) : null}
 
-      <View
-        accessibilityRole="radiogroup"
-        style={[styles.grid, { gap: theme.spacing.sm }]}
-      >
+      <View accessibilityRole="radiogroup" style={[styles.grid, { gap: theme.spacing.sm }]}>
         {resolvedOptions.map((option) => {
           const selected = value === option.value;
           return (

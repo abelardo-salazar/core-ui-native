@@ -49,23 +49,20 @@ export function IconPicker({
         </Typography>
       ) : null}
 
-      <View
-        accessibilityRole="radiogroup"
-        style={[styles.grid, { gap: theme.spacing.sm }]}
-      >
+      <View accessibilityRole="radiogroup" style={[styles.grid, { gap: theme.spacing.sm }]}>
         {options.map((option) => {
           const selected = value === option.value;
           const iconColor = selected ? theme.colors.primaryContent : theme.colors.baseContent;
           const renderedIcon =
-            typeof option.icon === 'function'
-              ? option.icon({ color: iconColor, size: 20 })
-              : typeof option.icon === 'string'
-                ? (
-                    <Typography variant="body" style={{ color: iconColor }}>
-                      {option.icon}
-                    </Typography>
-                  )
-                : option.icon;
+            typeof option.icon === 'function' ? (
+              option.icon({ color: iconColor, size: 20 })
+            ) : typeof option.icon === 'string' ? (
+              <Typography variant="body" style={{ color: iconColor }}>
+                {option.icon}
+              </Typography>
+            ) : (
+              option.icon
+            );
 
           return (
             <Pressable

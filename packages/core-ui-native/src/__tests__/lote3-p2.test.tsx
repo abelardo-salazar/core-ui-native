@@ -88,7 +88,13 @@ describe('Lote 3 (P2)', () => {
   describe('ChecklistCard / OnboardingChecklist', () => {
     const steps = [
       { id: 'profile', title: 'Completa tu perfil', completed: true },
-      { id: 'bank', title: 'Vincula tu cuenta', description: 'Banco local', completed: false, actionLabel: 'Ir' },
+      {
+        id: 'bank',
+        title: 'Vincula tu cuenta',
+        description: 'Banco local',
+        completed: false,
+        actionLabel: 'Ir',
+      },
       { id: 'verify', title: 'Verifica tu identidad', completed: false },
     ];
 
@@ -156,9 +162,11 @@ describe('Lote 3 (P2)', () => {
     });
 
     it('measures target via measureInWindow and navigates Anterior/Siguiente/Finalizar', () => {
-      const mockMeasureInWindow = jest.fn((cb: (x: number, y: number, w: number, h: number) => void) => {
-        cb(20, 100, 120, 48);
-      });
+      const mockMeasureInWindow = jest.fn(
+        (cb: (x: number, y: number, w: number, h: number) => void) => {
+          cb(20, 100, 120, 48);
+        },
+      );
       const targetRef = {
         current: { measureInWindow: mockMeasureInWindow } as unknown as View,
       };
@@ -206,18 +214,10 @@ describe('Lote 3 (P2)', () => {
     it('fires onSkip and onClose when Omitir is pressed in dark mode', () => {
       const onSkip = jest.fn();
       const onClose = jest.fn();
-      const steps = [
-        { id: 'only', title: 'Bienvenido', description: 'Explora la app.' },
-      ];
+      const steps = [{ id: 'only', title: 'Bienvenido', description: 'Explora la app.' }];
 
       const { getByTestId } = renderWithMode(
-        <SpotlightTour
-          testID="tour"
-          visible
-          steps={steps}
-          onSkip={onSkip}
-          onClose={onClose}
-        />,
+        <SpotlightTour testID="tour" visible steps={steps} onSkip={onSkip} onClose={onClose} />,
         'dark',
       );
 

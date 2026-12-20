@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -47,3 +48,6 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+      - name: Pack dry-run
+        run: pnpm release:check

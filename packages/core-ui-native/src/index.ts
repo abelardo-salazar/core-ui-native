@@ -311,10 +311,7 @@ export {
 } from './components/Table';
 
 // Lote 3 (P2): Contextual Help, Onboarding & Guided Tour
-export {
-  ContextualHelp,
-  type ContextualHelpProps,
-} from './components/ContextualHelp';
+export { ContextualHelp, type ContextualHelpProps } from './components/ContextualHelp';
 export {
   ChecklistCard,
   OnboardingChecklist,

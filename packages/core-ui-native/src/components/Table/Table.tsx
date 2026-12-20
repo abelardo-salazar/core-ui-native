@@ -78,8 +78,7 @@ export function Table<T>({
     const align: TableColumnAlign = column.align ?? (column.numeric ? 'right' : 'left');
     return {
       ...(column.width !== undefined ? { width: column.width } : { flex: column.flex ?? 1 }),
-      alignItems:
-        align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start',
+      alignItems: align === 'right' ? 'flex-end' : align === 'center' ? 'center' : 'flex-start',
       justifyContent: 'center',
     };
   };

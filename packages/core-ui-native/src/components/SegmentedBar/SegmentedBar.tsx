@@ -6,14 +6,7 @@ import { useThemedStyles } from '../../theme/useThemedStyles';
 import { Typography } from '../Typography';
 
 export type SegmentedBarTone =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'neutral'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error';
+  'primary' | 'secondary' | 'accent' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
 
 export type SegmentedBarSize = 'sm' | 'md' | 'lg';
 

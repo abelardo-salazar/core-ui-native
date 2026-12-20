@@ -1,5 +1,12 @@
 import React, { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 
 import { useTheme } from '../../theme/useTheme';
 import { BottomSheet } from '../BottomSheet';
@@ -80,7 +87,10 @@ function toDayTime(date: Date): number {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
 }
 
-function formatRangeValue(range: DateRangeValue, formatDate: (date: Date) => string): string | undefined {
+function formatRangeValue(
+  range: DateRangeValue,
+  formatDate: (date: Date) => string,
+): string | undefined {
   if (!range.start && !range.end) {
     return undefined;
   }

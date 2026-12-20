@@ -1,8 +1,7 @@
 export type ArithmeticParseError = 'empty' | 'syntax' | 'division_by_zero' | 'overflow';
 
 export type ArithmeticParseResult =
-  | { ok: true; value: number }
-  | { ok: false; error: ArithmeticParseError };
+  { ok: true; value: number } | { ok: false; error: ArithmeticParseError };
 
 /**
  * Pure recursive-descent parser for basic arithmetic expressions.
@@ -37,7 +36,7 @@ export function evaluateArithmeticExpression(input: string): ArithmeticParseResu
       if (!right.ok) {
         return right;
       }
-      const next = op === '+' ? left.value + right.value : left.value - right.value;
+      const next: number = op === '+' ? left.value + right.value : left.value - right.value;
       if (!Number.isFinite(next)) {
         return { ok: false, error: 'overflow' };
       }
@@ -64,13 +63,13 @@ export function evaluateArithmeticExpression(input: string): ArithmeticParseResu
         if (right.value === 0) {
           return { ok: false, error: 'division_by_zero' };
         }
-        const next = left.value / right.value;
+        const next: number = left.value / right.value;
         if (!Number.isFinite(next)) {
           return { ok: false, error: 'overflow' };
         }
         left = { ok: true, value: next };
       } else {
-        const next = left.value * right.value;
+        const next: number = left.value * right.value;
         if (!Number.isFinite(next)) {
           return { ok: false, error: 'overflow' };
         }

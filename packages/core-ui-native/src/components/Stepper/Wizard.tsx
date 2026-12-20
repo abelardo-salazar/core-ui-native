@@ -115,10 +115,7 @@ export function Wizard({
         onStepPress={allowStepClick ? goTo : undefined}
       />
 
-      <View
-        testID={testID ? `${testID}-content` : undefined}
-        style={styles.content}
-      >
+      <View testID={testID ? `${testID}-content` : undefined} style={styles.content}>
         {currentStep?.content}
       </View>
 

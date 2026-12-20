@@ -75,7 +75,8 @@ export function FilterBar({
   }));
 
   const shouldShowSearch = showSearch ?? Boolean(onSearchChange);
-  const hasActiveFilters = searchValue.trim().length > 0 || filters.some((f) => Boolean(f.selected));
+  const hasActiveFilters =
+    searchValue.trim().length > 0 || filters.some((f) => Boolean(f.selected));
   const shouldShowClear = showClearAll ?? (Boolean(onClearAll) && hasActiveFilters);
 
   return (

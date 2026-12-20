@@ -12,7 +12,8 @@
     "showcase": "pnpm --filter showcase start",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release:check": "pnpm --filter @abelardo-salazar/core-ui-native exec npm pack --dry-run"
+    "release:check": "pnpm --filter @abelardo-salazar/core-ui-native exec npm pack --dry-run",
+    "ci": "pnpm lint && pnpm format:check && pnpm build && pnpm typecheck && pnpm test && pnpm release:check"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

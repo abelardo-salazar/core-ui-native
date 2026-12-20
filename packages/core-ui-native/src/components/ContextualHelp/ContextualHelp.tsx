@@ -1,11 +1,5 @@
 import React, { useState, type ReactNode } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '../../theme/useTheme';
 import { BottomSheet } from '../BottomSheet';
@@ -204,7 +198,6 @@ export function ContextualHelp({
       triggerAccessibilityLabel={resolvedLabel}
       trigger={
         <View
-          testID={testID ? `${testID}-trigger` : undefined}
           accessibilityState={{ expanded: isOpen, disabled: Boolean(disabled) }}
           style={[
             styles.triggerButton,

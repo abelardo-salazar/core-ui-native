@@ -59,7 +59,9 @@ const DEFAULT_LABELS: Required<CurrencyCalculatorLabels> = {
   previewPrefix: '=',
 };
 
-const KEYPAD_ROWS: ReadonlyArray<ReadonlyArray<{ key: string; label: string; kind: 'digit' | 'op' | 'action' }>> = [
+const KEYPAD_ROWS: ReadonlyArray<
+  ReadonlyArray<{ key: string; label: string; kind: 'digit' | 'op' | 'action' }>
+> = [
   [
     { key: 'C', label: 'C', kind: 'action' },
     { key: '(', label: '(', kind: 'op' },
@@ -209,10 +211,7 @@ export const CurrencyInput = forwardRef<TextInput, CurrencyInputProps>(function 
   const [calcOpen, setCalcOpen] = useState(false);
   const [expression, setExpression] = useState('');
 
-  const labels = useMemo(
-    () => ({ ...DEFAULT_LABELS, ...calculatorLabels }),
-    [calculatorLabels],
-  );
+  const labels = useMemo(() => ({ ...DEFAULT_LABELS, ...calculatorLabels }), [calculatorLabels]);
 
   const resolvedPrefix = prefix ?? (symbolPosition === 'prefix' ? currencySymbol : undefined);
   const resolvedSuffix =
@@ -223,15 +222,14 @@ export const CurrencyInput = forwardRef<TextInput, CurrencyInputProps>(function 
     if (symbolPosition === 'suffix') {
       return `${formatted} ${currencyCode ?? currencySymbol}`;
     }
-    return currencyCode ? `${currencySymbol}${formatted} ${currencyCode}` : `${currencySymbol}${formatted}`;
+    return currencyCode
+      ? `${currencySymbol}${formatted} ${currencyCode}`
+      : `${currencySymbol}${formatted}`;
   };
 
   const previewFormatter = formatPreview ?? defaultFormatPreview;
 
-  const parseResult = useMemo(
-    () => evaluateArithmeticExpression(expression),
-    [expression],
-  );
+  const parseResult = useMemo(() => evaluateArithmeticExpression(expression), [expression]);
 
   const openCalculator = () => {
     if (disabled) {
@@ -332,11 +330,7 @@ export const CurrencyInput = forwardRef<TextInput, CurrencyInputProps>(function 
   ]);
 
   const previewColor =
-    expression.trim().length === 0
-      ? 'baseContentMuted'
-      : parseResult.ok
-        ? 'primary'
-        : 'errorFocus';
+    expression.trim().length === 0 ? 'baseContentMuted' : parseResult.ok ? 'primary' : 'errorFocus';
 
   return (
     <>
@@ -447,7 +441,13 @@ export const CurrencyInput = forwardRef<TextInput, CurrencyInputProps>(function 
                     >
                       <Typography
                         variant="h4"
-                        color={isEquals ? 'primaryContent' : cell.kind === 'op' ? 'primary' : 'baseContent'}
+                        color={
+                          isEquals
+                            ? 'primaryContent'
+                            : cell.kind === 'op'
+                              ? 'primary'
+                              : 'baseContent'
+                        }
                         style={{
                           fontFamily: theme.typography.fontFamily.medium,
                         }}

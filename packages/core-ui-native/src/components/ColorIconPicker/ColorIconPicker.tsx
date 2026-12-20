@@ -96,17 +96,17 @@ export function ColorIconPicker({
     onChange?.(next);
   };
 
-  const previewNode = activeIconOption
-    ? typeof activeIconOption.icon === 'function'
-      ? activeIconOption.icon({ color: activeColorMeta.contentColor, size: 24 })
-      : typeof activeIconOption.icon === 'string'
-        ? (
-            <Typography variant="h4" style={{ color: activeColorMeta.contentColor }}>
-              {activeIconOption.icon}
-            </Typography>
-          )
-        : activeIconOption.icon
-    : null;
+  const previewNode = activeIconOption ? (
+    typeof activeIconOption.icon === 'function' ? (
+      activeIconOption.icon({ color: activeColorMeta.contentColor, size: 24 })
+    ) : typeof activeIconOption.icon === 'string' ? (
+      <Typography variant="h4" style={{ color: activeColorMeta.contentColor }}>
+        {activeIconOption.icon}
+      </Typography>
+    ) : (
+      activeIconOption.icon
+    )
+  ) : null;
 
   return (
     <View testID={testID} style={[styles.container, { gap: theme.spacing.md }, style]}>

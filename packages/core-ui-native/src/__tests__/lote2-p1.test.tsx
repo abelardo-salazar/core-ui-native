@@ -135,11 +135,7 @@ describe('Lote 2 (P1)', () => {
     it('opens popover on trigger press and closes on backdrop press', () => {
       const onOpenChange = jest.fn();
       const { getByTestId, getByText } = renderWithMode(
-        <Popover
-          testID="pop"
-          trigger={<Text>Abrir</Text>}
-          onOpenChange={onOpenChange}
-        >
+        <Popover testID="pop" trigger={<Text>Abrir</Text>} onOpenChange={onOpenChange}>
           <Text>Contenido contextual</Text>
         </Popover>,
         'light',
@@ -227,12 +223,7 @@ describe('Lote 2 (P1)', () => {
       ];
 
       const { getByTestId } = renderWithMode(
-        <ColorIconPicker
-          testID="cip"
-          label="Categoría"
-          icons={icons}
-          onChange={onChange}
-        />,
+        <ColorIconPicker testID="cip" label="Categoría" icons={icons} onChange={onChange} />,
         'light',
       );
 

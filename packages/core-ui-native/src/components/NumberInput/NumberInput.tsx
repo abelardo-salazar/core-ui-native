@@ -4,8 +4,10 @@ import { type TextInput } from 'react-native';
 import { Input, type InputProps } from '../Input';
 import { Typography } from '../Typography';
 
-export interface NumberInputProps
-  extends Omit<InputProps, 'value' | 'defaultValue' | 'onChangeText' | 'keyboardType'> {
+export interface NumberInputProps extends Omit<
+  InputProps,
+  'value' | 'defaultValue' | 'onChangeText' | 'keyboardType'
+> {
   /** Controlled numeric value. Use `null` or `undefined` for empty state. */
   value?: number | null;
   /** Uncontrolled initial numeric value. */

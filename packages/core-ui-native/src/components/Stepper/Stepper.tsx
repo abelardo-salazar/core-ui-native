@@ -61,10 +61,7 @@ export function Stepper({
     <View
       testID={testID}
       accessibilityRole="list"
-      style={[
-        isHorizontal ? styles.horizontalContainer : styles.verticalContainer,
-        style,
-      ]}
+      style={[isHorizontal ? styles.horizontalContainer : styles.verticalContainer, style]}
     >
       {steps.map((step, index) => {
         const status = resolveStatus(step, index, activeStep);
@@ -92,8 +89,7 @@ export function Stepper({
           textColor = 'primaryContent';
         }
 
-        const connectorColor =
-          status === 'completed' ? theme.colors.success : theme.colors.base300;
+        const connectorColor = status === 'completed' ? theme.colors.success : theme.colors.base300;
 
         const stepBody = (
           <View

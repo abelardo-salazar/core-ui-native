@@ -1,5 +1,1 @@
-export {
-  StateBoundary,
-  type StateBoundaryProps,
-  type StateBoundaryStatus,
-} from './StateBoundary';
+export { StateBoundary, type StateBoundaryProps, type StateBoundaryStatus } from './StateBoundary';
