@@ -6,12 +6,15 @@ import {
   Progress,
   ProgressRing,
   Row,
+  SegmentedBar,
   Skeleton,
   Stack,
+  StateBoundary,
   Typography,
   useThemedStyles,
   useToast,
   type CoreUITheme,
+  type StateBoundaryStatus,
 } from '@abelardo-salazar/core-ui-native';
 
 export function LoadingFeedbackSection() {
@@ -20,6 +23,7 @@ export function LoadingFeedbackSection() {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(65);
   const [showBanner, setShowBanner] = useState(true);
+  const [boundaryStatus, setBoundaryStatus] = useState<StateBoundaryStatus>('ready');
 
   return (
     <Stack gap="md" style={styles.card}>
@@ -48,6 +52,39 @@ export function LoadingFeedbackSection() {
       <Typography variant="label">Progress y ProgressRing</Typography>
       <Progress value={progress} max={100} label="Progreso de carga" showValue tone="primary" />
       <Progress indeterminate tone="secondary" size="sm" />
+
+      <Typography variant="label">SegmentedBar</Typography>
+      <SegmentedBar
+        showPercentages
+        segments={[
+          { id: 'food', label: 'Comida', value: 45, tone: 'primary', formattedValue: '$450' },
+          { id: 'rent', label: 'Renta', value: 35, tone: 'secondary', formattedValue: '$350' },
+          { id: 'other', label: 'Otros', value: 20, tone: 'accent', formattedValue: '$200' },
+        ]}
+      />
+
+      <Typography variant="label">StateBoundary</Typography>
+      <Row gap="xs" wrap>
+        {(['ready', 'loading', 'empty', 'error', 'offline'] as StateBoundaryStatus[]).map((st) => (
+          <Button
+            key={st}
+            size="sm"
+            variant={boundaryStatus === st ? 'primary' : 'outline'}
+            onPress={() => setBoundaryStatus(st)}
+          >
+            {st}
+          </Button>
+        ))}
+      </Row>
+      <StateBoundary
+        status={boundaryStatus}
+        emptyTitle="Sin movimientos"
+        emptyDescription="Aún no tienes transacciones en este período."
+        errorDescription="No se pudieron cargar los datos."
+        onRetry={() => setBoundaryStatus('ready')}
+      >
+        <Typography variant="bodySm">Contenido cargado correctamente.</Typography>
+      </StateBoundary>
 
       <Row gap="md" align="center" wrap>
         <ProgressRing value={progress} showValue tone="primary" label="Actual" />

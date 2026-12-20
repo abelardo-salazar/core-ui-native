@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import {
+  CurrencyInput,
+  FilterBar,
   Input,
   OTPInput,
   Row,
@@ -21,6 +23,9 @@ export function InputsSection() {
   const [notes, setNotes] = useState('');
   const [otp, setOtp] = useState('');
   const [otpCompleted, setOtpCompleted] = useState<string | null>(null);
+  const [amount, setAmount] = useState<number | null>(100);
+  const [filterQuery, setFilterQuery] = useState('');
+  const [selectedFilter, setSelectedFilter] = useState<string | null>('all');
 
   return (
     <Stack gap="md" style={styles.card}>
@@ -32,6 +37,36 @@ export function InputsSection() {
         placeholder="Buscar componentes..."
         cancelLabel="Cancelar"
         onCancel={() => setSearch('')}
+      />
+
+      <FilterBar
+        searchValue={filterQuery}
+        onSearchChange={setFilterQuery}
+        searchPlaceholder="Filtrar movimientos..."
+        filters={[
+          { id: 'all', label: 'Todos', selected: selectedFilter === 'all' },
+          { id: 'income', label: 'Ingresos', selected: selectedFilter === 'income' },
+          { id: 'expense', label: 'Gastos', selected: selectedFilter === 'expense' },
+        ]}
+        onFilterPress={(id) => setSelectedFilter(id)}
+        onClearAll={() => {
+          setFilterQuery('');
+          setSelectedFilter(null);
+        }}
+      />
+
+      <CurrencyInput
+        label="Monto con calculadora"
+        value={amount}
+        onValueChange={setAmount}
+        currencySymbol="$"
+        currencyCode="USD"
+        enableCalculator
+        calculatorReferences={[
+          { id: 'iva', label: 'IVA', value: 16, hint: '16%' },
+          { id: 'tip', label: 'Propina', value: 10, hint: '$10' },
+        ]}
+        helperText="Toca ÷ dentro del campo para abrir la calculadora."
       />
 
       <Input

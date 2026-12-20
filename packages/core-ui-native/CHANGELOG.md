@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.0
+
+### Nuevos componentes (Lote 2 — P1)
+
+- **`DateRangePicker`**: selector de rango de fechas sobre `Calendar` con presets configurables (`DateRangePreset`, `DateRangeValue`).
+- **`DocumentPicker` / `FileInput`**: selector y lista de documentos con estados de carga, validación y utilidad `formatFileSize`.
+- **`Popover` / `Tooltip`**: superficie flotante posicionada (`PopoverPlacement`) y tooltip accesible.
+- **`Stepper` / `Wizard`**: indicador de pasos (`horizontal` / `vertical`) y flujo guiado multipaso con navegación.
+- **`ColorPicker` / `IconPicker` / `ColorIconPicker`**: selectores de color, ícono y combinación color + ícono.
+- **`Table` / `DataTable`**: tabla tipada con alineación de columnas, ordenamiento y soporte táctil.
+
+### Ayuda contextual, onboarding y tours (Lote 3 — P2)
+
+- **`ContextualHelp`**: popover de ayuda contextual anclado a disparadores accesibles.
+- **`ChecklistCard` / `OnboardingChecklist`**: tarjeta de progreso y lista de pasos de onboarding.
+- **`SpotlightTour` / `Coachmark`**: recorrido guiado con recorte visual y subpath dedicado `@abelardo-salazar/core-ui-native/tour`.
+
+### Patrones financieros y de productividad
+
+- **`CurrencyInput` (`enableCalculator`)**: calculadora aritmética opcional en `BottomSheet` con parser recursivo puro (`evaluateArithmeticExpression`), vista previa en vivo (`accessibilityLiveRegion="polite"`), teclado 4×5 y chips de `calculatorReferences`.
+- **`StateBoundary`**: wrapper para estados `ready`, `loading`, `empty`, `error` y `offline` componiendo `Skeleton`, `EmptyState`, `Alert` y `OfflineBanner`.
+- **`SegmentedBar` (`StackedProgress`)**: barra horizontal multi-segmento con tonos del tema y leyenda/porcentajes opcionales.
+- **`FilterBar`**: barra de filtros móvil con `SearchBar`, `ScrollRow` de `Chip`s y acción de limpiar filtros.
+- **`CopyButton`**: botón con feedback transitorio (`Copiado` + ícono `✓`) y callback `onCopy` sin dependencias nativas nuevas.
+
 ## 0.2.0
 
 ### Correcciones críticas en dispositivo real (P0)

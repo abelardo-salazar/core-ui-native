@@ -77,7 +77,15 @@ export { Slider, type SliderProps, type SliderTone } from './components/Slider';
 // Capa 1: Text Inputs
 export { Input, type InputProps, type InputSize, type InputStatus } from './components/Input';
 export { NumberInput, type NumberInputProps } from './components/NumberInput';
-export { CurrencyInput, type CurrencyInputProps } from './components/CurrencyInput';
+export {
+  CurrencyInput,
+  evaluateArithmeticExpression,
+  type ArithmeticParseError,
+  type ArithmeticParseResult,
+  type CurrencyCalculatorLabels,
+  type CurrencyCalculatorReference,
+  type CurrencyInputProps,
+} from './components/CurrencyInput';
 export { Textarea, type TextareaProps } from './components/Textarea';
 export { SearchBar, type SearchBarProps } from './components/SearchBar';
 export { OTPInput, type OTPInputProps } from './components/OTPInput';
@@ -324,3 +332,22 @@ export {
   type SpotlightTourLabels,
   type SpotlightTourProps,
 } from './components/SpotlightTour';
+
+// Financial & Productivity Patterns (P0 / P1)
+export {
+  StateBoundary,
+  type StateBoundaryProps,
+  type StateBoundaryStatus,
+} from './components/StateBoundary';
+export {
+  SegmentedBar,
+  StackedProgress,
+  type SegmentedBarProps,
+  type SegmentedBarSegment,
+  type SegmentedBarSize,
+  type SegmentedBarTone,
+  type StackedProgressProps,
+  type StackedProgressSegment,
+} from './components/SegmentedBar';
+export { FilterBar, type FilterBarProps, type FilterOption } from './components/FilterBar';
+export { CopyButton, type CopyButtonProps } from './components/CopyButton';

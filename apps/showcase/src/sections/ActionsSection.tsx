@@ -3,6 +3,7 @@ import { StyleSheet, type ViewStyle } from 'react-native';
 import {
   Button,
   Chip,
+  CopyButton,
   QuantityStepper,
   Row,
   Stack,
@@ -61,6 +62,7 @@ export function ActionsSection() {
         <Button size="md" disabled onPress={() => {}}>
           Deshabilitado
         </Button>
+        <CopyButton value="0102-0304-05" label="Copiar cuenta" onCopy={() => {}} />
       </Row>
 
       <Typography variant="label">Chip (seleccionable y descartable)</Typography>
