@@ -1,6 +1,6 @@
 {
   "name": "@abelardo-salazar/core-ui-native",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Sistema de diseño en React Native (Expo) accesible y tipado, hermano móvil de @abelardo-salazar/core-ui-design-system",
   "license": "MIT",
   "author": "Abelardo Salazar",
