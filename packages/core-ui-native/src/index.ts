@@ -103,6 +103,15 @@ export {
   type RadioGroupProps,
   type RadioItemProps,
 } from './components/RadioGroup';
+export {
+  EntityPicker,
+  VisualRadioGroup,
+  type EntityPickerOption,
+  type EntityPickerProps,
+  type VisualRadioGroupProps,
+  type VisualRadioOption,
+  type VisualRadioVariant,
+} from './components/VisualRadioGroup';
 export { Switch, SwitchField, type SwitchFieldProps, type SwitchProps } from './components/Switch';
 export { SelectionField, type SelectionFieldProps } from './components/SelectionField';
 
