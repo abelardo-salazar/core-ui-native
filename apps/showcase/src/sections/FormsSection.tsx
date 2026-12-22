@@ -12,16 +12,66 @@ import {
   Stack,
   SwitchField,
   Typography,
+  VisualRadioGroup,
   useThemedStyles,
   type CoreUITheme,
+  type VisualRadioOption,
 } from '@abelardo-salazar/core-ui-native';
 
 const COUNTRY_OPTIONS = ['México', 'Colombia', 'España', 'Argentina'];
+
+const CATEGORY_OPTIONS: VisualRadioOption[] = [
+  {
+    value: 'food',
+    label: 'Comida',
+    icon: <Typography variant="body">🍔</Typography>,
+    color: '#ef4444',
+  },
+  {
+    value: 'home',
+    label: 'Hogar',
+    icon: <Typography variant="body">🏠</Typography>,
+    color: '#3b82f6',
+  },
+  {
+    value: 'transport',
+    label: 'Transporte',
+    icon: <Typography variant="body">🚗</Typography>,
+    color: '#f59e0b',
+  },
+  {
+    value: 'health',
+    label: 'Salud',
+    icon: <Typography variant="body">💊</Typography>,
+    color: 'success',
+  },
+  {
+    value: 'travel',
+    label: 'Viajes',
+    icon: <Typography variant="body">✈️</Typography>,
+    color: '#8b5cf6',
+  },
+  {
+    value: 'fun',
+    label: 'Ocio',
+    icon: <Typography variant="body">🎮</Typography>,
+    color: '#ec4899',
+  },
+];
+
+const PRIORITY_OPTIONS: VisualRadioOption[] = [
+  { value: 'low', label: 'Baja', color: 'success' },
+  { value: 'medium', label: 'Media', color: 'warning' },
+  { value: 'high', label: 'Alta', color: 'error' },
+  { value: 'archived', label: 'Archivada', color: 'neutral', disabled: true },
+];
 
 export function FormsSection() {
   const styles = useThemedStyles(createStyles);
   const [name, setName] = useState('');
   const [plan, setPlan] = useState('pro');
+  const [category, setCategory] = useState('food');
+  const [priority, setPriority] = useState('medium');
   const [countryIndex, setCountryIndex] = useState<number | null>(null);
   const [notifications, setNotifications] = useState(true);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -83,6 +133,25 @@ export function FormsSection() {
         <RadioItem value="free" label="Gratis" description="Para pruebas personales" />
         <RadioItem value="pro" label="Profesional" description="Equipos y soporte prioritario" />
       </RadioGroup>
+
+      <VisualRadioGroup
+        label="Categoría (grid)"
+        variant="grid"
+        options={CATEGORY_OPTIONS}
+        value={category}
+        onChange={setCategory}
+        maxVisible={4}
+        fullWidth
+      />
+
+      <VisualRadioGroup
+        label="Prioridad (pills)"
+        variant="pills"
+        options={PRIORITY_OPTIONS}
+        value={priority}
+        onChange={setPriority}
+        fullWidth
+      />
 
       <SwitchField
         label="Notificaciones push"
