@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0
+
+### Nuevos componentes
+
+- **`QuickDateInput`**: nuevo componente selector rápido de fecha con presets configurables (`QuickDatePreset`), integración con calendario y pruebas unitarias (#4).
+- **`VisualRadioGroup`**: nuevo componente de selección exclusiva con opciones visuales enriquecidas, pruebas unitarias y sección en el showcase (#3).
+
+### Mejoras
+
+- **`ColorPicker` / `IconPicker` / `ColorIconPicker`**: soporte para `fullWidth`, `columns` y `maxHeight` (#2).
+
+### CI y calidad
+
+- Endurecimiento del pipeline de GitHub Actions, nuevo script `pnpm ci` y correcciones de lint, typecheck y pruebas.
+
 ## 0.3.0
 
 ### Nuevos componentes (Lote 2 — P1)
