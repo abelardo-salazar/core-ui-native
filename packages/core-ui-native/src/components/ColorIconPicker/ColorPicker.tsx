@@ -24,6 +24,10 @@ export interface ColorPickerProps {
   options?: readonly ColorSwatchOption[];
   /** Optional section label. */
   label?: string;
+  /** Distributes swatches evenly across the full width of the container. Defaults to `false`. */
+  fullWidth?: boolean;
+  /** Number of columns per row when `fullWidth` is enabled. Defaults to `4`. */
+  columns?: number;
   /** Disables selection. */
   disabled?: boolean;
   /** Optional container style. */
@@ -37,11 +41,14 @@ export function ColorPicker({
   onChange,
   options,
   label,
+  fullWidth = false,
+  columns = 4,
   disabled = false,
   style,
   testID,
 }: ColorPickerProps) {
   const { theme } = useTheme();
+  const columnCount = Math.max(1, Math.floor(columns));
 
   const resolvedOptions = useMemo<readonly ColorSwatchOption[]>(() => {
     if (options) {
@@ -99,6 +106,56 @@ export function ColorPicker({
     ];
   }, [options, theme.colors]);
 
+  const renderSwatch = (option: ColorSwatchOption) => {
+    const selected = value === option.value;
+    return (
+      <Pressable
+        key={option.value}
+        testID={testID ? `${testID}-swatch-${option.value}` : undefined}
+        disabled={disabled}
+        onPress={disabled ? undefined : () => onChange?.(option.value)}
+        accessibilityRole="radio"
+        accessibilityLabel={option.label}
+        accessibilityState={{ selected, disabled }}
+        style={({ pressed }) => [
+          styles.swatch,
+          {
+            width: fullWidth ? theme.metrics.minTouchTarget : undefined,
+            height: fullWidth ? theme.metrics.minTouchTarget : undefined,
+            minWidth: theme.metrics.minTouchTarget,
+            minHeight: theme.metrics.minTouchTarget,
+            borderRadius: theme.radii.pill,
+            backgroundColor: option.color,
+            borderWidth: selected ? 3 : 1,
+            borderColor: selected ? theme.colors.baseContent : theme.colors.base300,
+            opacity: disabled ? 0.45 : pressed ? 0.8 : 1,
+          },
+        ]}
+      >
+        {selected ? (
+          <Typography
+            variant="bodySm"
+            weight="bold"
+            style={{ color: option.contentColor ?? theme.colors.base100 }}
+          >
+            ✓
+          </Typography>
+        ) : null}
+      </Pressable>
+    );
+  };
+
+  const rows: (ColorSwatchOption | null)[][] = [];
+  if (fullWidth) {
+    for (let i = 0; i < resolvedOptions.length; i += columnCount) {
+      const row: (ColorSwatchOption | null)[] = resolvedOptions.slice(i, i + columnCount);
+      while (row.length < columnCount) {
+        row.push(null);
+      }
+      rows.push(row);
+    }
+  }
+
   return (
     <View testID={testID} style={[styles.container, { gap: theme.spacing.sm }, style]}>
       {label ? (
@@ -107,44 +164,39 @@ export function ColorPicker({
         </Typography>
       ) : null}
 
-      <View accessibilityRole="radiogroup" style={[styles.grid, { gap: theme.spacing.sm }]}>
-        {resolvedOptions.map((option) => {
-          const selected = value === option.value;
-          return (
-            <Pressable
-              key={option.value}
-              testID={testID ? `${testID}-swatch-${option.value}` : undefined}
-              disabled={disabled}
-              onPress={disabled ? undefined : () => onChange?.(option.value)}
-              accessibilityRole="radio"
-              accessibilityLabel={option.label}
-              accessibilityState={{ selected, disabled }}
-              style={({ pressed }) => [
-                styles.swatch,
-                {
-                  minWidth: theme.metrics.minTouchTarget,
-                  minHeight: theme.metrics.minTouchTarget,
-                  borderRadius: theme.radii.pill,
-                  backgroundColor: option.color,
-                  borderWidth: selected ? 3 : 1,
-                  borderColor: selected ? theme.colors.baseContent : theme.colors.base300,
-                  opacity: disabled ? 0.45 : pressed ? 0.8 : 1,
-                },
-              ]}
-            >
-              {selected ? (
-                <Typography
-                  variant="bodySm"
-                  weight="bold"
-                  style={{ color: option.contentColor ?? theme.colors.base100 }}
-                >
-                  ✓
-                </Typography>
-              ) : null}
-            </Pressable>
-          );
-        })}
-      </View>
+      {fullWidth ? (
+        <View
+          testID={testID ? `${testID}-grid` : undefined}
+          accessibilityRole="radiogroup"
+          style={[styles.fullWidthGrid, { gap: theme.spacing.sm }]}
+        >
+          {rows.map((row, rowIndex) => (
+            <View key={`row-${rowIndex}`} style={[styles.row, { gap: theme.spacing.sm }]}>
+              {row.map((option, colIndex) =>
+                option ? (
+                  <View
+                    key={option.value}
+                    testID={testID ? `${testID}-cell-${option.value}` : undefined}
+                    style={styles.cell}
+                  >
+                    {renderSwatch(option)}
+                  </View>
+                ) : (
+                  <View key={`spacer-${rowIndex}-${colIndex}`} style={styles.cell} />
+                ),
+              )}
+            </View>
+          ))}
+        </View>
+      ) : (
+        <View
+          testID={testID ? `${testID}-grid` : undefined}
+          accessibilityRole="radiogroup"
+          style={[styles.grid, { gap: theme.spacing.sm }]}
+        >
+          {resolvedOptions.map(renderSwatch)}
+        </View>
+      )}
     </View>
   );
 }
@@ -157,6 +209,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
+  },
+  fullWidthGrid: {
+    width: '100%',
+  },
+  row: {
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  cell: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   swatch: {
     alignItems: 'center',

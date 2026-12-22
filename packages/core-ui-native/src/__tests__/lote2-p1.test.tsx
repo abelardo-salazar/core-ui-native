@@ -244,6 +244,81 @@ describe('Lote 2 (P1)', () => {
       expect(ColorPicker).toBeDefined();
       expect(IconPicker).toBeDefined();
     });
+
+    it('supports fullWidth, columns, and maxHeight on IconPicker', () => {
+      const onChange = jest.fn();
+      const icons = [
+        { value: 'a', label: 'A', icon: '★' },
+        { value: 'b', label: 'B', icon: '⌂' },
+        { value: 'c', label: 'C', icon: '♥' },
+        { value: 'd', label: 'D', icon: '⚡' },
+      ];
+
+      const { getByTestId } = renderWithMode(
+        <IconPicker
+          testID="ip"
+          options={icons}
+          fullWidth
+          columns={3}
+          maxHeight={140}
+          onChange={onChange}
+        />,
+      );
+
+      const gridStyle = flattenStyle(getByTestId('ip-grid').props.style);
+      expect(gridStyle.width).toBe('100%');
+
+      const scrollStyle = flattenStyle(getByTestId('ip-scroll').props.style);
+      expect(scrollStyle.maxHeight).toBe(140);
+
+      const tileStyle = flattenStyle(getByTestId('ip-icon-a').props.style);
+      expect(tileStyle.width).toBe('100%');
+      expect(tileStyle.minHeight).toBe(44);
+      expect(tileStyle.height).toBe(44);
+
+      fireEvent.press(getByTestId('ip-icon-d'));
+      expect(onChange).toHaveBeenCalledWith('d');
+    });
+
+    it('supports fullWidth and columns on ColorPicker with centered cells', () => {
+      const onChange = jest.fn();
+      const { getByTestId } = renderWithMode(
+        <ColorPicker testID="cp" fullWidth columns={4} onChange={onChange} />,
+      );
+
+      const gridStyle = flattenStyle(getByTestId('cp-grid').props.style);
+      expect(gridStyle.width).toBe('100%');
+
+      const cellStyle = flattenStyle(getByTestId('cp-cell-primary').props.style);
+      expect(cellStyle.flex).toBe(1);
+      expect(cellStyle.alignItems).toBe('center');
+
+      const swatchStyle = flattenStyle(getByTestId('cp-swatch-primary').props.style);
+      expect(swatchStyle.width).toBe(44);
+      expect(swatchStyle.height).toBe(44);
+
+      fireEvent.press(getByTestId('cp-swatch-error'));
+      expect(onChange).toHaveBeenCalledWith('error');
+    });
+
+    it('forwards fullWidth to ColorPicker and IconPicker inside ColorIconPicker', () => {
+      const icons = [{ value: 'star', label: 'Estrella', icon: '★' }];
+      const { getByTestId } = renderWithMode(
+        <ColorIconPicker
+          testID="cip-fw"
+          icons={icons}
+          fullWidth
+          colorColumns={4}
+          iconColumns={3}
+          iconMaxHeight={120}
+        />,
+      );
+
+      expect(flattenStyle(getByTestId('cip-fw-color-grid').props.style).width).toBe('100%');
+      expect(flattenStyle(getByTestId('cip-fw-icon-grid').props.style).width).toBe('100%');
+      expect(flattenStyle(getByTestId('cip-fw-icon-scroll').props.style).maxHeight).toBe(120);
+      expect(flattenStyle(getByTestId('cip-fw-icon-icon-star').props.style).width).toBe('100%');
+    });
   });
 
   describe('Table / DataTable', () => {

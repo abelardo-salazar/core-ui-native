@@ -28,6 +28,14 @@ export interface ColorIconPickerProps {
   colorLabel?: string;
   /** Label for the icon picker section. Defaults to `'Ícono'`. */
   iconLabel?: string;
+  /** Distributes swatches and icon buttons across the full width of the container. Defaults to `false`. */
+  fullWidth?: boolean;
+  /** Number of columns per row for the color picker when `fullWidth` is enabled. */
+  colorColumns?: number;
+  /** Number of columns per row for the icon picker when `fullWidth` is enabled. */
+  iconColumns?: number;
+  /** Optional maximum height for the icon picker grid (enables vertical scrolling). */
+  iconMaxHeight?: number;
   /** Disables interaction. */
   disabled?: boolean;
   /** Optional outer container style. */
@@ -45,6 +53,10 @@ export function ColorIconPicker({
   label,
   colorLabel = 'Color',
   iconLabel = 'Ícono',
+  fullWidth = false,
+  colorColumns,
+  iconColumns,
+  iconMaxHeight,
   disabled = false,
   style,
   testID,
@@ -136,6 +148,8 @@ export function ColorIconPicker({
         label={colorLabel}
         options={colors}
         value={activeValue.color}
+        fullWidth={fullWidth}
+        columns={colorColumns}
         disabled={disabled}
         onChange={(color) => updateValue({ ...activeValue, color })}
       />
@@ -145,6 +159,9 @@ export function ColorIconPicker({
         label={iconLabel}
         options={icons}
         value={activeValue.icon}
+        fullWidth={fullWidth}
+        columns={iconColumns}
+        maxHeight={iconMaxHeight}
         disabled={disabled}
         onChange={(icon) => updateValue({ ...activeValue, icon })}
       />
