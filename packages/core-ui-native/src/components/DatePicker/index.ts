@@ -6,3 +6,9 @@ export {
   type DateRangePreset,
   type DateRangeValue,
 } from './DateRangePicker';
+export {
+  DEFAULT_QUICK_DATE_PRESETS,
+  QuickDateInput,
+  type QuickDateInputProps,
+  type QuickDatePreset,
+} from './QuickDateInput';

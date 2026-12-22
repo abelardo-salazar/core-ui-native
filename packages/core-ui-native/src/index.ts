@@ -259,13 +259,17 @@ export { FAB, type FABPosition, type FABProps, type FABSize, type FABTone } from
 // Capa 3: Advanced Modules
 export {
   Calendar,
+  DEFAULT_QUICK_DATE_PRESETS,
   DatePicker,
   DateRangePicker,
+  QuickDateInput,
   type CalendarProps,
   type DatePickerProps,
   type DateRangePickerProps,
   type DateRangePreset,
   type DateRangeValue,
+  type QuickDateInputProps,
+  type QuickDatePreset,
 } from './components/DatePicker';
 export {
   ImageUploader,
