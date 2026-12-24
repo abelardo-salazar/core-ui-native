@@ -102,9 +102,9 @@ export function SelectionField({
 
         <Typography
           variant="body"
-          color="baseContent"
+          color={hasValue ? 'baseContent' : 'baseContentMuted'}
           numberOfLines={1}
-          style={[styles.valueText, !hasValue && styles.placeholder]}
+          style={styles.valueText}
         >
           {value ?? placeholder}
         </Typography>
@@ -116,10 +116,9 @@ export function SelectionField({
         ) : (
           <Typography
             variant="bodySm"
-            color="baseContent"
+            color="baseContentMuted"
             accessibilityElementsHidden
             importantForAccessibility="no"
-            style={styles.chevron}
           >
             ▾
           </Typography>
@@ -138,15 +137,10 @@ const styles = StyleSheet.create({
   valueText: {
     flex: 1,
   },
-  placeholder: {
-    opacity: 0.6,
-  },
   iconSlot: {
+    minWidth: 20,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  chevron: {
-    opacity: 0.7,
   },
   disabled: {
     opacity: 0.5,

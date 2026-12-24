@@ -29,11 +29,14 @@ export interface IconPickerProps {
   onChange?: (value: string) => void;
   /** Optional section label. */
   label?: string;
-  /** Distributes icon buttons across the full width of the container in a uniform grid. Defaults to `false`. */
+  /** Distributes icon buttons across the full width of the container in a uniform grid. Defaults to `true`. */
   fullWidth?: boolean;
   /** Number of columns per row when `fullWidth` is enabled. Defaults to `4`. */
   columns?: number;
-  /** Optional maximum height for the grid container; enables vertical scrolling when exceeded. */
+  /**
+   * Optional maximum height for the grid container; enables vertical scrolling when exceeded.
+   * @deprecated Prefer compact non-scrolling grids inside modals and forms so all options are visible at a glance.
+   */
   maxHeight?: number;
   /** Disables selection. */
   disabled?: boolean;
@@ -48,7 +51,7 @@ export function IconPicker({
   value,
   onChange,
   label,
-  fullWidth = false,
+  fullWidth = true,
   columns = 4,
   maxHeight,
   disabled = false,

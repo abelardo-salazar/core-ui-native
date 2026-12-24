@@ -75,8 +75,8 @@ export function FieldContainer({
       ) : helperText ? (
         <Typography
           variant="caption"
-          color="baseContent"
-          style={[styles.helperText, disabled ? styles.disabledText : undefined]}
+          color="baseContentMuted"
+          style={disabled ? styles.disabledText : undefined}
         >
           {helperText}
         </Typography>
@@ -92,9 +92,6 @@ const styles = StyleSheet.create({
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  helperText: {
-    opacity: 0.75,
   },
   disabledText: {
     opacity: 0.5,

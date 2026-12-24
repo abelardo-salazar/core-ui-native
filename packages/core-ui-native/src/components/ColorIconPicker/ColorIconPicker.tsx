@@ -28,13 +28,16 @@ export interface ColorIconPickerProps {
   colorLabel?: string;
   /** Label for the icon picker section. Defaults to `'Ícono'`. */
   iconLabel?: string;
-  /** Distributes swatches and icon buttons across the full width of the container. Defaults to `false`. */
+  /** Distributes swatches and icon buttons across the full width of the container. Defaults to `true`. */
   fullWidth?: boolean;
   /** Number of columns per row for the color picker when `fullWidth` is enabled. */
   colorColumns?: number;
   /** Number of columns per row for the icon picker when `fullWidth` is enabled. */
   iconColumns?: number;
-  /** Optional maximum height for the icon picker grid (enables vertical scrolling). */
+  /**
+   * Optional maximum height for the icon picker grid (enables vertical scrolling).
+   * @deprecated Prefer compact non-scrolling grids inside modals and forms so all options are visible at a glance.
+   */
   iconMaxHeight?: number;
   /** Disables interaction. */
   disabled?: boolean;
@@ -53,7 +56,7 @@ export function ColorIconPicker({
   label,
   colorLabel = 'Color',
   iconLabel = 'Ícono',
-  fullWidth = false,
+  fullWidth = true,
   colorColumns,
   iconColumns,
   iconMaxHeight,

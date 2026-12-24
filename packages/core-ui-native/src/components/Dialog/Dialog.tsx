@@ -1,11 +1,22 @@
 import React, { type ReactNode } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '../../theme/useTheme';
 import { Button, type ButtonVariant } from '../Button';
 import { Typography } from '../Typography';
 
 export type DialogTone = 'default' | 'info' | 'warning' | 'error';
+export type DialogPresentation = 'modal' | 'bottom-sheet';
 
 export interface DialogAction {
   /** Action button label. */
@@ -33,6 +44,18 @@ export interface DialogProps {
   description?: string;
   /** Semantic tone accent. Defaults to `'default'`. */
   tone?: DialogTone;
+  /** Presentation mode: centered `'modal'` or adaptive `'bottom-sheet'`. Defaults to `'modal'`. */
+  presentation?: DialogPresentation;
+  /** Renders the drag handle when `presentation` is `'bottom-sheet'`. Defaults to `true`. */
+  showHandle?: boolean;
+  /** Enables `KeyboardAvoidingView` to prevent keyboard obstruction. Defaults to `true`. */
+  keyboardAvoiding?: boolean;
+  /** Additional vertical offset passed to `KeyboardAvoidingView`. Defaults to `0`. */
+  keyboardVerticalOffset?: number;
+  /** Maximum height ratio relative to window height when presented as a bottom sheet. Defaults to `0.85`. */
+  maxHeightRatio?: number;
+  /** Optional sticky footer content overriding default action buttons. */
+  footer?: ReactNode;
   /** Optional leading icon. */
   icon?: ReactNode;
   /** Primary confirmation action. */
@@ -53,6 +76,12 @@ export function Dialog({
   title,
   description,
   tone = 'default',
+  presentation = 'modal',
+  showHandle = true,
+  keyboardAvoiding = true,
+  keyboardVerticalOffset = 0,
+  maxHeightRatio = 0.85,
+  footer,
   icon,
   primaryAction,
   secondaryAction,
@@ -61,6 +90,12 @@ export function Dialog({
   testID,
 }: DialogProps) {
   const { theme } = useTheme();
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+
+  const isBottomSheet = presentation === 'bottom-sheet';
+  const safeRatio = Math.min(Math.max(maxHeightRatio, 0.25), 0.95);
+  const maxHeight = Math.round(height * safeRatio);
 
   const accentColor =
     tone === 'info'
@@ -71,6 +106,154 @@ export function Dialog({
           ? theme.colors.errorFocus
           : theme.colors.primary;
 
+  const actionsContent =
+    footer ??
+    (primaryAction || secondaryAction ? (
+      <View style={[styles.actions, { gap: theme.spacing.sm }]}>
+        {secondaryAction ? (
+          <Button
+            testID={secondaryAction.testID}
+            variant={secondaryAction.variant ?? 'outline'}
+            onPress={secondaryAction.onPress}
+            loading={secondaryAction.loading}
+            disabled={secondaryAction.disabled}
+            style={styles.actionButton}
+          >
+            {secondaryAction.label}
+          </Button>
+        ) : null}
+
+        {primaryAction ? (
+          <Button
+            testID={primaryAction.testID}
+            variant={primaryAction.variant ?? (tone === 'error' ? 'destructive' : 'primary')}
+            onPress={primaryAction.onPress}
+            loading={primaryAction.loading}
+            disabled={primaryAction.disabled}
+            style={styles.actionButton}
+          >
+            {primaryAction.label}
+          </Button>
+        ) : null}
+      </View>
+    ) : null);
+
+  if (isBottomSheet) {
+    return (
+      <Modal
+        transparent
+        visible={visible}
+        animationType="slide"
+        statusBarTranslucent
+        onRequestClose={dismissible ? onClose : undefined}
+      >
+        <KeyboardAvoidingView
+          style={styles.sheetOverlay}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          enabled={keyboardAvoiding}
+          keyboardVerticalOffset={keyboardVerticalOffset}
+        >
+          <Pressable
+            testID={testID ? `${testID}-backdrop` : undefined}
+            onPress={dismissible ? onClose : undefined}
+            accessibilityElementsHidden={!dismissible}
+            importantForAccessibility={dismissible ? 'yes' : 'no'}
+            style={styles.backdrop}
+          />
+
+          <View
+            testID={testID}
+            accessibilityViewIsModal
+            accessibilityLabel={title}
+            style={[
+              styles.sheet,
+              {
+                backgroundColor: theme.colors.base100,
+                borderTopLeftRadius: theme.radii.box,
+                borderTopRightRadius: theme.radii.box,
+                borderColor: theme.colors.base300,
+                maxHeight,
+                paddingBottom: Math.max(insets.bottom, theme.spacing.lg),
+              },
+            ]}
+          >
+            {tone !== 'default' ? (
+              <View style={[styles.toneBar, { backgroundColor: accentColor }]} />
+            ) : null}
+
+            {showHandle ? (
+              <View
+                style={[styles.handleContainer, { paddingTop: theme.spacing.sm }]}
+                accessibilityElementsHidden
+                importantForAccessibility="no"
+              >
+                <View style={[styles.handle, { backgroundColor: theme.colors.base300 }]} />
+              </View>
+            ) : null}
+
+            <View
+              style={[
+                styles.headerRow,
+                styles.sheetHeader,
+                {
+                  paddingHorizontal: theme.spacing.lg,
+                  paddingTop: showHandle ? theme.spacing.sm : theme.spacing.lg,
+                  paddingBottom: theme.spacing.md,
+                  borderBottomColor: theme.colors.base300,
+                  gap: theme.spacing.sm,
+                },
+              ]}
+            >
+              {icon ? <View style={styles.iconSlot}>{icon}</View> : null}
+              <Typography
+                variant="h3"
+                color="baseContent"
+                accessibilityRole="header"
+                style={styles.title}
+              >
+                {title}
+              </Typography>
+            </View>
+
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{
+                paddingHorizontal: theme.spacing.lg,
+                paddingTop: theme.spacing.md,
+                paddingBottom: theme.spacing.md,
+                gap: theme.spacing.md,
+              }}
+            >
+              {description ? (
+                <Typography variant="bodySm" color="baseContentMuted">
+                  {description}
+                </Typography>
+              ) : null}
+
+              {children}
+            </ScrollView>
+
+            {actionsContent ? (
+              <View
+                testID={testID ? `${testID}-footer` : undefined}
+                style={[
+                  styles.sheetFooter,
+                  {
+                    paddingHorizontal: theme.spacing.lg,
+                    paddingTop: theme.spacing.sm,
+                    borderTopColor: theme.colors.base300,
+                  },
+                ]}
+              >
+                {actionsContent}
+              </View>
+            ) : null}
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
+    );
+  }
+
   return (
     <Modal
       transparent
@@ -79,7 +262,12 @@ export function Dialog({
       statusBarTranslucent
       onRequestClose={dismissible ? onClose : undefined}
     >
-      <View style={[styles.overlay, { padding: theme.spacing.lg }]}>
+      <KeyboardAvoidingView
+        style={[styles.overlay, { padding: theme.spacing.lg }]}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled={keyboardAvoiding}
+        keyboardVerticalOffset={keyboardVerticalOffset}
+      >
         <Pressable
           testID={testID ? `${testID}-backdrop` : undefined}
           onPress={dismissible ? onClose : undefined}
@@ -119,47 +307,17 @@ export function Dialog({
             </View>
 
             {description ? (
-              <Typography variant="bodySm" color="baseContent" style={styles.description}>
+              <Typography variant="bodySm" color="baseContentMuted">
                 {description}
               </Typography>
             ) : null}
 
             {children}
 
-            {primaryAction || secondaryAction ? (
-              <View style={[styles.actions, { gap: theme.spacing.sm }]}>
-                {secondaryAction ? (
-                  <Button
-                    testID={secondaryAction.testID}
-                    variant={secondaryAction.variant ?? 'outline'}
-                    onPress={secondaryAction.onPress}
-                    loading={secondaryAction.loading}
-                    disabled={secondaryAction.disabled}
-                    style={styles.actionButton}
-                  >
-                    {secondaryAction.label}
-                  </Button>
-                ) : null}
-
-                {primaryAction ? (
-                  <Button
-                    testID={primaryAction.testID}
-                    variant={
-                      primaryAction.variant ?? (tone === 'error' ? 'destructive' : 'primary')
-                    }
-                    onPress={primaryAction.onPress}
-                    loading={primaryAction.loading}
-                    disabled={primaryAction.disabled}
-                    style={styles.actionButton}
-                  >
-                    {primaryAction.label}
-                  </Button>
-                ) : null}
-              </View>
-            ) : null}
+            {actionsContent}
           </View>
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
@@ -169,6 +327,10 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  sheetOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
@@ -180,9 +342,28 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
   },
+  sheet: {
+    width: '100%',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    overflow: 'hidden',
+  },
   toneBar: {
     height: 4,
     width: '100%',
+  },
+  handleContainer: {
+    alignItems: 'center',
+  },
+  handle: {
+    width: 40,
+    height: 4,
+    borderRadius: 9999,
+  },
+  sheetHeader: {
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  sheetFooter: {
+    borderTopWidth: StyleSheet.hairlineWidth,
   },
   body: {
     width: '100%',
@@ -197,9 +378,6 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-  },
-  description: {
-    opacity: 0.85,
   },
   actions: {
     flexDirection: 'row',

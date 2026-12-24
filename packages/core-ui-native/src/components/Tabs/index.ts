@@ -1,6 +1,8 @@
 export {
+  SegmentedTabs,
   TabPanel,
   Tabs,
+  type SegmentedTabsProps,
   type TabItem,
   type TabPanelProps,
   type TabsProps,

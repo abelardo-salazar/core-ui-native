@@ -70,6 +70,7 @@ export {
   type SegmentedControlOption,
   type SegmentedControlProps,
   type SegmentedControlSize,
+  type SegmentedControlTone,
 } from './components/SegmentedControl';
 export { QuantityStepper, type QuantityStepperProps } from './components/QuantityStepper';
 export { Slider, type SliderProps, type SliderTone } from './components/Slider';
@@ -118,16 +119,23 @@ export { SelectionField, type SelectionFieldProps } from './components/Selection
 // Capa 2: Surfaces & Lists
 export { Card, type CardProps, type CardVariant } from './components/Card';
 export { ListItem, type ListItemProps } from './components/ListItem';
-export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader';
+export {
+  SectionHeader,
+  type SectionHeaderAction,
+  type SectionHeaderActionLayout,
+  type SectionHeaderProps,
+} from './components/SectionHeader';
 export { ScrollRow, type ScrollRowProps } from './components/ScrollRow';
 export { AspectRatio, type AspectRatioProps } from './components/AspectRatio';
 export { Image, type ImageContentFit, type ImageProps } from './components/Image';
 export {
   StatCard,
+  SummaryStatCard,
   type StatCardDeltaTone,
   type StatCardProps,
   type StatCardSize,
   type StatCardTone,
+  type SummaryStatCardProps,
 } from './components/StatCard';
 export {
   Accordion,
@@ -218,7 +226,13 @@ export {
   type ActionSheetOption,
   type ActionSheetProps,
 } from './components/ActionSheet';
-export { Dialog, type DialogAction, type DialogProps, type DialogTone } from './components/Dialog';
+export {
+  Dialog,
+  type DialogAction,
+  type DialogPresentation,
+  type DialogProps,
+  type DialogTone,
+} from './components/Dialog';
 
 // Capa 3: Advanced Selection
 export {
@@ -240,8 +254,10 @@ export {
 
 // Capa 3: Navigation & Floating Actions
 export {
+  SegmentedTabs,
   TabPanel,
   Tabs,
+  type SegmentedTabsProps,
   type TabItem,
   type TabPanelProps,
   type TabsProps,

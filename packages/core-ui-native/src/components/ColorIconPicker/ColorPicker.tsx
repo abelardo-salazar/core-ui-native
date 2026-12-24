@@ -24,7 +24,7 @@ export interface ColorPickerProps {
   options?: readonly ColorSwatchOption[];
   /** Optional section label. */
   label?: string;
-  /** Distributes swatches evenly across the full width of the container. Defaults to `false`. */
+  /** Distributes swatches evenly across the full width of the container. Defaults to `true`. */
   fullWidth?: boolean;
   /** Number of columns per row when `fullWidth` is enabled. Defaults to `4`. */
   columns?: number;
@@ -41,7 +41,7 @@ export function ColorPicker({
   onChange,
   options,
   label,
-  fullWidth = false,
+  fullWidth = true,
   columns = 4,
   disabled = false,
   style,
