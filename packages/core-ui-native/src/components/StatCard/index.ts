@@ -5,3 +5,4 @@ export {
   type StatCardSize,
   type StatCardTone,
 } from './StatCard';
+export { SummaryStatCard, type SummaryStatCardProps } from './SummaryStatCard';

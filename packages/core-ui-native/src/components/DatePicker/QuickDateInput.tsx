@@ -337,6 +337,7 @@ export function QuickDateInput({
                 style={({ pressed }) => [
                   styles.pill,
                   {
+                    minHeight: theme.metrics.minTouchTarget,
                     borderRadius: theme.radii.pill,
                     paddingHorizontal: theme.spacing.md,
                     paddingVertical: theme.spacing.xs,
@@ -396,6 +397,5 @@ const styles = StyleSheet.create({
   pill: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 36,
   },
 });

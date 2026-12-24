@@ -128,7 +128,7 @@ export function ActionSheet({
                   {option.label}
                 </Typography>
                 {option.description ? (
-                  <Typography variant="caption" color="baseContent" style={styles.description}>
+                  <Typography variant="caption" color="baseContentMuted">
                     {option.description}
                   </Typography>
                 ) : null}
@@ -157,9 +157,6 @@ const styles = StyleSheet.create({
   textColumn: {
     flex: 1,
     gap: 2,
-  },
-  description: {
-    opacity: 0.75,
   },
   disabled: {
     opacity: 0.45,

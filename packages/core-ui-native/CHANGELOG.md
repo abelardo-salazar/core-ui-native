@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.0
+
+### Nuevos componentes
+
+- **`SegmentedTabs`**: wrapper full-width sobre `Tabs` (`variant="pill"`, `scrollable={false}`) con distribución equitativa `flex: 1` y objetivos táctiles >= 44pt.
+- **`SummaryStatCard`**: tarjeta compacta de total destacado con números tabulares (`tabularNums`), ícono opcional, tono semántico y accesibilidad completa.
+
+### Mejoras de UX/UI, ergonomía táctil y accesibilidad
+
+- **`Dialog` / `BottomSheet`**: soporte de presentación adaptativa `presentation="bottom-sheet"` en `Dialog` con `KeyboardAvoidingView`, safe-area inferior, bordes superiores redondeados, handle opcional y footer sticky (`testID-footer`); `BottomSheet` añade `testID-footer` y usa `baseContentMuted` en subtítulo.
+- **`DatePicker` / `QuickDateInput` / `Calendar` / `SelectionField`**: contraste consistente en light/dark con `baseContentMuted` en placeholder, chevron y cabeceras de días de semana, alineación limpia del ícono y pills de fecha rápida con `minHeight >= 44pt`.
+- **Contraste WCAG AA en textos secundarios**: reemplazo de opacidades bajas en textos secundarios/helper/descripciones por `baseContentMuted` en `FieldContainer`, `SelectionField`, `Dialog`, `BottomSheet`, `Calendar`, `SectionHeader` y `ActionSheet`.
+- **`SegmentedControl`**: soporte de tonos semánticos (`primary`, `success`, `error`) a nivel global y por opción, además de `icon` como función de renderizado con color contrastante automático.
+- **`ColorPicker` / `IconPicker` / `ColorIconPicker`**: `fullWidth` ahora es `true` por defecto para grillas uniformes sin scroll vertical anidado; `maxHeight` / `iconMaxHeight` quedan marcados como `@deprecated`.
+- **`SectionHeader`**: soporte de `actionLayout="stacked"` (CTA full-width) y `actions` compactas de ícono con objetivos táctiles >= 44pt.
+
 ## 0.4.0
 
 ### Nuevos componentes

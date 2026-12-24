@@ -199,7 +199,7 @@ export function BottomSheet({
                     </Typography>
                   ) : null}
                   {subtitle ? (
-                    <Typography variant="bodySm" color="baseContent" style={styles.subtitle}>
+                    <Typography variant="bodySm" color="baseContentMuted">
                       {subtitle}
                     </Typography>
                   ) : null}
@@ -243,6 +243,7 @@ export function BottomSheet({
 
           {footer ? (
             <View
+              testID={testID ? `${testID}-footer` : undefined}
               style={[
                 styles.footer,
                 {
@@ -292,9 +293,6 @@ const styles = StyleSheet.create({
   headerText: {
     flex: 1,
     gap: 2,
-  },
-  subtitle: {
-    opacity: 0.78,
   },
   closeButton: {
     justifyContent: 'center',

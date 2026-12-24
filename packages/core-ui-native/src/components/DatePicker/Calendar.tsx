@@ -203,7 +203,7 @@ export function Calendar({
       <View style={styles.weekRow}>
         {weekdayHeaders.map((dayLabel) => (
           <View key={dayLabel} style={styles.dayCell}>
-            <Typography variant="caption" weight="medium" color="baseContent" style={styles.muted}>
+            <Typography variant="caption" weight="medium" color="baseContentMuted">
               {dayLabel}
             </Typography>
           </View>
@@ -303,9 +303,6 @@ const styles = StyleSheet.create({
     width: '14.2857%',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  muted: {
-    opacity: 0.65,
   },
   disabled: {
     opacity: 0.35,

@@ -94,6 +94,7 @@ export function Tabs({
       accessibilityRole="tablist"
       style={[
         styles.tabList,
+        !scrollable && styles.tabListFullWidth,
         variant === 'underline'
           ? { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.colors.base300 }
           : {
@@ -192,6 +193,13 @@ export function Tabs({
   return tabList;
 }
 
+export type SegmentedTabsProps = Omit<TabsProps, 'variant' | 'scrollable'>;
+
+/** Full-width pill-style segmented tabs distributing space equally (`flex: 1`) with >= 44pt touch targets. */
+export function SegmentedTabs(props: SegmentedTabsProps) {
+  return <Tabs {...props} variant="pill" scrollable={false} />;
+}
+
 export function TabPanel({ value, activeValue, children, style, testID }: TabPanelProps) {
   if (value !== activeValue) {
     return null;
@@ -208,6 +216,9 @@ const styles = StyleSheet.create({
   tabList: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  tabListFullWidth: {
+    width: '100%',
   },
   tab: {
     flexDirection: 'row',
