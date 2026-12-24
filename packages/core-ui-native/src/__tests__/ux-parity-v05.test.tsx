@@ -3,9 +3,12 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import {
+  BottomSheet,
+  ColorIconPicker,
   ColorPicker,
   CoreUIProvider,
   DatePicker,
+  DateRangePicker,
   Dialog,
   IconPicker,
   QuickDateInput,
@@ -225,5 +228,106 @@ describe('UX/UI parity v0.5.0', () => {
 
     fireEvent.press(card);
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('prevents clipping in adaptive Dialog with ColorIconPicker and sticky footer', () => {
+    const { getByTestId } = renderWithTheme(
+      <Dialog
+        visible
+        presentation="bottom-sheet"
+        onClose={jest.fn()}
+        title="Nueva categoría"
+        primaryAction={{ label: 'Guardar', onPress: jest.fn(), testID: 'dlg-cip-save' }}
+        testID="dlg-cip"
+      >
+        <ColorIconPicker
+          testID="cip"
+          icons={[
+            { value: 'a', label: 'A', icon: 'A' },
+            { value: 'b', label: 'B', icon: 'B' },
+            { value: 'c', label: 'C', icon: 'C' },
+            { value: 'd', label: 'D', icon: 'D' },
+          ]}
+        />
+      </Dialog>,
+    );
+
+    const scroll = getByTestId('dlg-cip-scroll');
+    const scrollStyle = resolveStyle(scroll.props.style);
+    const contentStyle = resolveStyle(scroll.props.contentContainerStyle);
+    expect(scrollStyle.flexShrink).toBe(1);
+    expect(contentStyle.paddingBottom).toBeGreaterThanOrEqual(lightTheme.spacing.xl);
+
+    const footerStyle = resolveStyle(getByTestId('dlg-cip-footer').props.style);
+    expect(footerStyle.backgroundColor).toBe(lightTheme.colors.base100);
+    expect(footerStyle.paddingBottom).toBeGreaterThanOrEqual(lightTheme.spacing.lg);
+
+    const iconStyle = resolveStyle(getByTestId('cip-icon-icon-a').props.style);
+    expect(iconStyle.minHeight).toBeGreaterThanOrEqual(44);
+  });
+
+  it('gives BottomSheet scrollable body breathing room above sticky footer', () => {
+    const { getByTestId } = renderWithTheme(
+      <BottomSheet
+        visible
+        onClose={jest.fn()}
+        title="Filtros"
+        footer={<Text>Aplicar</Text>}
+        testID="bs-sticky"
+      >
+        <Text>Contenido largo</Text>
+      </BottomSheet>,
+    );
+
+    const scroll = getByTestId('bs-sticky-scroll');
+    const scrollStyle = resolveStyle(scroll.props.style);
+    const contentStyle = resolveStyle(scroll.props.contentContainerStyle);
+    expect(scrollStyle.flexShrink).toBe(1);
+    expect(contentStyle.paddingBottom).toBeGreaterThanOrEqual(lightTheme.spacing.xl);
+
+    const footerStyle = resolveStyle(getByTestId('bs-sticky-footer').props.style);
+    expect(footerStyle.backgroundColor).toBe(lightTheme.colors.base100);
+    expect(footerStyle.paddingBottom).toBeGreaterThanOrEqual(lightTheme.spacing.lg);
+  });
+
+  it('renders right-aligned calendar icon with light/dark contrast in DatePicker and DateRangePicker', () => {
+    const { getByTestId: getLight } = renderWithTheme(
+      <>
+        <DatePicker testID="dp-empty-light" label="Inicio" />
+        <DatePicker testID="dp-filled-light" label="Fin" value={new Date(2026, 11, 24)} />
+        <DateRangePicker testID="drp-light" label="Rango" />
+      </>,
+      'light',
+    );
+
+    expect(getLight('dp-empty-light-right-icon')).toBeTruthy();
+    expect(getLight('dp-empty-light-calendar-icon', { includeHiddenElements: true })).toBeTruthy();
+    expect(getLight('drp-light-right-icon')).toBeTruthy();
+    expect(getLight('drp-light-calendar-icon', { includeHiddenElements: true })).toBeTruthy();
+
+    const emptyTriggerStyle = resolveStyle(getLight('dp-empty-light').props.style);
+    expect(emptyTriggerStyle.paddingHorizontal).toBe(lightTheme.spacing.md);
+
+    const emptyPinColor = resolveStyle(
+      getLight('dp-empty-light-calendar-icon', { includeHiddenElements: true }).props.children[0]
+        .props.children[0].props.style,
+    ).backgroundColor;
+    expect(emptyPinColor).toBe(lightTheme.colors.baseContentMuted);
+
+    const filledPinColor = resolveStyle(
+      getLight('dp-filled-light-calendar-icon', { includeHiddenElements: true }).props.children[0]
+        .props.children[0].props.style,
+    ).backgroundColor;
+    expect(filledPinColor).toBe(lightTheme.colors.baseContent);
+
+    const { getByTestId: getDark } = renderWithTheme(
+      <DatePicker testID="dp-filled-dark" label="Pago" value={new Date(2026, 11, 24)} />,
+      'dark',
+    );
+    const darkPinColor = resolveStyle(
+      getDark('dp-filled-dark-calendar-icon', { includeHiddenElements: true }).props.children[0]
+        .props.children[0].props.style,
+    ).backgroundColor;
+    expect(darkPinColor).toBe(darkTheme.colors.baseContent);
   });
 });

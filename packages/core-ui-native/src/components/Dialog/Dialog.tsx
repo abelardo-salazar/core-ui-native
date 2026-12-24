@@ -173,7 +173,7 @@ export function Dialog({
                 borderTopRightRadius: theme.radii.box,
                 borderColor: theme.colors.base300,
                 maxHeight,
-                paddingBottom: Math.max(insets.bottom, theme.spacing.lg),
+                paddingBottom: actionsContent ? 0 : Math.max(insets.bottom, theme.spacing.lg),
               },
             ]}
           >
@@ -216,11 +216,14 @@ export function Dialog({
             </View>
 
             <ScrollView
+              testID={testID ? `${testID}-scroll` : undefined}
+              style={styles.sheetScroll}
               keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator
               contentContainerStyle={{
                 paddingHorizontal: theme.spacing.lg,
                 paddingTop: theme.spacing.md,
-                paddingBottom: theme.spacing.md,
+                paddingBottom: actionsContent ? theme.spacing.xl : theme.spacing.lg,
                 gap: theme.spacing.md,
               }}
             >
@@ -239,8 +242,10 @@ export function Dialog({
                 style={[
                   styles.sheetFooter,
                   {
+                    backgroundColor: theme.colors.base100,
                     paddingHorizontal: theme.spacing.lg,
-                    paddingTop: theme.spacing.sm,
+                    paddingTop: theme.spacing.md,
+                    paddingBottom: Math.max(insets.bottom, theme.spacing.lg),
                     borderTopColor: theme.colors.base300,
                   },
                 ]}
@@ -286,6 +291,7 @@ export function Dialog({
               backgroundColor: theme.colors.base100,
               borderRadius: theme.radii.box,
               borderColor: theme.colors.base300,
+              maxHeight,
             },
           ]}
         >
@@ -306,13 +312,21 @@ export function Dialog({
               </Typography>
             </View>
 
-            {description ? (
-              <Typography variant="bodySm" color="baseContentMuted">
-                {description}
-              </Typography>
-            ) : null}
+            <ScrollView
+              testID={testID ? `${testID}-scroll` : undefined}
+              style={styles.modalScroll}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator
+              contentContainerStyle={{ gap: theme.spacing.md, paddingBottom: theme.spacing.xs }}
+            >
+              {description ? (
+                <Typography variant="bodySm" color="baseContentMuted">
+                  {description}
+                </Typography>
+              ) : null}
 
-            {children}
+              {children}
+            </ScrollView>
 
             {actionsContent}
           </View>
@@ -361,9 +375,17 @@ const styles = StyleSheet.create({
   },
   sheetHeader: {
     borderBottomWidth: StyleSheet.hairlineWidth,
+    flexShrink: 0,
+  },
+  sheetScroll: {
+    flexShrink: 1,
+  },
+  modalScroll: {
+    flexShrink: 1,
   },
   sheetFooter: {
     borderTopWidth: StyleSheet.hairlineWidth,
+    flexShrink: 0,
   },
   body: {
     width: '100%',

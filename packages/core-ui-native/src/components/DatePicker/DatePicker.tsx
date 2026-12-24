@@ -1,10 +1,12 @@
 import React, { useState, type ReactNode } from 'react';
 import { type StyleProp, type ViewStyle } from 'react-native';
 
+import { useTheme } from '../../theme/useTheme';
 import { BottomSheet } from '../BottomSheet';
 import { Button } from '../Button';
 import { SelectionField } from '../SelectionField';
 import { Calendar } from './Calendar';
+import { CalendarIcon } from './CalendarIcon';
 
 export interface DatePickerProps {
   /** Controlled selected date. */
@@ -41,6 +43,8 @@ export interface DatePickerProps {
   sheetTitle?: string;
   /** Optional leading icon in the trigger field. */
   leftIcon?: ReactNode;
+  /** Optional trailing icon in the trigger field; defaults to a calendar icon. */
+  rightIcon?: ReactNode;
   /** Optional outer container style. */
   containerStyle?: StyleProp<ViewStyle>;
   /** Test identifier. */
@@ -72,9 +76,11 @@ export function DatePicker({
   formatDate = defaultFormatDate,
   sheetTitle,
   leftIcon,
+  rightIcon,
   containerStyle,
   testID,
 }: DatePickerProps) {
+  const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const [internalValue, setInternalValue] = useState<Date | undefined>(defaultValue);
 
@@ -110,6 +116,14 @@ export function DatePicker({
         loading={loading}
         disabled={disabled}
         leftIcon={leftIcon}
+        rightIcon={
+          rightIcon ?? (
+            <CalendarIcon
+              testID={testID ? `${testID}-calendar-icon` : undefined}
+              color={activeValue ? theme.colors.baseContent : theme.colors.baseContentMuted}
+            />
+          )
+        }
         containerStyle={containerStyle}
         onPress={() => setOpen(true)}
       />
