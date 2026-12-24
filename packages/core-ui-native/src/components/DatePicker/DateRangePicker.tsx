@@ -14,6 +14,7 @@ import { Button } from '../Button';
 import { SelectionField } from '../SelectionField';
 import { Typography } from '../Typography';
 import { Calendar } from './Calendar';
+import { CalendarIcon } from './CalendarIcon';
 
 export interface DateRangeValue {
   start: Date | null;
@@ -68,6 +69,8 @@ export interface DateRangePickerProps {
   sheetTitle?: string;
   /** Optional leading icon in the trigger field. */
   leftIcon?: ReactNode;
+  /** Optional trailing icon in the trigger field; defaults to a calendar icon. */
+  rightIcon?: ReactNode;
   /** Optional outer container style. */
   containerStyle?: StyleProp<ViewStyle>;
   /** Test identifier. */
@@ -123,6 +126,7 @@ export function DateRangePicker({
   formatDate = defaultFormatDate,
   sheetTitle,
   leftIcon,
+  rightIcon,
   containerStyle,
   testID,
 }: DateRangePickerProps) {
@@ -187,6 +191,14 @@ export function DateRangePicker({
         loading={loading}
         disabled={disabled}
         leftIcon={leftIcon}
+        rightIcon={
+          rightIcon ?? (
+            <CalendarIcon
+              testID={testID ? `${testID}-calendar-icon` : undefined}
+              color={displayValue ? theme.colors.baseContent : theme.colors.baseContentMuted}
+            />
+          )
+        }
         containerStyle={containerStyle}
         onPress={handleOpen}
       />

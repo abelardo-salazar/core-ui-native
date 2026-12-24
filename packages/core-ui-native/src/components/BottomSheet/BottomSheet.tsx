@@ -162,7 +162,7 @@ export function BottomSheet({
               borderTopRightRadius: theme.radii.box,
               borderColor: theme.colors.base300,
               maxHeight,
-              paddingBottom: Math.max(insets.bottom, theme.spacing.lg),
+              paddingBottom: footer ? 0 : Math.max(insets.bottom, theme.spacing.lg),
               transform: [{ translateY }],
             },
             contentStyle,
@@ -231,11 +231,14 @@ export function BottomSheet({
           </View>
 
           <ScrollView
+            testID={testID ? `${testID}-scroll` : undefined}
+            style={styles.scroll}
             keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator
             contentContainerStyle={{
               paddingHorizontal: theme.spacing.lg,
               paddingTop: theme.spacing.md,
-              paddingBottom: theme.spacing.md,
+              paddingBottom: footer ? theme.spacing.xl : theme.spacing.lg,
             }}
           >
             {children}
@@ -247,8 +250,10 @@ export function BottomSheet({
               style={[
                 styles.footer,
                 {
+                  backgroundColor: theme.colors.base100,
                   paddingHorizontal: theme.spacing.lg,
-                  paddingTop: theme.spacing.sm,
+                  paddingTop: theme.spacing.md,
+                  paddingBottom: Math.max(insets.bottom, theme.spacing.lg),
                   borderTopColor: theme.colors.base300,
                 },
               ]}
@@ -299,7 +304,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 8,
   },
+  scroll: {
+    flexShrink: 1,
+  },
   footer: {
     borderTopWidth: StyleSheet.hairlineWidth,
+    flexShrink: 0,
   },
 });

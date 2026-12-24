@@ -56,6 +56,8 @@ export interface QuickDateInputProps {
   sheetTitle?: string;
   /** Optional leading icon in the embedded `DatePicker` trigger. */
   leftIcon?: ReactNode;
+  /** Optional trailing icon in the embedded `DatePicker` trigger. */
+  rightIcon?: ReactNode;
   /** Optional outer container style. */
   style?: StyleProp<ViewStyle>;
   /** Optional test identifier. */
@@ -151,6 +153,7 @@ export function QuickDateInput({
   formatDate,
   sheetTitle,
   leftIcon,
+  rightIcon,
   style,
   testID,
 }: QuickDateInputProps) {
@@ -379,6 +382,7 @@ export function QuickDateInput({
             formatDate={formatDate}
             sheetTitle={sheetTitle}
             leftIcon={leftIcon}
+            rightIcon={rightIcon}
           />
         ) : null}
       </View>

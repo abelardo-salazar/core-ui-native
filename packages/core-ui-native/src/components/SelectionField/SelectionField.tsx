@@ -112,7 +112,9 @@ export function SelectionField({
         {loading ? (
           <ActivityIndicator size="small" color={theme.colors.primary} />
         ) : rightIcon ? (
-          <View style={styles.iconSlot}>{rightIcon}</View>
+          <View testID={testID ? `${testID}-right-icon` : undefined} style={styles.iconSlot}>
+            {rightIcon}
+          </View>
         ) : (
           <Typography
             variant="bodySm"
@@ -141,6 +143,7 @@ const styles = StyleSheet.create({
     minWidth: 20,
     justifyContent: 'center',
     alignItems: 'center',
+    flexShrink: 0,
   },
   disabled: {
     opacity: 0.5,
