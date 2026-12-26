@@ -8,12 +8,14 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { useCollapsibleSelection } from '../../hooks/useCollapsibleSelection';
 import { useTheme } from '../../theme/useTheme';
 import type { CoreUIColors } from '../../tokens/theme';
 import { Typography } from '../Typography';
 import { FieldContainer } from '../_internal/FieldContainer';
 
 export type VisualRadioVariant = 'grid' | 'pills';
+export type VisualRadioGroupMode = 'single' | 'multiple';
 
 export interface VisualRadioOption {
   /** Unique value represented by this option. */
@@ -28,16 +30,10 @@ export interface VisualRadioOption {
   disabled?: boolean;
 }
 
-export interface VisualRadioGroupProps {
-  /** Optional field label associated with the radiogroup via `aria-labelledby`. */
+interface VisualRadioGroupBaseProps {
+  /** Optional field label associated with the group via `aria-labelledby`. */
   label?: string;
-  /** Controlled selected value. */
-  value?: string;
-  /** Initial selected value for uncontrolled usage. */
-  defaultValue?: string;
-  /** Callback invoked when the selected value changes. */
-  onChange?: (value: string) => void;
-  /** Available visual radio options. */
+  /** Available visual options. */
   options: readonly VisualRadioOption[];
   /** Visual layout variant. Defaults to `'grid'`. */
   variant?: VisualRadioVariant;
@@ -63,6 +59,49 @@ export interface VisualRadioGroupProps {
   testID?: string;
 }
 
+export interface VisualRadioGroupSingleProps extends VisualRadioGroupBaseProps {
+  /** Selection mode. Defaults to `'single'`. */
+  mode?: 'single';
+  /** Allows pressing the currently selected option to clear the selection. Defaults to `false`. */
+  allowDeselect?: false;
+  /** Controlled selected value. */
+  value?: string;
+  /** Initial selected value for uncontrolled usage. */
+  defaultValue?: string;
+  /** Callback invoked when the selected value changes. */
+  onChange?: (value: string) => void;
+}
+
+export interface VisualRadioGroupSingleDeselectProps extends VisualRadioGroupBaseProps {
+  /** Selection mode. Defaults to `'single'`. */
+  mode?: 'single';
+  /** Allows pressing the currently selected option to clear the selection. */
+  allowDeselect: true;
+  /** Controlled selected value. */
+  value?: string;
+  /** Initial selected value for uncontrolled usage. */
+  defaultValue?: string;
+  /** Callback invoked when the selected value changes (or `undefined` when deselected). */
+  onChange?: (value: string | undefined) => void;
+}
+
+export interface VisualRadioGroupMultipleProps extends VisualRadioGroupBaseProps {
+  /** Selection mode. */
+  mode: 'multiple';
+  allowDeselect?: never;
+  /** Controlled selected values. */
+  value?: readonly string[];
+  /** Initial selected values for uncontrolled usage. */
+  defaultValue?: readonly string[];
+  /** Callback invoked when the selected values change. */
+  onChange?: (value: string[]) => void;
+}
+
+export type VisualRadioGroupProps =
+  VisualRadioGroupSingleProps | VisualRadioGroupSingleDeselectProps | VisualRadioGroupMultipleProps;
+
+export type VisualMultiSelectGroupProps = Omit<VisualRadioGroupMultipleProps, 'mode'>;
+
 export type EntityPickerOption = VisualRadioOption;
 export type EntityPickerProps = VisualRadioGroupProps;
 
@@ -74,6 +113,8 @@ interface KeyboardEventLike {
 interface FocusableNode {
   focus?: () => void;
 }
+
+const getOptionKey = (opt: VisualRadioOption) => opt.value;
 
 function resolveOptionColor(color: string | undefined, colors: CoreUIColors): string | undefined {
   if (!color) {
@@ -99,59 +140,72 @@ function getTintedBackground(color: string, alphaHex: string): string {
   return trimmed;
 }
 
-export function VisualRadioGroup({
-  label,
-  value,
-  defaultValue,
-  onChange,
-  options,
-  variant = 'grid',
-  columns,
-  columnsSm = 5,
-  maxVisible,
-  fullWidth = false,
-  disabled = false,
-  required = false,
-  helperText,
-  errorText,
-  style,
-  testID,
-}: VisualRadioGroupProps) {
+export function VisualRadioGroup(props: VisualRadioGroupProps) {
+  const {
+    label,
+    value,
+    defaultValue,
+    onChange,
+    options,
+    variant = 'grid',
+    columns,
+    columnsSm = 5,
+    maxVisible,
+    fullWidth = false,
+    disabled = false,
+    required = false,
+    helperText,
+    errorText,
+    style,
+    testID,
+    mode = 'single',
+    allowDeselect = false,
+  } = props as VisualRadioGroupBaseProps & {
+    mode?: VisualRadioGroupMode;
+    allowDeselect?: boolean;
+    value?: string | readonly string[];
+    defaultValue?: string | readonly string[];
+    onChange?: (value: string | string[] | undefined) => void;
+  };
+
   const { theme } = useTheme();
   const { width } = useWindowDimensions();
   const generatedId = useId();
   const labelId = `visual-radio-label-${generatedId}`;
 
-  const [internalValue, setInternalValue] = useState<string | undefined>(defaultValue);
-  const [expanded, setExpanded] = useState(false);
+  const isMultiple = mode === 'multiple';
+  const [internalSingle, setInternalSingle] = useState<string | undefined>(
+    !isMultiple ? (defaultValue as string | undefined) : undefined,
+  );
+  const [internalMultiple, setInternalMultiple] = useState<string[]>(
+    isMultiple ? [...((defaultValue as readonly string[] | undefined) ?? [])] : [],
+  );
   const itemRefs = useRef<Record<string, FocusableNode | null>>({});
 
   const isControlled = value !== undefined;
-  const selectedValue = isControlled ? value : internalValue;
+  const selectedSingle = isControlled ? (value as string | undefined) : internalSingle;
+  const selectedMultiple = useMemo(
+    () => (isControlled ? [...((value as readonly string[] | undefined) ?? [])] : internalMultiple),
+    [isControlled, value, internalMultiple],
+  );
 
-  const hasCollapsibleOverflow =
-    typeof maxVisible === 'number' && maxVisible > 0 && options.length > maxVisible;
+  const selectedKeys = useMemo(
+    () => (isMultiple ? selectedMultiple : selectedSingle ? [selectedSingle] : []),
+    [isMultiple, selectedMultiple, selectedSingle],
+  );
 
-  const visibleOptions = useMemo(() => {
-    if (!hasCollapsibleOverflow || expanded || !maxVisible) {
-      return options;
-    }
-    const baseSlice = options.slice(0, maxVisible);
-    if (!selectedValue) {
-      return baseSlice;
-    }
-    const isSelectedVisible = baseSlice.some((opt) => opt.value === selectedValue);
-    if (isSelectedVisible) {
-      return baseSlice;
-    }
-    const selectedOption = options.find((opt) => opt.value === selectedValue);
-    if (!selectedOption) {
-      return baseSlice;
-    }
-    return [...baseSlice.slice(0, Math.max(0, maxVisible - 1)), selectedOption];
-  }, [expanded, hasCollapsibleOverflow, maxVisible, options, selectedValue]);
-
-  const hiddenCount = Math.max(0, options.length - visibleOptions.length);
+  const {
+    visibleItems: visibleOptions,
+    hiddenCount,
+    isCollapsible: hasCollapsibleOverflow,
+    expanded,
+    toggleExpanded,
+  } = useCollapsibleSelection({
+    items: options,
+    selectedKeys,
+    getKey: getOptionKey,
+    maxVisible,
+  });
 
   const enabledVisibleOptions = useMemo(
     () => visibleOptions.filter((opt) => !(disabled || opt.disabled)),
@@ -159,11 +213,11 @@ export function VisualRadioGroup({
   );
 
   const activeTabValue = useMemo(() => {
-    if (selectedValue && enabledVisibleOptions.some((opt) => opt.value === selectedValue)) {
-      return selectedValue;
+    if (selectedSingle && enabledVisibleOptions.some((opt) => opt.value === selectedSingle)) {
+      return selectedSingle;
     }
     return enabledVisibleOptions[0]?.value;
-  }, [enabledVisibleOptions, selectedValue]);
+  }, [enabledVisibleOptions, selectedSingle]);
 
   const selectValue = (nextValue: string) => {
     if (disabled) {
@@ -173,8 +227,28 @@ export function VisualRadioGroup({
     if (!target || target.disabled) {
       return;
     }
+
+    if (isMultiple) {
+      const next = selectedMultiple.includes(nextValue)
+        ? selectedMultiple.filter((v) => v !== nextValue)
+        : [...selectedMultiple, nextValue];
+      if (!isControlled) {
+        setInternalMultiple(next);
+      }
+      onChange?.(next);
+      return;
+    }
+
+    if (allowDeselect && selectedSingle === nextValue) {
+      if (!isControlled) {
+        setInternalSingle(undefined);
+      }
+      onChange?.(undefined);
+      return;
+    }
+
     if (!isControlled) {
-      setInternalValue(nextValue);
+      setInternalSingle(nextValue);
     }
     onChange?.(nextValue);
   };
@@ -188,6 +262,10 @@ export function VisualRadioGroup({
     if (key === ' ' || key === 'Enter') {
       event.preventDefault?.();
       selectValue(currentValue);
+      return;
+    }
+
+    if (isMultiple) {
       return;
     }
 
@@ -214,7 +292,10 @@ export function VisualRadioGroup({
     }
 
     if (nextOption) {
-      selectValue(nextOption.value);
+      if (!isControlled) {
+        setInternalSingle(nextOption.value);
+      }
+      onChange?.(nextOption.value);
       itemRefs.current[nextOption.value]?.focus?.();
     }
   };
@@ -223,16 +304,19 @@ export function VisualRadioGroup({
 
   const renderOption = (option: VisualRadioOption) => {
     const isDisabled = disabled || Boolean(option.disabled);
-    const selected = selectedValue === option.value;
+    const selected = isMultiple
+      ? selectedMultiple.includes(option.value)
+      : selectedSingle === option.value;
     const resolvedColor = resolveOptionColor(option.color, theme.colors);
     const accentColor = resolvedColor ?? theme.colors.primary;
     const selectedBg = resolvedColor
       ? getTintedBackground(resolvedColor, '1A')
       : getTintedBackground(theme.colors.primary, '14');
-    const isTabbable = !isDisabled && activeTabValue === option.value;
+    const isTabbable = isMultiple ? !isDisabled : !isDisabled && activeTabValue === option.value;
 
+    const optionRole = isMultiple ? ('checkbox' as const) : ('radio' as const);
     const webAccessibilityProps = {
-      role: 'radio' as const,
+      role: optionRole,
       'aria-checked': selected,
       'aria-disabled': isDisabled,
       tabIndex: isTabbable ? 0 : -1,
@@ -260,7 +344,7 @@ export function VisualRadioGroup({
           testID={testID ? `${testID}-option-${option.value}` : undefined}
           disabled={isDisabled}
           onPress={isDisabled ? undefined : () => selectValue(option.value)}
-          accessibilityRole="radio"
+          accessibilityRole={optionRole}
           accessibilityLabel={option.label}
           accessibilityState={{ checked: selected, disabled: isDisabled }}
           {...(webAccessibilityProps as object)}
@@ -304,7 +388,7 @@ export function VisualRadioGroup({
         testID={testID ? `${testID}-option-${option.value}` : undefined}
         disabled={isDisabled}
         onPress={isDisabled ? undefined : () => selectValue(option.value)}
-        accessibilityRole="radio"
+        accessibilityRole={optionRole}
         accessibilityLabel={option.label}
         accessibilityState={{ checked: selected, disabled: isDisabled }}
         {...(webAccessibilityProps as object)}
@@ -370,7 +454,7 @@ export function VisualRadioGroup({
   }
 
   const groupWebProps = {
-    role: 'radiogroup' as const,
+    role: isMultiple ? ('group' as const) : ('radiogroup' as const),
     'aria-labelledby': label ? labelId : undefined,
   };
 
@@ -386,7 +470,7 @@ export function VisualRadioGroup({
     >
       <View
         testID={testID}
-        accessibilityRole="radiogroup"
+        accessibilityRole={isMultiple ? undefined : 'radiogroup'}
         accessibilityLabelledBy={label ? labelId : undefined}
         {...(groupWebProps as object)}
         style={[styles.group, fullWidth && styles.fullWidth, { gap: theme.spacing.sm }]}
@@ -418,7 +502,7 @@ export function VisualRadioGroup({
             testID={testID ? `${testID}-toggle` : undefined}
             accessibilityRole="button"
             disabled={disabled}
-            onPress={() => setExpanded((prev) => !prev)}
+            onPress={toggleExpanded}
             style={({ pressed }) => [
               styles.toggleButton,
               {
@@ -438,6 +522,10 @@ export function VisualRadioGroup({
       </View>
     </FieldContainer>
   );
+}
+
+export function VisualMultiSelectGroup(props: VisualMultiSelectGroupProps) {
+  return <VisualRadioGroup {...props} mode="multiple" />;
 }
 
 export const EntityPicker = VisualRadioGroup;

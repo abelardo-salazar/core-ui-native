@@ -37,6 +37,11 @@ export { useThemedStyles } from './theme/useThemedStyles';
 
 // Hooks
 export { useReducedMotion } from './hooks/useReducedMotion';
+export {
+  useCollapsibleSelection,
+  type UseCollapsibleSelectionOptions,
+  type UseCollapsibleSelectionResult,
+} from './hooks/useCollapsibleSelection';
 
 // Capa 0 Primitives
 export { Screen, type ScreenProps } from './components/Screen';
@@ -109,10 +114,16 @@ export {
 } from './components/RadioGroup';
 export {
   EntityPicker,
+  VisualMultiSelectGroup,
   VisualRadioGroup,
   type EntityPickerOption,
   type EntityPickerProps,
+  type VisualMultiSelectGroupProps,
+  type VisualRadioGroupMode,
+  type VisualRadioGroupMultipleProps,
   type VisualRadioGroupProps,
+  type VisualRadioGroupSingleDeselectProps,
+  type VisualRadioGroupSingleProps,
   type VisualRadioOption,
   type VisualRadioVariant,
 } from './components/VisualRadioGroup';
@@ -236,6 +247,12 @@ export {
   type DialogProps,
   type DialogTone,
 } from './components/Dialog';
+export {
+  ConfirmDialog,
+  type ConfirmDialogProps,
+  type ConfirmDialogSecondaryAction,
+  type ConfirmDialogTone,
+} from './components/ConfirmDialog';
 
 // Capa 3: Advanced Selection
 export {

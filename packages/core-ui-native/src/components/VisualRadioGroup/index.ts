@@ -1,9 +1,15 @@
 export {
   EntityPicker,
+  VisualMultiSelectGroup,
   VisualRadioGroup,
   type EntityPickerOption,
   type EntityPickerProps,
+  type VisualMultiSelectGroupProps,
+  type VisualRadioGroupMode,
+  type VisualRadioGroupMultipleProps,
   type VisualRadioGroupProps,
+  type VisualRadioGroupSingleDeselectProps,
+  type VisualRadioGroupSingleProps,
   type VisualRadioOption,
   type VisualRadioVariant,
 } from './VisualRadioGroup';
