@@ -51,6 +51,7 @@ export function Toast({
       accessibilityLiveRegion={tone === 'error' ? 'assertive' : 'polite'}
       style={[
         styles.container,
+        theme.shadows.md,
         {
           backgroundColor: theme.colors[tone],
           borderRadius: theme.radii.box,
@@ -106,11 +107,6 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.16,
-    shadowRadius: 8,
-    elevation: 4,
   },
   body: {
     flex: 1,

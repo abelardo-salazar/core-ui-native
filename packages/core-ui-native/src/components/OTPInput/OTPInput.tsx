@@ -111,6 +111,8 @@ export function OTPInput({
           return (
             <View
               key={index}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
               style={[
                 styles.cell,
                 {

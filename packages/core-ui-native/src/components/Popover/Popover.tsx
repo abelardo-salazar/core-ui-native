@@ -187,6 +187,7 @@ export function Popover({
               testID={testID ? `${testID}-content` : undefined}
               style={[
                 styles.surface,
+                theme.shadows.lg,
                 {
                   top,
                   left,
@@ -215,10 +216,5 @@ const styles = StyleSheet.create({
   surface: {
     position: 'absolute',
     borderWidth: 1,
-    shadowColor: '#000000',
-    shadowOpacity: 0.14,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 6,
   },
 });

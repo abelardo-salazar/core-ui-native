@@ -20,7 +20,9 @@ flowchart TD
 
 La fuente única de verdad visual es `projects/core-ui-design-system/src/tailwind.css`:
 
-- **Colores semánticos (claro y oscuro):** `primary`, `secondary`, `accent`, `neutral` (con variantes `Focus` y `Content`), superficies `base100`..`base300` + `baseContent`, y feedback (`info`, `success`, `warning`, `error`, `errorContent`, `errorFocus`, `errorFocusContent`).
+- **Colores semánticos (claro y oscuro):** `primary`, `secondary`, `accent`, `neutral` (con variantes `Focus` y `Content`), superficies `base100`..`base300` + `baseContent`, `overlay`, y feedback (`info`, `success`, `warning`, `error`, `errorContent`, `errorFocus`, `errorFocusContent`).
+- **Elevación, capas y motion:** `shadows` (`none`, `sm`, `md`, `lg` con variantes light/dark), `zIndex` (`dropdown: 50`, `sticky: 100`, `modal: 200`, `toast: 300`) y `motion` (`fast: 150`, `normal: 300`).
+- **Guardrail de bundle:** `scripts/verify-bundle-size.mjs` (ejecutado en `pnpm ci`, `ci.yml` y `release.yml`) verifica la presencia de los artefactos ESM/CJS/d.ts y el presupuesto de tamaño de `dist/` excluyendo sourcemaps.
 - **Radios:** `box: 16` (`1rem`), `btn: 8` (`0.5rem`), `pill: 9999`.
 - **Tipografía:** `Ubuntu` (`Ubuntu_400Regular`, `Ubuntu_500Medium`, `Ubuntu_700Bold`) con escala proporcional y soporte de escalado dinámico del sistema (`allowFontScaling`).
 
