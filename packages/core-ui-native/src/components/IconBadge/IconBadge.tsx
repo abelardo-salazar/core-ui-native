@@ -3,6 +3,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '../../theme/useTheme';
 import type { CoreUIColors } from '../../tokens/theme';
+import { getAccessibleContrastColor } from '../../utils/contrast';
 import { Typography } from '../Typography';
 
 export type IconBadgeTone =
@@ -19,6 +20,10 @@ export interface IconBadgeProps {
   children?: ReactNode;
   /** Visual style preset. Defaults to `'soft'`. */
   variant?: IconBadgeVariant;
+  /** Shorthand to render a solid background (`true` -> solid, `false` -> soft). */
+  solid?: boolean;
+  /** Optional custom color (hex or rgb). In solid mode, computes an accessible WCAG AA icon color automatically. */
+  color?: string;
   /** Size preset. Defaults to `'md'`. */
   size?: IconBadgeSize;
   /** Semantic color tone. Defaults to `'primary'`. */
@@ -43,6 +48,8 @@ export function IconBadge({
   icon,
   children,
   variant = 'soft',
+  solid,
+  color,
   size = 'md',
   tone = 'primary',
   shape = 'rounded',
@@ -52,23 +59,35 @@ export function IconBadge({
 }: IconBadgeProps) {
   const { theme } = useTheme();
   const dimensions = SIZE_MAP[size];
-  const isSolid = variant === 'solid';
+  const isSolid = solid ?? variant === 'solid';
   const contentKey: keyof CoreUIColors = `${tone}Content`;
 
-  const backgroundColor = isSolid ? theme.colors[tone] : theme.colors.base200;
+  const backgroundColor = color
+    ? isSolid
+      ? color
+      : theme.colors.base200
+    : isSolid
+      ? theme.colors[tone]
+      : theme.colors.base200;
   const borderColor = isSolid
     ? 'transparent'
-    : tone === 'neutral'
-      ? theme.colors.base300
-      : theme.colors[tone];
-
-  const iconColor = isSolid
-    ? theme.colors[contentKey]
-    : tone === 'neutral'
-      ? theme.colors.baseContent
-      : tone === 'error'
-        ? theme.colors.errorFocus
+    : color
+      ? color
+      : tone === 'neutral'
+        ? theme.colors.base300
         : theme.colors[tone];
+
+  const iconColor = color
+    ? isSolid
+      ? getAccessibleContrastColor(color)
+      : color
+    : isSolid
+      ? theme.colors[contentKey]
+      : tone === 'neutral'
+        ? theme.colors.baseContent
+        : tone === 'error'
+          ? theme.colors.errorFocus
+          : theme.colors[tone];
 
   const borderRadius =
     shape === 'circle' ? theme.radii.pill : size === 'lg' ? theme.radii.md : theme.radii.btn;
