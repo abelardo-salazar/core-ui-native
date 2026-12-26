@@ -21,6 +21,10 @@ export interface StatCardProps {
   deltaTone?: StatCardDeltaTone;
   /** Optional leading or trailing icon. */
   icon?: ReactNode;
+  /** Optional auxiliary hint text shown below the value. */
+  hint?: string;
+  /** Uses tabular numerals for the KPI value. Defaults to `true`. */
+  tabular?: boolean;
   /** Card density preset. Defaults to `'md'`. */
   size?: StatCardSize;
   /** Accent border tone. Defaults to `'default'`. */
@@ -41,6 +45,8 @@ export function StatCard({
   delta,
   deltaTone = 'neutral',
   icon,
+  hint,
+  tabular = true,
   size = 'md',
   tone = 'default',
   onPress,
@@ -89,7 +95,7 @@ export function StatCard({
           variant={isSmall ? 'h3' : 'h2'}
           weight="bold"
           color="baseContent"
-          tabularNums
+          tabularNums={tabular}
           numberOfLines={1}
           style={styles.value}
         >
@@ -114,6 +120,12 @@ export function StatCard({
           </View>
         ) : null}
       </View>
+
+      {hint ? (
+        <Typography variant="caption" color="baseContentMuted">
+          {hint}
+        </Typography>
+      ) : null}
     </View>
   );
 

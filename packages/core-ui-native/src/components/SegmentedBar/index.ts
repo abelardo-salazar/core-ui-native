@@ -1,10 +1,15 @@
 export {
   SegmentedBar,
+  SegmentedProgressBar,
   StackedProgress,
   type SegmentedBarProps,
   type SegmentedBarSegment,
   type SegmentedBarSize,
   type SegmentedBarTone,
+  type SegmentedProgressBarProps,
+  type SegmentedProgressBarSegment,
+  type SegmentedProgressBarSize,
+  type SegmentedProgressBarTone,
   type StackedProgressProps,
   type StackedProgressSegment,
 } from './SegmentedBar';
