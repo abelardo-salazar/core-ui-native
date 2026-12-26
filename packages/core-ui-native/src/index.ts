@@ -343,6 +343,7 @@ export {
   ColorIconPicker,
   ColorPicker,
   IconPicker,
+  type ColorIconPickerLabels,
   type ColorIconPickerProps,
   type ColorIconValue,
   type ColorPickerProps,

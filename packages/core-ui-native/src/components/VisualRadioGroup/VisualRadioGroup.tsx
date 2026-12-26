@@ -13,6 +13,7 @@ import { useTheme } from '../../theme/useTheme';
 import type { CoreUIColors } from '../../tokens/theme';
 import { Typography } from '../Typography';
 import { FieldContainer } from '../_internal/FieldContainer';
+import { getMinTouchHitSlop } from '../_internal/touchTarget';
 
 export type VisualRadioVariant = 'grid' | 'pills';
 export type VisualRadioGroupMode = 'single' | 'multiple';
@@ -169,6 +170,8 @@ export function VisualRadioGroup(props: VisualRadioGroupProps) {
   };
 
   const { theme } = useTheme();
+  const pillHitSlop = getMinTouchHitSlop(36, 36, theme.metrics.minTouchTarget);
+  const toggleHitSlop = getMinTouchHitSlop(32, 32, theme.metrics.minTouchTarget);
   const { width } = useWindowDimensions();
   const generatedId = useId();
   const labelId = `visual-radio-label-${generatedId}`;
@@ -344,6 +347,7 @@ export function VisualRadioGroup(props: VisualRadioGroupProps) {
           testID={testID ? `${testID}-option-${option.value}` : undefined}
           disabled={isDisabled}
           onPress={isDisabled ? undefined : () => selectValue(option.value)}
+          hitSlop={pillHitSlop}
           accessibilityRole={optionRole}
           accessibilityLabel={option.label}
           accessibilityState={{ checked: selected, disabled: isDisabled }}
@@ -503,6 +507,7 @@ export function VisualRadioGroup(props: VisualRadioGroupProps) {
             accessibilityRole="button"
             disabled={disabled}
             onPress={toggleExpanded}
+            hitSlop={toggleHitSlop}
             style={({ pressed }) => [
               styles.toggleButton,
               {
