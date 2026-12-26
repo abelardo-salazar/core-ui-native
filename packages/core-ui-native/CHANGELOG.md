@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.6.0
+
+### Added
+
+- **`ConfirmDialog`**: nuevo diálogo de confirmación con tonos semánticos, estado de carga y paridad con web (#9).
+- **`SectionCardHeader`**: cabecera reutilizable de tarjeta con título, descripción y acciones (#12).
+- **`TagChip`, `TagFilterBar` y `TagSelector`**: primitivos de etiquetas y filtrado con paridad web/native (#13).
+- **`useReducedMotion`**: hook para detectar preferencia del sistema de movimiento reducido (#8).
+- **`useCollapsibleSelection`**: hook reutilizable para colapsar listas seleccionables (#10).
+- **Tokens semánticos de elevación y capas**: `shadows` (`none`, `sm`, `md`, `lg` light/dark), `zIndex`, `motion` y `colors.overlay`, con merge profundo inmutable en `mergeTheme` (#15).
+- **Guardrail de bundle y DX**: `scripts/verify-bundle-size.mjs` integrado en `pnpm ci`, `ci.yml` y `release.yml`, `.gitattributes` (LF) y `docs/PARITY-MATRIX.md` (#15).
+
+### Changed
+
+- **`VisualRadioGroup`**: soporte de selección múltiple (`VisualMultiSelectGroup` / `mode="multiple"`) y `allowDeselect`.
+- **`ColorIconPicker` y objetivos táctiles**: íconos colapsables manteniendo visible el ícono seleccionado y `hitSlop` de `44pt` (#10).
+- **`BottomTabBar`**: soporte de `badgeCount`, `badgeTone` y `badgeSrLabel` accesible (#11).
+- **`StatCard` y `SegmentedBar`**: `hint` y `tabular` en `StatCard`; extensión de `SegmentedBar` y alias `SegmentedProgressBar` (#12).
+- **`IconBadge`**: prop `solid` con contraste WCAG AA automático (#14).
+- **Tokens en componentes**: reemplazados valores hardcodeados de `shadowColor` / `rgba` / `zIndex` por tokens del tema en `Card`, `FAB`, `Popover`, `StickyBottomBar`, `Toast`, `ToastProvider`, `BottomSheet` y `Dialog` (#15).
+
+### Fixed
+
+- **Accesibilidad iOS/Android**: `importantForAccessibility` + `accessibilityElementsHidden` en spinners e íconos decorativos de `Button` y `FAB`, y celdas visuales de `OTPInput` ocultas para lectores de pantalla (#15).
+- **Jest y documentación**: silenciado el warning repetitivo de deprecación de `react-test-renderer` en `jest.setup.ts` y corregido el ejemplo de `Button` en `packages/core-ui-native/README.md` (#15).
+
+## 0.5.1
+
+### Fixed
+
+- **Dialog / DatePicker**: endurecido el espaciado del footer en diálogos adaptativos y la alineación del ícono de calendario en `DatePicker` (#7).
+
 ## 0.5.0
 
 ### Nuevos componentes

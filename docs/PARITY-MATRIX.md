@@ -1,6 +1,6 @@
 # Matriz de paridad Web ↔ Native
 
-Comparativa entre `@abelardo-salazar/core-ui-native` (**Native**, `v0.5.1`) y `@abelardo-salazar/core-ui-design-system` (**Web**, `v0.19.2`).
+Comparativa entre `@abelardo-salazar/core-ui-native` (**Native**, `v0.6.0`) y `@abelardo-salazar/core-ui-design-system` (**Web**, `v0.20.0`).
 
 ## 1. Convenciones de plataforma
 
