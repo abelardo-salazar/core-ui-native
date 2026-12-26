@@ -85,6 +85,53 @@ describe('Capa 3: Navigation & Floating Actions', () => {
       fireEvent.press(getByTestId('nav-alerts'));
       expect(onSelect).toHaveBeenCalledWith('alerts');
     });
+
+    it('supports badgeCount, badgeTone and badgeSrLabel in accessibilityLabel', () => {
+      const { getByTestId, queryByTestId, getByText } = renderWithTheme(
+        <BottomTabBar
+          testID="bottom-nav"
+          activeKey="home"
+          onSelect={jest.fn()}
+          items={[
+            { key: 'home', label: 'Inicio', badgeCount: 0, testID: 'nav-home' },
+            {
+              key: 'alerts',
+              label: 'Alertas',
+              badgeCount: 120,
+              badgeTone: 'warning',
+              badgeSrLabel: '120 alertas sin leer',
+              testID: 'nav-alerts',
+            },
+            {
+              key: 'inbox',
+              label: 'Bandeja',
+              badgeCount: 3,
+              badgeSrLabel: '3 mensajes nuevos',
+              accessibilityLabel: 'Bandeja personalizada',
+              testID: 'nav-inbox',
+            },
+          ]}
+        />,
+      );
+
+      expect(queryByTestId('nav-home-badge')).toBeNull();
+      expect(getByTestId('nav-home').props.accessibilityLabel).toBe('Inicio');
+
+      expect(getByText('99+', { includeHiddenElements: true })).toBeTruthy();
+      expect(getByTestId('nav-alerts').props.accessibilityLabel).toBe(
+        'Alertas, 120 alertas sin leer',
+      );
+      expect(
+        getByTestId('nav-alerts-badge', { includeHiddenElements: true }).props
+          .accessibilityElementsHidden,
+      ).toBe(true);
+      expect(
+        getByTestId('nav-alerts-badge', { includeHiddenElements: true }).props
+          .importantForAccessibility,
+      ).toBe('no-hide-descendants');
+
+      expect(getByTestId('nav-inbox').props.accessibilityLabel).toBe('Bandeja personalizada');
+    });
   });
 
   describe('FAB', () => {

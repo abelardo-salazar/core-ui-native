@@ -286,6 +286,7 @@ export {
 export { TopAppBar, type TopAppBarProps } from './components/TopAppBar';
 export {
   BottomTabBar,
+  type BottomTabBarBadgeTone,
   type BottomTabBarItem,
   type BottomTabBarProps,
 } from './components/BottomTabBar';
