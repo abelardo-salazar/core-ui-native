@@ -1,14 +1,23 @@
 import React, { useMemo, useState } from 'react';
-import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { useCollapsibleSelection } from '../../hooks/useCollapsibleSelection';
 import { useTheme } from '../../theme/useTheme';
 import { Typography } from '../Typography';
+import { getMinTouchHitSlop } from '../_internal/touchTarget';
 import { ColorPicker, type ColorSwatchOption } from './ColorPicker';
 import { IconPicker, type IconOption } from './IconPicker';
 
 export interface ColorIconValue {
   color: string;
   icon: string;
+}
+
+export interface ColorIconPickerLabels {
+  /** Label for expanding the collapsed icon list. Accepts a string or formatter receiving `hiddenCount`. */
+  showMore?: string | ((hiddenCount: number) => string);
+  /** Label for collapsing the expanded icon list. */
+  showLess?: string;
 }
 
 export interface ColorIconPickerProps {
@@ -39,6 +48,10 @@ export interface ColorIconPickerProps {
    * @deprecated Prefer compact non-scrolling grids inside modals and forms so all options are visible at a glance.
    */
   iconMaxHeight?: number;
+  /** Maximum number of visible icons before collapsing behind a show more/less toggle. */
+  maxVisibleIcons?: number;
+  /** Custom labels for the collapsible icon toggle. */
+  labels?: ColorIconPickerLabels;
   /** Disables interaction. */
   disabled?: boolean;
   /** Optional outer container style. */
@@ -46,6 +59,8 @@ export interface ColorIconPickerProps {
   /** Test identifier. */
   testID?: string;
 }
+
+const getIconKey = (item: IconOption) => item.value;
 
 export function ColorIconPicker({
   icons,
@@ -60,6 +75,8 @@ export function ColorIconPicker({
   colorColumns,
   iconColumns,
   iconMaxHeight,
+  maxVisibleIcons,
+  labels,
   disabled = false,
   style,
   testID,
@@ -72,6 +89,31 @@ export function ColorIconPicker({
 
   const isControlled = value !== undefined;
   const activeValue = isControlled ? value : internalValue;
+
+  const selectedIconKeys = useMemo(
+    () => (activeValue.icon ? [activeValue.icon] : []),
+    [activeValue.icon],
+  );
+
+  const {
+    visibleItems: visibleIcons,
+    hiddenCount,
+    isCollapsible,
+    expanded,
+    toggleExpanded,
+  } = useCollapsibleSelection({
+    items: icons,
+    selectedKeys: selectedIconKeys,
+    getKey: getIconKey,
+    maxVisible: maxVisibleIcons,
+  });
+
+  const toggleHitSlop = getMinTouchHitSlop(32, 32, theme.metrics.minTouchTarget);
+  const toggleLabel = expanded
+    ? (labels?.showLess ?? 'Ver menos')
+    : typeof labels?.showMore === 'function'
+      ? labels.showMore(hiddenCount)
+      : (labels?.showMore ?? `Ver más (+${hiddenCount})`);
 
   const activeColorMeta = useMemo(() => {
     const fallbackMap: Record<string, { color: string; contentColor: string }> = {
@@ -160,7 +202,7 @@ export function ColorIconPicker({
       <IconPicker
         testID={testID ? `${testID}-icon` : undefined}
         label={iconLabel}
-        options={icons}
+        options={visibleIcons}
         value={activeValue.icon}
         fullWidth={fullWidth}
         columns={iconColumns}
@@ -168,6 +210,30 @@ export function ColorIconPicker({
         disabled={disabled}
         onChange={(icon) => updateValue({ ...activeValue, icon })}
       />
+
+      {isCollapsible ? (
+        <Pressable
+          testID={testID ? `${testID}-icons-toggle` : undefined}
+          accessibilityRole="button"
+          disabled={disabled}
+          onPress={toggleExpanded}
+          hitSlop={toggleHitSlop}
+          style={({ pressed }) => [
+            styles.toggleButton,
+            {
+              borderRadius: theme.radii.btn,
+              paddingVertical: theme.spacing.xs,
+              paddingHorizontal: theme.spacing.sm,
+              backgroundColor: pressed && !disabled ? theme.colors.base200 : 'transparent',
+              opacity: disabled ? 0.45 : 1,
+            },
+          ]}
+        >
+          <Typography variant="label" color="primary">
+            {toggleLabel}
+          </Typography>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -185,5 +251,8 @@ const styles = StyleSheet.create({
     height: 48,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  toggleButton: {
+    alignSelf: 'flex-start',
   },
 });
