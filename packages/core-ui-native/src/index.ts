@@ -139,6 +139,11 @@ export {
   type SectionHeaderActionLayout,
   type SectionHeaderProps,
 } from './components/SectionHeader';
+export {
+  SectionCardHeader,
+  type SectionCardHeaderActionsLayout,
+  type SectionCardHeaderProps,
+} from './components/SectionCardHeader';
 export { ScrollRow, type ScrollRowProps } from './components/ScrollRow';
 export { AspectRatio, type AspectRatioProps } from './components/AspectRatio';
 export { Image, type ImageContentFit, type ImageProps } from './components/Image';
@@ -389,11 +394,16 @@ export {
 } from './components/StateBoundary';
 export {
   SegmentedBar,
+  SegmentedProgressBar,
   StackedProgress,
   type SegmentedBarProps,
   type SegmentedBarSegment,
   type SegmentedBarSize,
   type SegmentedBarTone,
+  type SegmentedProgressBarProps,
+  type SegmentedProgressBarSegment,
+  type SegmentedProgressBarSize,
+  type SegmentedProgressBarTone,
   type StackedProgressProps,
   type StackedProgressSegment,
 } from './components/SegmentedBar';
