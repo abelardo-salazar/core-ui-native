@@ -37,6 +37,7 @@ describe('useReducedMotion', () => {
   });
 
   it('defaults to false before the async query resolves', () => {
+    isEnabledSpy.mockReturnValueOnce(new Promise(() => {}));
     const { getByTestId } = render(<TestConsumer />);
     expect(getByTestId('status').props.children).toBe('false');
   });
@@ -52,6 +53,9 @@ describe('useReducedMotion', () => {
 
   it('updates reactively when reduceMotionChanged fires', async () => {
     const { getByTestId } = render(<TestConsumer />);
+    await waitFor(() => {
+      expect(getByTestId('status').props.children).toBe('false');
+    });
     expect(changeListener).not.toBeNull();
 
     act(() => {
@@ -66,6 +70,7 @@ describe('useReducedMotion', () => {
   });
 
   it('removes the event listener on unmount', () => {
+    isEnabledSpy.mockReturnValueOnce(new Promise(() => {}));
     const { unmount } = render(<TestConsumer />);
     unmount();
     expect(mockRemove).toHaveBeenCalledTimes(1);

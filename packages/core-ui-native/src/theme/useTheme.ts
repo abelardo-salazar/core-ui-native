@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 
-import { CoreUIContext, type CoreUIContextValue } from './CoreUIProvider';
+import { CoreUIContext, type CoreUIContextValue } from './CoreUIContext';
 
 /**
  * Returns the active Core UI theme and color scheme controls.
