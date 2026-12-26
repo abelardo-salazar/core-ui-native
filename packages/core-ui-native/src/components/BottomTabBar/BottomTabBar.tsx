@@ -6,13 +6,7 @@ import { useTheme } from '../../theme/useTheme';
 import { Typography } from '../Typography';
 
 export type BottomTabBarBadgeTone =
-  | 'default'
-  | 'primary'
-  | 'secondary'
-  | 'info'
-  | 'success'
-  | 'warning'
-  | 'error';
+  'default' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'error';
 
 export interface BottomTabBarItem {
   /** Unique tab key. */
