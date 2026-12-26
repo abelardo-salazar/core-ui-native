@@ -1,1 +1,6 @@
-export { BottomTabBar, type BottomTabBarItem, type BottomTabBarProps } from './BottomTabBar';
+export {
+  BottomTabBar,
+  type BottomTabBarBadgeTone,
+  type BottomTabBarItem,
+  type BottomTabBarProps,
+} from './BottomTabBar';
