@@ -167,7 +167,7 @@ export const lightColors: CoreUIColors = {
   baseContentMuted: palette.gray600,
 
   info: palette.blue,
-  // Intentional WCAG 2.2 AA divergence from web (#ffffff on #3b82f6 is 3.68:1; black is 5.71:1).
+  // WCAG 2.2 AA contrast (#000000 on #3b82f6 is 5.71:1), aligned with web (--info-content).
   infoContent: palette.black,
   success: palette.green,
   successContent: palette.black,

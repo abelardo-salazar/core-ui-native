@@ -1,26 +1,17 @@
-import React, { createContext, useCallback, useMemo, useState, type ReactNode } from 'react';
+import React, { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
 import {
   darkTheme,
   lightTheme,
   type ColorSchemeMode,
-  type CoreUITheme,
   type CoreUIThemeOverride,
   type ResolvedColorScheme,
 } from '../tokens/theme';
+import { CoreUIContext, type CoreUIContextValue } from './CoreUIContext';
 import { mergeTheme } from './mergeTheme';
 
-export interface CoreUIContextValue {
-  theme: CoreUITheme;
-  mode: ColorSchemeMode;
-  resolvedScheme: ResolvedColorScheme;
-  isDark: boolean;
-  setMode: (mode: ColorSchemeMode) => void;
-  toggleMode: () => void;
-}
-
-export const CoreUIContext = createContext<CoreUIContextValue | null>(null);
+export { CoreUIContext, type CoreUIContextValue };
 
 export interface CoreUIProviderProps {
   /** Initial color scheme mode when uncontrolled. Defaults to `'system'`. */

@@ -11,6 +11,7 @@
 - **`useCollapsibleSelection`**: hook reutilizable para colapsar listas seleccionables (#10).
 - **Tokens semánticos de elevación y capas**: `shadows` (`none`, `sm`, `md`, `lg` light/dark), `zIndex`, `motion` y `colors.overlay`, con merge profundo inmutable en `mergeTheme` (#15).
 - **Guardrail de bundle y DX**: `scripts/verify-bundle-size.mjs` integrado en `pnpm ci`, `ci.yml` y `release.yml`, `.gitattributes` (LF) y `docs/PARITY-MATRIX.md` (#15).
+- **`Banner` / `BannerProps`**: alias públicos de `NotificationBanner` para paridad directa con Web.
 
 ### Changed
 
@@ -20,6 +21,7 @@
 - **`StatCard` y `SegmentedBar`**: `hint` y `tabular` en `StatCard`; extensión de `SegmentedBar` y alias `SegmentedProgressBar` (#12).
 - **`IconBadge`**: prop `solid` con contraste WCAG AA automático (#14).
 - **Tokens en componentes**: reemplazados valores hardcodeados de `shadowColor` / `rgba` / `zIndex` por tokens del tema en `Card`, `FAB`, `Popover`, `StickyBottomBar`, `Toast`, `ToastProvider`, `BottomSheet` y `Dialog` (#15).
+- **Bundle tree-shaking (`CoreUIContext`)**: extraído `CoreUIContext` a su propio módulo sin hooks ni imports de `react-native`, eliminando los avisos de imports externos no usados en los subpaths `./charts` y `./tour`.
 
 ### Fixed
 

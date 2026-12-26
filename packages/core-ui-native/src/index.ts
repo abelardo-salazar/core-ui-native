@@ -204,8 +204,10 @@ export { Alert, type AlertProps, type AlertTone, type AlertVariant } from './com
 export { EmptyState, type EmptyStateProps } from './components/EmptyState';
 export {
   NotificationBanner,
+  NotificationBanner as Banner,
   type NotificationBannerAction,
   type NotificationBannerProps,
+  type NotificationBannerProps as BannerProps,
   type NotificationBannerTone,
 } from './components/NotificationBanner';
 export {
