@@ -4,6 +4,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 
 import {
   EntityPicker,
+  VisualMultiSelectGroup,
   VisualRadioGroup,
   type VisualRadioOption,
 } from '../components/VisualRadioGroup';
@@ -187,5 +188,58 @@ describe('VisualRadioGroup / EntityPicker', () => {
     expect(queryByTestId('vrg-max-option-travel')).toBeNull();
     expect(getByTestId('vrg-max-option-fun')).toBeTruthy();
     expect(getByText('Ver más (+3)')).toBeTruthy();
+  });
+
+  it('supports allowDeselect in single mode', () => {
+    const onChange = jest.fn();
+    const { getByTestId } = renderWithTheme(
+      <VisualRadioGroup
+        testID="vrg-deselect"
+        label="Filtro"
+        options={BASE_OPTIONS.slice(0, 3)}
+        defaultValue="food"
+        allowDeselect
+        onChange={onChange}
+      />,
+    );
+
+    expect(getByTestId('vrg-deselect-option-food').props['aria-checked']).toBe(true);
+    fireEvent.press(getByTestId('vrg-deselect-option-food'));
+    expect(onChange).toHaveBeenCalledWith(undefined);
+    expect(getByTestId('vrg-deselect-option-food').props['aria-checked']).toBe(false);
+  });
+
+  it('supports multiple mode and VisualMultiSelectGroup with group/checkbox roles and collapsible overflow', () => {
+    const onChange = jest.fn();
+    const { getByTestId, queryByTestId } = renderWithTheme(
+      <VisualMultiSelectGroup
+        testID="vrg-multi"
+        label="Intereses"
+        options={BASE_OPTIONS}
+        maxVisible={3}
+        defaultValue={['travel', 'fun']}
+        onChange={onChange}
+      />,
+    );
+
+    const group = getByTestId('vrg-multi');
+    expect(group.props.role).toBe('group');
+
+    const travel = getByTestId('vrg-multi-option-travel');
+    const fun = getByTestId('vrg-multi-option-fun');
+    const food = getByTestId('vrg-multi-option-food');
+
+    expect(travel.props.role).toBe('checkbox');
+    expect(travel.props.accessibilityRole).toBe('checkbox');
+    expect(travel.props['aria-checked']).toBe(true);
+    expect(fun.props['aria-checked']).toBe(true);
+    expect(food.props['aria-checked']).toBe(false);
+    expect(queryByTestId('vrg-multi-option-health')).toBeNull();
+
+    fireEvent.press(food);
+    expect(onChange).toHaveBeenLastCalledWith(['travel', 'fun', 'food']);
+
+    fireEvent.press(travel);
+    expect(onChange).toHaveBeenLastCalledWith(['fun', 'food']);
   });
 });
