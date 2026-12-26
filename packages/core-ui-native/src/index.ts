@@ -35,6 +35,9 @@ export { mergeTheme } from './theme/mergeTheme';
 export { useTheme } from './theme/useTheme';
 export { useThemedStyles } from './theme/useThemedStyles';
 
+// Hooks
+export { useReducedMotion } from './hooks/useReducedMotion';
+
 // Capa 0 Primitives
 export { Screen, type ScreenProps } from './components/Screen';
 export { Typography, type TypographyProps, type TypographyWeight } from './components/Typography';
