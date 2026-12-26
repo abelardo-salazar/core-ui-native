@@ -408,4 +408,7 @@ export {
   type StackedProgressSegment,
 } from './components/SegmentedBar';
 export { FilterBar, type FilterBarProps, type FilterOption } from './components/FilterBar';
+export { TagChip, type TagChipProps, type TagOption } from './components/TagChip';
+export { TagFilterBar, type TagFilterBarProps } from './components/TagFilterBar';
+export { TagSelector, type TagSelectorProps } from './components/TagSelector';
 export { CopyButton, type CopyButtonProps } from './components/CopyButton';
