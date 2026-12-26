@@ -158,7 +158,7 @@ export function Dialog({
             onPress={dismissible ? onClose : undefined}
             accessibilityElementsHidden={!dismissible}
             importantForAccessibility={dismissible ? 'yes' : 'no'}
-            style={styles.backdrop}
+            style={[styles.backdrop, { backgroundColor: theme.colors.overlay }]}
           />
 
           <View
@@ -348,7 +348,6 @@ const styles = StyleSheet.create({
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   card: {
     width: '100%',

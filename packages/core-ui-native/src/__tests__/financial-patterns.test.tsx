@@ -253,7 +253,7 @@ describe('Financial & Productivity Patterns (P0 / P1)', () => {
 
       expect(onCopy).toHaveBeenCalledWith('0102-0304-05');
       expect(getByText('Copiado')).toBeTruthy();
-      expect(getByText('✓')).toBeTruthy();
+      expect(getByText('✓', { includeHiddenElements: true })).toBeTruthy();
 
       act(() => {
         jest.advanceTimersByTime(1500);

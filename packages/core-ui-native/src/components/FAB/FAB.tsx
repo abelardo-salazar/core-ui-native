@@ -101,6 +101,7 @@ export function FAB({
       accessibilityState={{ disabled: isDisabled, busy: loading }}
       style={({ pressed }) => [
         styles.base,
+        theme.shadows.md,
         {
           minHeight: dimension,
           minWidth: dimension,
@@ -117,9 +118,20 @@ export function FAB({
       ]}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={theme.colors[contentColorKey]} />
+        <ActivityIndicator
+          size="small"
+          color={theme.colors[contentColorKey]}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        />
       ) : (
-        <View style={styles.iconSlot}>{icon}</View>
+        <View
+          style={styles.iconSlot}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {icon}
+        </View>
       )}
 
       {label ? (
@@ -136,11 +148,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    elevation: 4,
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
   },
   iconSlot: {
     alignItems: 'center',

@@ -36,6 +36,35 @@ export interface CoreUIColors {
   errorContent: string;
   errorFocus: string;
   errorFocusContent: string;
+
+  overlay: string;
+}
+
+export interface CoreUIShadowToken {
+  shadowColor: string;
+  shadowOffset: { width: number; height: number };
+  shadowOpacity: number;
+  shadowRadius: number;
+  elevation: number;
+}
+
+export interface CoreUIShadows {
+  none: CoreUIShadowToken;
+  sm: CoreUIShadowToken;
+  md: CoreUIShadowToken;
+  lg: CoreUIShadowToken;
+}
+
+export interface CoreUIZIndex {
+  dropdown: number;
+  sticky: number;
+  modal: number;
+  toast: number;
+}
+
+export interface CoreUIMotion {
+  fast: number;
+  normal: number;
 }
 
 export interface CoreUIRadii {
@@ -103,6 +132,9 @@ export interface CoreUITheme {
   spacing: CoreUISpacing;
   typography: CoreUITypography;
   metrics: CoreUIMetrics;
+  shadows: CoreUIShadows;
+  zIndex: CoreUIZIndex;
+  motion: CoreUIMotion;
 }
 
 export type DeepPartial<T> = {
@@ -145,6 +177,8 @@ export const lightColors: CoreUIColors = {
   errorContent: palette.black,
   errorFocus: palette.redDark,
   errorFocusContent: palette.white,
+
+  overlay: 'rgba(0, 0, 0, 0.45)',
 };
 
 export const darkColors: CoreUIColors = {
@@ -180,6 +214,8 @@ export const darkColors: CoreUIColors = {
   errorContent: palette.black,
   errorFocus: palette.redLight,
   errorFocusContent: palette.black,
+
+  overlay: 'rgba(0, 0, 0, 0.65)',
 };
 
 export const radii: CoreUIRadii = {
@@ -239,6 +275,80 @@ export const metrics: CoreUIMetrics = {
   minTouchTarget: 44,
 };
 
+export const lightShadows: CoreUIShadows = {
+  none: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  sm: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  md: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.16,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  lg: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.14,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+};
+
+export const darkShadows: CoreUIShadows = {
+  none: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  sm: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  md: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.32,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  lg: {
+    shadowColor: palette.black,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.36,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+};
+
+export const zIndex: CoreUIZIndex = {
+  dropdown: 50,
+  sticky: 100,
+  modal: 200,
+  toast: 300,
+};
+
+export const motion: CoreUIMotion = {
+  fast: 150,
+  normal: 300,
+};
+
 export const lightTheme: CoreUITheme = {
   scheme: 'light',
   colors: lightColors,
@@ -246,6 +356,9 @@ export const lightTheme: CoreUITheme = {
   spacing,
   typography,
   metrics,
+  shadows: lightShadows,
+  zIndex,
+  motion,
 };
 
 export const darkTheme: CoreUITheme = {
@@ -255,4 +368,7 @@ export const darkTheme: CoreUITheme = {
   spacing,
   typography,
   metrics,
+  shadows: darkShadows,
+  zIndex,
+  motion,
 };

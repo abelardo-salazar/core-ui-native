@@ -154,9 +154,16 @@ export function Button({
           size="small"
           color={theme.colors[current.textColor]}
           accessibilityElementsHidden
+          importantForAccessibility="no"
         />
       ) : leftIcon ? (
-        <View style={styles.iconSlot}>{leftIcon}</View>
+        <View
+          style={styles.iconSlot}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {leftIcon}
+        </View>
       ) : null}
 
       {typeof children === 'string' || typeof children === 'number' ? (
@@ -172,7 +179,15 @@ export function Button({
         children
       )}
 
-      {!loading && rightIcon ? <View style={styles.iconSlot}>{rightIcon}</View> : null}
+      {!loading && rightIcon ? (
+        <View
+          style={styles.iconSlot}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {rightIcon}
+        </View>
+      ) : null}
     </Pressable>
   );
 }

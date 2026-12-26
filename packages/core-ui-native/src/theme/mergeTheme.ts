@@ -1,4 +1,25 @@
-import type { CoreUITheme, CoreUIThemeOverride } from '../tokens/theme';
+import type {
+  CoreUIShadowToken,
+  CoreUITheme,
+  CoreUIThemeOverride,
+  DeepPartial,
+} from '../tokens/theme';
+
+function mergeShadow(
+  base: CoreUIShadowToken,
+  override?: DeepPartial<CoreUIShadowToken>,
+): CoreUIShadowToken {
+  if (!override) {
+    return base;
+  }
+  return {
+    ...base,
+    ...override,
+    shadowOffset: override.shadowOffset
+      ? { ...base.shadowOffset, ...override.shadowOffset }
+      : base.shadowOffset,
+  };
+}
 
 /**
  * Purely merges a base `CoreUITheme` with an optional `CoreUIThemeOverride`
@@ -15,6 +36,16 @@ export function mergeTheme(base: CoreUITheme, override?: CoreUIThemeOverride): C
     radii: override.radii ? { ...base.radii, ...override.radii } : base.radii,
     spacing: override.spacing ? { ...base.spacing, ...override.spacing } : base.spacing,
     metrics: override.metrics ? { ...base.metrics, ...override.metrics } : base.metrics,
+    shadows: override.shadows
+      ? {
+          none: mergeShadow(base.shadows.none, override.shadows.none),
+          sm: mergeShadow(base.shadows.sm, override.shadows.sm),
+          md: mergeShadow(base.shadows.md, override.shadows.md),
+          lg: mergeShadow(base.shadows.lg, override.shadows.lg),
+        }
+      : base.shadows,
+    zIndex: override.zIndex ? { ...base.zIndex, ...override.zIndex } : base.zIndex,
+    motion: override.motion ? { ...base.motion, ...override.motion } : base.motion,
     typography: override.typography
       ? {
           fontFamily: override.typography.fontFamily

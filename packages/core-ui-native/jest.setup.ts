@@ -1,6 +1,15 @@
 import React from 'react';
 import { View } from 'react-native';
 
+const originalConsoleError = console.error.bind(console);
+console.error = (...args: unknown[]) => {
+  const first = args[0];
+  if (typeof first === 'string' && first.includes('react-test-renderer is deprecated')) {
+    return;
+  }
+  originalConsoleError(...args);
+};
+
 jest.mock('react-native-safe-area-context', () => ({
   SafeAreaProvider: ({ children }: { children: React.ReactNode }) =>
     React.createElement(View, { testID: 'safe-area-provider' }, children),

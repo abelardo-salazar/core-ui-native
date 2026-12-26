@@ -151,7 +151,7 @@ export function ToastProvider({
               placement === 'top'
                 ? { top: insets.top + theme.spacing.sm + offsetTop }
                 : { bottom: insets.bottom + theme.spacing.sm + offsetBottom },
-              { padding: theme.spacing.md, gap: theme.spacing.sm },
+              { padding: theme.spacing.md, gap: theme.spacing.sm, zIndex: theme.zIndex.toast },
             ]}
           >
             {visibleToasts.map((item) => (
@@ -189,6 +189,5 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    zIndex: 1000,
   },
 });

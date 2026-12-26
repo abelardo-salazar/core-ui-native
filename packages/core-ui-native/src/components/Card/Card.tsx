@@ -60,15 +60,7 @@ export function Card({
     borderWidth:
       variant === 'outlined' || (variant === 'elevated' && isDark) ? StyleSheet.hairlineWidth : 0,
     borderColor: theme.colors.base300,
-    ...(variant === 'elevated'
-      ? {
-          shadowColor: '#000000',
-          shadowOffset: { width: 0, height: 2 },
-          shadowOpacity: isDark ? 0.25 : 0.08,
-          shadowRadius: 8,
-          elevation: 2,
-        }
-      : null),
+    ...(variant === 'elevated' ? theme.shadows.sm : null),
   };
 
   if (onPress) {

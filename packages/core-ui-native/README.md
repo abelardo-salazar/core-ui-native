@@ -38,7 +38,7 @@ export default function App() {
             <Typography variant="body">
               Tokens semánticos, modo claro/oscuro y accesibilidad WCAG 2.2 AA.
             </Typography>
-            <Button label="Continuar" onPress={() => {}} />
+            <Button onPress={() => {}}>Continuar</Button>
           </Stack>
         </Screen>
       </CoreUIProvider>
@@ -66,6 +66,9 @@ export default function App() {
 - **Capa 2 — Feedback, superficies y contenido:** `Card`, `ListItem`, `SectionHeader`, `ScrollRow`, `AspectRatio`, `Image`, `Avatar`, `Badge`, `Alert`, `EmptyState`, `OfflineBanner`, `Timeline`, `Skeleton`, `Progress`, `ProgressRing`, `Toast`, `ToastProvider`, `useToast`.
 - **Capa 3 — Overlays, navegación y módulos avanzados:** `BottomSheet` (con drag-to-dismiss nativo), `ActionSheet`, `Dialog`, `Select`, `PickerField`, `Combobox`, `Tabs`, `TabPanel`, `TopAppBar`, `BottomTabBar`, `FAB`, `Calendar`, `DatePicker`, `ImageUploader`.
 - **Gráficas (`@abelardo-salazar/core-ui-native/charts`):** `BarChart`, `LineChart`, `DonutChart`.
+- **Tour guiado (`@abelardo-salazar/core-ui-native/tour`):** `SpotlightTour`.
+- **Hooks:** `useReducedMotion`, `useCollapsibleSelection`.
+- **Tokens:** `palette`, `lightColors`, `darkColors` (incluye `overlay`), `radii`, `spacing`, `typography`, `lightShadows`, `darkShadows`, `zIndex`, `motion`, `metrics`.
 
 ## Licencia
 
